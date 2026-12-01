@@ -8,6 +8,7 @@ const newId = () => 'plan-' + (globalThis.crypto?.randomUUID?.() || Date.now().t
 const kindAndRef = (kind, ref) => {
   const value = String(ref ?? '');
   if (kind === 'quest' && /^(?:[1-9]|[1-6][0-9])$/.test(value)) return { kind: 'quest', ref: value };
+  if ((kind === 'chapter' || kind === 'mastery') && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,99}$/.test(value)) return {kind,ref:value};
   const route = value.split('@');
   if (kind === 'route' && PLAN_ROUTES.has(route[0]) && (route.length === 1 ||
       route.length === 2 && /^[a-zA-Z0-9_-]{1,100}$/.test(route[1]))) return { kind: 'route', ref: value };
@@ -124,7 +125,7 @@ export function createOverlayPlan(c) {
     return reading && kind === 'route' && reading.ref === String(ref)
       ? addPlanItem(profile(), reading) : { ok: false, reason: 'missing' };
   }
-  const typeLabel = item => item.kind === 'quest' ? 'Quest' : item.kind === 'route' ? 'Percorso della guida' : 'Promemoria';
+  const typeLabel = item => item.kind === 'chapter' ? 'Capitolo della guida' : item.kind === 'mastery' ? 'Contenuto avanzato' : item.kind === 'quest' ? 'Quest' : item.kind === 'route' ? 'Percorso della guida' : 'Promemoria';
   const action = (name, label, extra = '', icon = '', disabled = false) => `<button type="button" class="plan-button ${icon ? 'plan-icon-button' : ''}" data-action="${name}" ${extra} ${disabled ? 'disabled' : ''} aria-label="${e(label)}" title="${e(label)}">${icon ? `<span aria-hidden="true">${icon}</span>` : e(label)}</button>`;
   const linked = item => item.kind !== 'manual' ? action('plan-open', 'Apri guida', `data-plan-id="${rawEsc(item.id)}" data-plan-kind="${item.kind}" data-plan-ref="${rawEsc(item.ref)}"`, '↗') : '';
   const count = items => `<span class="plan-progress-count"><strong>${items.filter(item => item.done).length}/${items.length}</strong><span>${e('completati')}</span></span>`;

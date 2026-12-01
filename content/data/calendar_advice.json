@@ -1,0 +1,797 @@
+[
+  {
+    "id": "marie-before-december-boss",
+    "from": "04-18",
+    "to": "12-24",
+    "severity": "critical",
+    "dateKind": "recommended",
+    "eventDate": "12-21",
+    "title_it": "Golden: completa Marie prima del boss di dicembre",
+    "title_en": "Golden: finish Marie before the December boss",
+    "body_it": "Aeon rango 10 è necessario per Hollow Forest e Golden. Puoi avviare il link dal 18 aprile; il rango 5 resta bloccato fino al 24 luglio. Punta al MAX entro il 21 dicembre, poi al boss il 22: il 21 è un margine prudente, NON l’ultima data tecnica. Il vero blocco è la vittoria finale a Magatsu Inaba, che elimina i giorni rimanenti. Entrare ed esplorare il dungeon non basta a causare il salto. Amicizia e romance sono entrambe valide; Margaret MAX non serve.",
+    "body_en": "Aeon rank 10 is required for Hollow Forest and Golden. You can start the link from April 18; rank 5 is locked until July 24. Aim for MAX by December 21, then the boss on December 22: the 21st is a conservative planning target, NOT the final technical deadline. The actual cutoff is the final victory in Magatsu Inaba, which skips the remaining days. Entering and exploring the dungeon alone does not trigger the skip. Friendship and romance both work; Margaret MAX is not required.",
+    "conditions": {
+      "ranksBelow": {
+        "marie": 10
+      },
+      "routesAny": [
+        "golden"
+      ],
+      "flagsNotTrue": [
+        "decemberDungeon"
+      ]
+    },
+    "sectionId": "marie",
+    "sourceIds": [
+      "SL4",
+      "SL2",
+      "DUN1",
+      "E05",
+      "E06"
+    ],
+    "urls": [
+      "https://www.rpgsite.net/feature/9849-persona-4-golden-marie-aeon-social-link-choices-unlock-guide",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/social-links",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/dungeons",
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/december",
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/january"
+    ]
+  },
+  {
+    "id": "adachi-rank-six",
+    "from": "05-13",
+    "to": "11-01",
+    "severity": "critical",
+    "dateKind": "hard_deadline",
+    "eventDate": "11-01",
+    "title_it": "Complice: Adachi deve arrivare al rango 6 entro il 1 novembre",
+    "title_en": "Accomplice: reach Adachi rank 6 by November 1",
+    "body_it": "Avvia Jester dal 13 maggio a Junes e porta una Persona Jester agli incontri. I ranghi da ottenere 1, 2 e 6 sono diurni a Junes; 3, 4 e 5 sono serali nel Shopping District South. Usa il calendario della scheda: Adachi non è disponibile ogni giorno e un incontro non garantisce un rango. Il 1 novembre incluso è l’ultima data utile. Anticipa il più possibile; questo requisito serve a Complice, non ai finali Normal/True/Golden.",
+    "body_en": "Start Jester from May 13 at Junes and bring a Jester Persona to meetings. Meetings for ranks 1, 2 and 6 are daytime at Junes; ranks 3, 4 and 5 are at night in Shopping District South. Use the linked schedule: Adachi is not available every day, and a meeting does not guarantee a rank. November 1 inclusive is the last available date. Finish as early as possible; this requirement is for Accomplice, not Normal/True/Golden.",
+    "conditions": {
+      "ranksBelow": {
+        "adachi": 6
+      },
+      "routesAny": [
+        "complice"
+      ]
+    },
+    "sectionId": "adachi",
+    "sourceIds": [
+      "SL1",
+      "SL2",
+      "SL3"
+    ],
+    "urls": [
+      "https://www.rpgsite.net/feature/9830-persona-4-golden-adachi-social-link-choices-unlock-guide",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/social-links",
+      "https://megatenwiki.com/wiki/Gameplay:Tohru_Adachi"
+    ]
+  },
+  {
+    "id": "kanji-rescue",
+    "from": "05-25",
+    "to": "06-04",
+    "severity": "critical",
+    "dateKind": "hard_deadline",
+    "eventDate": "06-04",
+    "title_it": "Salva Kanji entro il 4 giugno",
+    "title_en": "Rescue Kanji by June 4",
+    "body_it": "Il 4 giugno è il termine di Steamy Bathhouse. Se Kanji è già stato salvato, questo avviso è risolto: le quest del dungeon vanno comunque accettate separatamente. Per partecipare all’uscita del libro del 29 maggio devi averlo salvato prima di quell’evento, senza aspettare la scadenza del dungeon.",
+    "body_en": "June 4 is the Steamy Bathhouse deadline. If Kanji has already been rescued, this warning is resolved: dungeon quests still have to be accepted separately. To attend the May 29 book outing, rescue him before that event instead of waiting for the dungeon deadline.",
+    "conditions": {
+      "flagsNotTrue": [
+        "kanjiRescued"
+      ]
+    },
+    "sectionId": "checklist",
+    "sourceIds": [
+      "CAL1",
+      "DUN1",
+      "BOOK1"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/walkthrough",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/dungeons",
+      "https://www.rpgsite.net/feature/9851-persona-4-golden-books-how-to-get-every-book-for-the-compulsive-reader-achievement"
+    ]
+  },
+  {
+    "id": "book-witch-detective",
+    "from": "05-22",
+    "to": "05-29",
+    "severity": "missable",
+    "dateKind": "event",
+    "eventDate": "05-29",
+    "title_it": "29 maggio: non perdere Witch Detective",
+    "title_en": "May 29: do not miss Witch Detective",
+    "body_it": "Avvia Strength prima dell’invito e salva Kanji prima del 29 maggio. Accetta l’uscita con Kou/Daisuke e il libro. Procedura prudente: calcio/Daisuke sotto MAX; con basket/Kou resta al rango 1–3. La data riguarda questo evento unico, non l’acquisto in libreria. Non massimizzare il link sportivo prima di aver raccolto anche i libri di luglio e agosto.",
+    "body_en": "Start Strength before the invitation and rescue Kanji before May 29. Accept the outing with Kou/Daisuke and take the book. Conservative procedure: keep soccer/Daisuke below MAX; with basketball/Kou, stay at rank 1–3. This date is a one-time event, not a bookshop release. Do not max the sports link before collecting the July and August books too.",
+    "conditions": {
+      "optional": true,
+      "flagsNotTrue": [
+        "bookWitchDetectiveObtained"
+      ]
+    },
+    "sectionId": "libri",
+    "sourceIds": [
+      "BOOK1",
+      "BOOK2",
+      "CAL1"
+    ],
+    "urls": [
+      "https://www.rpgsite.net/feature/9851-persona-4-golden-books-how-to-get-every-book-for-the-compulsive-reader-achievement",
+      "https://www.neoseeker.com/p4golden/Achievement_Guide",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/walkthrough"
+    ]
+  },
+  {
+    "id": "rise-rescue",
+    "from": "07-01",
+    "to": "07-09",
+    "severity": "critical",
+    "dateKind": "hard_deadline",
+    "eventDate": "07-09",
+    "title_it": "Salva Rise entro il 9 luglio",
+    "title_en": "Rescue Rise by July 9",
+    "body_it": "Completa Marukyu Striptease entro il 9 luglio. Finire prima libera le date utili per Social Link e inviti; aver sconfitto il boss non accetta automaticamente le quest di materiali. Controlla il catalogo prima di tornare nei dungeon.",
+    "body_en": "Complete Marukyu Striptease by July 9. Finishing earlier frees useful dates for Social Links and invitations; defeating the boss does not automatically accept material quests. Check the quest catalogue before revisiting dungeons.",
+    "conditions": {
+      "flagsNotTrue": [
+        "riseRescued"
+      ]
+    },
+    "sectionId": "checklist",
+    "sourceIds": [
+      "CAL1",
+      "DUN1"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/walkthrough",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/dungeons"
+    ]
+  },
+  {
+    "id": "book-polyland",
+    "from": "07-13",
+    "to": "07-17",
+    "severity": "missable",
+    "dateKind": "event",
+    "eventDate": "07-15",
+    "title_it": "Poly-land: telefonata il 15, libro il 17 luglio",
+    "title_en": "Poly-land: call on July 15, book on July 17",
+    "body_it": "La sera del 15 luglio entra nella tua camera PRIMA di consumare la serata e accetta l’invito per domenica 17. Durante l’uscita scegli la risposta sull’allergia alla matematica. Daisuke deve restare sotto MAX; con Kou evita ranghi 5, 6 e MAX: rango 4 è il piano prudente. Se hai saltato la telefonata, il solo 17 luglio non recupera l’invito.",
+    "body_en": "On the evening of July 15, enter your room BEFORE spending the evening and accept the invitation for Sunday the 17th. During the outing, choose the response about being allergic to math. Keep Daisuke below MAX; with Kou, avoid ranks 5, 6 and MAX: rank 4 is the conservative plan. If you missed the phone call, reaching July 17 alone does not restore the invitation.",
+    "conditions": {
+      "optional": true,
+      "flagsNotTrue": [
+        "bookPolylandObtained"
+      ]
+    },
+    "sectionId": "libri",
+    "sourceIds": [
+      "BOOK1",
+      "BOOK2",
+      "BOOK3"
+    ],
+    "urls": [
+      "https://www.rpgsite.net/feature/9851-persona-4-golden-books-how-to-get-every-book-for-the-compulsive-reader-achievement",
+      "https://www.neoseeker.com/p4golden/Achievement_Guide",
+      "https://www.psthc.fr/unjeu/persona4-the-goldenv/guide-trophees.htm"
+    ]
+  },
+  {
+    "id": "quest-five-summer",
+    "from": "07-13",
+    "to": "07-25",
+    "severity": "missable",
+    "dateKind": "recommended",
+    "eventDate": "07-25",
+    "title_it": "Q5: consegna prima delle vacanze, entro il 25 luglio per prudenza",
+    "title_en": "Q5: hand it in before the holidays; aim for July 25",
+    "body_it": "Accetta Acquire a Demon Statue dallo Shady Student a Yasogami, Classroom Building 2F, prima di cercare il drop. Raccogli Demon Statue da Magical Magus a Yukiko’s Castle e consegnala entro il 25 luglio come margine prudente. Le fonti divergono tra 26 luglio e 31 agosto; l’accesso alla scuola durante le ferie rende agosto un piano inaffidabile. Il 2 maggio è lo sblocco, non la scadenza.",
+    "body_en": "Accept Acquire a Demon Statue from the Shady Student at Yasogami, Classroom Building 2F, before looking for the drop. Obtain Demon Statue from Magical Magus in Yukiko’s Castle and hand it in by July 25 as a conservative target. Sources differ between July 26 and August 31; school access during the holidays makes August unreliable. May 2 is the unlock date, not the deadline.",
+    "conditions": {
+      "optional": true,
+      "questsIncompleteAny": [
+        5
+      ]
+    },
+    "sectionId": "quest_05",
+    "sourceIds": [
+      "GFAQ",
+      "STEAM",
+      "HXC",
+      "WDEMON"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/activities",
+      "https://steamcommunity.com/sharedfiles/filedetails/?id=2132194286",
+      "https://www.hxchector.com/persona-4-golden-walkthrough/quests/",
+      "https://www.megatenwiki.com/wiki/Acquire_a_Demon_Statue"
+    ]
+  },
+  {
+    "id": "book-ocha",
+    "from": "08-01",
+    "to": "08-10",
+    "severity": "missable",
+    "dateKind": "event",
+    "eventDate": "08-10",
+    "title_it": "10 agosto: ultima uscita sportiva per The O-Cha Way",
+    "title_en": "August 10: sports outing for The O-Cha Way",
+    "body_it": "Accetta l’invito di Kou/Daisuke e il libro durante l’uscita del 10 agosto. Tieni Daisuke sotto MAX fino all’evento. Con Kou evita ranghi 5, 6 e MAX; restare al rango 4 è la procedura prudente. Dopo aver ricevuto questo libro puoi completare Daisuke senza compromettere altri libri delle uscite sportive.",
+    "body_en": "Accept Kou/Daisuke’s invitation and take the book during the August 10 outing. Keep Daisuke below MAX until the event. With Kou, avoid ranks 5, 6 and MAX; staying at rank 4 is the conservative procedure. Once you have this book, you can finish Daisuke without jeopardizing further books from sports outings.",
+    "conditions": {
+      "optional": true,
+      "flagsNotTrue": [
+        "bookOchaObtained"
+      ]
+    },
+    "sectionId": "libri",
+    "sourceIds": [
+      "BOOK1",
+      "BOOK2",
+      "BOOK3"
+    ],
+    "urls": [
+      "https://www.rpgsite.net/feature/9851-persona-4-golden-books-how-to-get-every-book-for-the-compulsive-reader-achievement",
+      "https://www.neoseeker.com/p4golden/Achievement_Guide",
+      "https://www.psthc.fr/unjeu/persona4-the-goldenv/guide-trophees.htm"
+    ]
+  },
+  {
+    "id": "mitsuo-deadline",
+    "from": "08-05",
+    "to": "08-12",
+    "severity": "critical",
+    "dateKind": "hard_deadline",
+    "eventDate": "08-12",
+    "title_it": "Completa Void Quest entro il 12 agosto",
+    "title_en": "Complete Void Quest by August 12",
+    "body_it": "Il 12 agosto è il limite del dungeon di Mitsuo. Non confonderlo con l’uscita sportiva del 10: organizza le esplorazioni in modo da lasciare libero l’evento del libro se ti interessa. Prima di rientrare nella TV controlla le quest già accettabili.",
+    "body_en": "August 12 is the deadline for Mitsuo’s dungeon. Do not confuse it with the August 10 sports outing: schedule exploration to leave that book event free if you want it. Before returning to the TV world, check which quests can already be accepted.",
+    "conditions": {
+      "flagsNotTrue": [
+        "voidQuestCompleted"
+      ]
+    },
+    "sectionId": "checklist",
+    "sourceIds": [
+      "CAL1",
+      "DUN1",
+      "BOOK1"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/walkthrough",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/dungeons",
+      "https://www.rpgsite.net/feature/9851-persona-4-golden-books-how-to-get-every-book-for-the-compulsive-reader-achievement"
+    ]
+  },
+  {
+    "id": "book-divine-way",
+    "from": "08-15",
+    "to": "08-21",
+    "severity": "missable",
+    "dateKind": "event",
+    "eventDate": "08-21",
+    "title_it": "21 agosto: vai al festival per The Divine Way",
+    "title_en": "August 21: attend the festival for The Divine Way",
+    "body_it": "Accetta un invito al festival con una ragazza e ricevi il libro alla fine. L’invito di Rise è la procedura consigliata senza imporre una romance. Non scegliere di restare a casa o andare da solo: le fonti su quest’ultima variante non sono concordi, quindi non usarla per assicurarti il libro.",
+    "body_en": "Accept a festival invitation with a girl and receive the book at the end. Rise’s invitation is the recommended route without requiring a romance. Do not stay home or go alone: sources disagree about the solo variant, so do not rely on it to secure the book.",
+    "conditions": {
+      "optional": true,
+      "flagsNotTrue": [
+        "bookDivineWayObtained"
+      ]
+    },
+    "sectionId": "libri",
+    "sourceIds": [
+      "BOOK1",
+      "BOOK2",
+      "BOOK4",
+      "BOOK5"
+    ],
+    "urls": [
+      "https://www.rpgsite.net/feature/9851-persona-4-golden-books-how-to-get-every-book-for-the-compulsive-reader-achievement",
+      "https://www.neoseeker.com/p4golden/Achievement_Guide",
+      "https://samurai-gamers.com/persona-4-golden/p4g-august-walkthrough/",
+      "https://gamefaqs.gamespot.com/switch/371758-persona-4-golden/faqs/81937/august"
+    ]
+  },
+  {
+    "id": "naoto-rescue",
+    "from": "09-28",
+    "to": "10-05",
+    "severity": "critical",
+    "dateKind": "hard_deadline",
+    "eventDate": "10-05",
+    "title_it": "Salva Naoto entro il 5 ottobre",
+    "title_en": "Rescue Naoto by October 5",
+    "body_it": "Completa Secret Laboratory entro il 5 ottobre. Prima di una visita successiva, accetta le nuove richieste dei materiali: i drop specifici delle quest generalmente richiedono l’incarico attivo. La data limite del salvataggio non è la scadenza di tutte le quest di questo dungeon.",
+    "body_en": "Complete Secret Laboratory by October 5. Before a later visit, accept the new material requests: quest-specific drops generally require the quest to be active. The rescue deadline is not the deadline for every quest in this dungeon.",
+    "conditions": {
+      "flagsNotTrue": [
+        "naotoRescued"
+      ]
+    },
+    "sectionId": "checklist",
+    "sourceIds": [
+      "CAL1",
+      "DUN1",
+      "GFAQ"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/walkthrough",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/dungeons",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/activities"
+    ]
+  },
+  {
+    "id": "twins-before-fog",
+    "from": "10-13",
+    "to": "11-16",
+    "severity": "missable",
+    "dateKind": "recommended",
+    "eventDate": "11-16",
+    "title_it": "Gemelle: consegna entro il 16 novembre per prudenza",
+    "title_en": "Twins: turn in by November 16 as a safe target",
+    "body_it": "Completa e consegna Q30 → Q35 → Q36 → Q52 e il ramo Q30 → Q43 prima del 17 novembre, quindi entro il 16 incluso. Accetta ogni incarico prima del relativo drop. Q43 + Q52 aprono Q53: ricontrolla la maggiore dal 1 novembre e completa anche Q53 entro il 16 per prudenza. Per Q53 questo è un obiettivo conservativo, non una scadenza individuale uniformemente confermata.",
+    "body_en": "Complete and hand in Q30 → Q35 → Q36 → Q52 and the Q30 → Q43 branch before November 17, therefore by the 16th inclusive. Accept each request before farming its drop. Q43 + Q52 unlock Q53: check the older twin again from November 1 and finish Q53 by the 16th as a precaution too. For Q53 this is a conservative target, not a uniformly confirmed individual deadline.",
+    "conditions": {
+      "optional": true,
+      "questsIncompleteAny": [
+        30,
+        35,
+        36,
+        43,
+        52,
+        53
+      ]
+    },
+    "sectionId": "quest_chains",
+    "sourceIds": [
+      "GFAQ",
+      "RPG",
+      "NEO",
+      "GFQ",
+      "NPC"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/activities",
+      "https://www.rpgsite.net/feature/9890-persona-4-golden-quests-guide-complete-quest-walkthroughs-and-rewards",
+      "https://www.neoseeker.com/p4golden/Quest_Guide",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/67176",
+      "https://steamcommunity.com/sharedfiles/filedetails/?id=2425834890"
+    ]
+  },
+  {
+    "id": "nanako-rescue",
+    "from": "11-10",
+    "to": "11-20",
+    "severity": "critical",
+    "dateKind": "hard_deadline",
+    "eventDate": "11-20",
+    "title_it": "Completa Heaven entro il 20 novembre",
+    "title_en": "Complete Heaven by November 20",
+    "body_it": "Salva Nanako completando Heaven entro il 20 novembre. Il boss non conclude automaticamente le richieste di materiali: controlla le quest dal 22 novembre e accettale prima di eventuali nuovi giri. Conserva i salvataggi utili per i bivi di dicembre.",
+    "body_en": "Rescue Nanako by completing Heaven by November 20. The boss does not automatically finish material requests: check the quests available from November 22 and accept them before any return trips. Preserve saves for the December branches.",
+    "conditions": {
+      "flagsNotTrue": [
+        "nanakoRescued"
+      ]
+    },
+    "sectionId": "checklist",
+    "sourceIds": [
+      "CAL1",
+      "DUN1",
+      "GFAQ"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/walkthrough",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/dungeons",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/activities"
+    ]
+  },
+  {
+    "id": "hospital-visits",
+    "from": "11-22",
+    "to": "11-24",
+    "severity": "missable",
+    "dateKind": "event",
+    "eventDate": "11-24",
+    "title_it": "22–24 novembre: tre visite facoltative a Nanako",
+    "title_en": "November 22–24: three optional visits to Nanako",
+    "body_it": "Per Big Bro is Worried visita Nanako in ospedale in ciascuno dei tre giorni: 22, 23 e 24 novembre. Se hai già saltato un giorno, un’unica visita il 24 non sostituisce le tre. È un contenuto facoltativo e non sblocca un finale.",
+    "body_en": "For Big Bro is Worried, visit Nanako in the hospital on each of the three days: November 22, 23 and 24. If you have already missed one day, a single visit on the 24th does not replace all three. This is optional content and does not unlock an ending.",
+    "conditions": {
+      "optional": true,
+      "flagsNotTrue": [
+        "threeNanakoVisitsCompleted"
+      ]
+    },
+    "sectionId": "checklist",
+    "sourceIds": [
+      "OPT1",
+      "OPT2",
+      "CAL1"
+    ],
+    "urls": [
+      "https://www.playstationtrophies.org/game/persona-4-golden-eu/trophy/60858-big-bro-is-worried.html",
+      "https://www.truetrophies.com/t52112/big-bro-is-worried-trophy",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/walkthrough"
+    ]
+  },
+  {
+    "id": "december-three-save",
+    "from": "12-01",
+    "to": "12-03",
+    "severity": "critical",
+    "dateKind": "event",
+    "eventDate": "12-03",
+    "title_it": "3 dicembre: crea A prima della scena dell’ospedale",
+    "title_en": "December 3: create A before the hospital scene",
+    "body_it": "Accetta il salvataggio offerto dopo l’esame del 3 dicembre e conservalo come A in uno slot separato. Per proseguire verso Bad 3, Complice o i finali positivi, segui la sequenza verificata della scheda ospedale: risparmiare Namatame senza completare il ragionamento porta a un Bad Ending, non al Normal. Non improvvisare le risposte e non sovrascrivere A con dati completati.",
+    "body_en": "Use the save offered after the December 3 exam and keep it as A in a separate slot. To continue toward Bad 3, Accomplice or the positive endings, follow the verified hospital sequence: sparing Namatame without completing the reasoning leads to a Bad Ending, not Normal. Do not improvise the answers or overwrite A with clear data.",
+    "conditions": {
+      "routesAny": [
+        "bad3",
+        "complice",
+        "normal",
+        "true",
+        "golden"
+      ]
+    },
+    "sectionId": "03_dicembre",
+    "sourceIds": [
+      "E02",
+      "E03",
+      "E05"
+    ],
+    "urls": [
+      "https://steamcommunity.com/sharedfiles/filedetails/?id=2157901068",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/65282",
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/december"
+    ]
+  },
+  {
+    "id": "december-five-save",
+    "from": "12-04",
+    "to": "12-05",
+    "severity": "critical",
+    "dateKind": "event",
+    "eventDate": "12-05",
+    "title_it": "5 dicembre: salva B prima dell’ultimo indizio",
+    "title_en": "December 5: save B before the final clue",
+    "body_it": "Durante l’indagine salva manualmente nel distretto commerciale PRIMA di raccogliere l’ultimo colloquio necessario: questo avvia automaticamente la deduzione ad Aiya. Bad 3 richiede tre nomi sbagliati, non un solo errore. Per proseguire identifica Tohru Adachi; denunciarlo conserva la route principale, proteggerlo e confermare la protezione apre Complice solo con il requisito Jester già soddisfatto. Dopo Bad 3 o Complice ricarica B.",
+    "body_en": "During the investigation, save manually in the shopping district BEFORE collecting the last required conversation: it automatically starts the deduction at Aiya. Bad 3 requires three wrong names, not just one mistake. To continue, identify Tohru Adachi; telling your friends preserves the main route, while protecting him and confirming that protection opens Accomplice only if the Jester requirement was already met. After Bad 3 or Accomplice, reload B.",
+    "conditions": {
+      "routesAny": [
+        "bad3",
+        "complice",
+        "normal",
+        "true",
+        "golden"
+      ]
+    },
+    "sectionId": "05_dicembre",
+    "sourceIds": [
+      "E02",
+      "E03",
+      "E05",
+      "E09"
+    ],
+    "urls": [
+      "https://steamcommunity.com/sharedfiles/filedetails/?id=2157901068",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/65282",
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/december",
+      "https://w.atwiki.jp/persona4_g/pages/129.html"
+    ]
+  },
+  {
+    "id": "hunger-alone",
+    "from": "12-07",
+    "to": "12-07",
+    "severity": "missable",
+    "dateKind": "event",
+    "eventDate": "12-07",
+    "title_it": "7 dicembre sera: visita Adachi da solo per Hunger",
+    "title_en": "December 7 evening: visit Adachi alone for Hunger",
+    "body_it": "Se hai denunciato Adachi e vuoi continuare il suo Social Link, seleziona Go see him alone. La visita trasforma Jester in Hunger. È facoltativa per gli ending Normal/True/Golden: rifiutarla blocca questa prosecuzione del link, non il True Ending in sé. La route Complice ha già saltato avanti e non usa questa scena.",
+    "body_en": "If you exposed Adachi and want to continue his Social Link, select Go see him alone. The visit changes Jester into Hunger. It is optional for Normal/True/Golden: declining blocks this Social Link continuation, not the True Ending itself. The Accomplice route has already skipped ahead and does not use this scene.",
+    "conditions": {
+      "optional": true,
+      "routesAny": [
+        "normal",
+        "true",
+        "golden"
+      ]
+    },
+    "sectionId": "adachi",
+    "sourceIds": [
+      "SL1",
+      "CAL1",
+      "E05"
+    ],
+    "urls": [
+      "https://www.rpgsite.net/feature/9830-persona-4-golden-adachi-social-link-choices-unlock-guide",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/walkthrough",
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/december"
+    ]
+  },
+  {
+    "id": "magatsu-calendar-skip",
+    "from": "12-08",
+    "to": "12-24",
+    "severity": "critical",
+    "dateKind": "hard_deadline",
+    "eventDate": "12-24",
+    "title_it": "Magatsu: programma il boss il 22; limite assoluto il 24 dicembre",
+    "title_en": "Magatsu: plan the boss for December 22; absolute limit December 24",
+    "body_it": "Completa prima Marie MAX se vuoi Golden e le attività desiderate di dicembre. La vittoria finale fa saltare i giorni rimanenti: entro il 22 conserva l’invito natalizio del 23, mentre il 23/24 lo perde. Il 24 è il limite assoluto del dungeon, non il giorno consigliato. Prima di vendere i materiali conserva Orichalcum ×1 e Golden Chains ×3 per Q62/Q63 di gennaio. L’esplorazione senza vittoria finale non causa il salto.",
+    "body_en": "First finish Marie MAX if you want Golden, plus your desired December activities. The final victory skips the remaining days: finishing by the 22nd preserves the Christmas invitation on the 23rd, while finishing on the 23rd/24th loses it. The 24th is the dungeon’s absolute deadline, not the recommended day. Before selling materials, reserve Orichalcum ×1 and Golden Chains ×3 for January’s Q62/Q63. Exploring without the final victory does not trigger the skip.",
+    "conditions": {
+      "routesAny": [
+        "normal",
+        "true",
+        "golden"
+      ],
+      "flagsNotTrue": [
+        "decemberDungeon"
+      ]
+    },
+    "sectionId": "dicembre",
+    "sourceIds": [
+      "DUN1",
+      "CAL1",
+      "E05",
+      "GFAQ",
+      "RPG",
+      "HXC"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/dungeons",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/walkthrough",
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/december",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/activities",
+      "https://www.rpgsite.net/feature/9890-persona-4-golden-quests-guide-complete-quest-walkthroughs-and-rewards",
+      "https://www.hxchector.com/persona-4-golden-walkthrough/quests/"
+    ]
+  },
+  {
+    "id": "january-margaret-search",
+    "from": "01-01",
+    "to": "01-02",
+    "severity": "critical",
+    "dateKind": "event",
+    "eventDate": "01-02",
+    "title_it": "2 gennaio: salva C e scegli se cercare Marie",
+    "title_en": "January 2: save C and decide whether to search for Marie",
+    "body_it": "Con Marie già MAX, salva alla farfalla del distretto commerciale prima di entrare nella Velvet Room. Per Golden chiedi Why did she leave? → Where did she go? → I don't care about danger. I'll go. Il rango 10 da solo non attiva la ricerca. Per un ramo True senza epilogo puoi rifiutarla con I'm not going if it's dangerous! e conservare C per tornare al ramo Golden. Non usare il 13 febbraio come bivio affidabile tra questi due rami.",
+    "body_en": "With Marie already MAX, save at the shopping district butterfly before entering the Velvet Room. For Golden, ask Why did she leave? → Where did she go? → I don't care about danger. I'll go. Rank 10 alone does not activate the search. For a True branch without the epilogue, you can decline with I'm not going if it's dangerous! and preserve C to return to the Golden branch. Do not use February 13 as a reliable split between these two branches.",
+    "conditions": {
+      "routesAny": [
+        "normal",
+        "true",
+        "golden"
+      ]
+    },
+    "sectionId": "02_gennaio",
+    "sourceIds": [
+      "E03",
+      "E06",
+      "E09",
+      "E15"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/65282",
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/january",
+      "https://w.atwiki.jp/persona4_g/pages/129.html",
+      "https://mysh.dev/tools/persona/4g/view?file=%5Cdata.cpk%5Cevent_data%5Cscript%5CE441_500A.bf&id=SEL_013"
+    ]
+  },
+  {
+    "id": "january-fishing-chain",
+    "from": "01-10",
+    "to": "01-31",
+    "severity": "tip",
+    "dateKind": "recommended",
+    "eventDate": "01-31",
+    "title_it": "Gennaio: anticipa pesca e incarichi di più giorni",
+    "title_en": "January: start fishing and multi-day requests early",
+    "body_it": "Il 31 gennaio è un obiettivo prudente per le consegne, non una scadenza individuale di tutte le quest. Q61 richiede cinque specie diverse di pesci in cinque giorni, dopo Q54. Tieni un Guardian del fiume per Q60 e un altro per Mondo Stone in Q67; Sea Guardian è diverso e serve per la catena della Volpe Q15. Prima di cercare le esche rare esaurisci i dialoghi del pescatore. Q67 richiede anche Magatsu Xandrite ×8; non lasciare pesca, scambi e raccolta all’ultimo pomeriggio.",
+    "body_en": "January 31 is a conservative hand-in target, not an individual deadline for every quest. Q61 requires five different fish species over five days, after Q54. Keep one river Guardian for Q60 and another for Mondo Stone in Q67; Sea Guardian is different and is used in the Fox’s Q15 chain. Exhaust the fisherman’s dialogue before looking for rare bait. Q67 also requires Magatsu Xandrite ×8; do not leave fishing, trades and farming until the final afternoon.",
+    "conditions": {
+      "optional": true,
+      "questsIncompleteAny": [
+        15,
+        60,
+        61,
+        67
+      ]
+    },
+    "sectionId": "fishing_guardians",
+    "sourceIds": [
+      "GFQ",
+      "NEO",
+      "HXC",
+      "FISH",
+      "GFJAN",
+      "STEAM",
+      "STEAMC"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/67176",
+      "https://www.neoseeker.com/p4golden/Quest_Guide",
+      "https://www.hxchector.com/persona-4-golden-walkthrough/quests/",
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/bugs-fishing-and-shiroku-pub",
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/january",
+      "https://steamcommunity.com/sharedfiles/filedetails/?id=2132194286",
+      "https://steamcommunity.com/sharedfiles/filedetails/?id=2129879556"
+    ]
+  },
+  {
+    "id": "gekkou-before-kashiwagi-leaves",
+    "from": "01-16",
+    "to": "02-05",
+    "severity": "missable",
+    "dateKind": "availability",
+    "eventDate": "01-16",
+    "title_it": "Prima di Q68: recupera le Gekkou Uniform se ne hai i requisiti",
+    "title_en": "Before Q68: claim the Gekkou Uniforms if eligible",
+    "body_it": "Dal 16 gennaio parla a Kashiwagi per le uniformi femminili, con quelle maschili già ottenute grazie al primo posto negli esami autunnali. Yu deve indossare un costume diverso da Gekkou. Fallo PRIMA di concludere Q68 e lasciare il corridoio: dopo quella sequenza Kashiwagi scompare. Il 16 gennaio è lo sblocco; il vero limite è la tua consegna di Q68, non il 5 febbraio.",
+    "body_en": "From January 16, talk to Kashiwagi for the female uniforms, having already obtained the male uniforms by placing first in the autumn exams. Yu must wear a costume other than Gekkou. Do this BEFORE finishing Q68 and leaving the corridor: Kashiwagi disappears after that sequence. January 16 is the unlock date; the actual cutoff is your Q68 hand-in, not February 5.",
+    "conditions": {
+      "optional": true,
+      "questsIncompleteAny": [
+        68
+      ],
+      "flagsNotTrue": [
+        "femaleGekkouUniformsObtained"
+      ]
+    },
+    "sectionId": "quest_68",
+    "sourceIds": [
+      "GFCOST",
+      "WGEKKOU"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/65828/costume-sets",
+      "https://megatenwiki.com/wiki/Gekkou_Uniform"
+    ]
+  },
+  {
+    "id": "quest-sixty-nine",
+    "from": "01-23",
+    "to": "02-05",
+    "severity": "tip",
+    "dateKind": "availability",
+    "eventDate": "01-23",
+    "title_it": "Dal 23 gennaio: controlla Q69 dal preside",
+    "title_en": "From January 23: check Q69 with the principal",
+    "body_it": "Cerca il preside a Yasogami, Classroom Building 3F, per A Student Should Study. Risposte: Wind → Upper, Middle, and Lower → 7 → Mameluke. Il 23 gennaio è lo sblocco, non la scadenza. Per prudenza completa Q49: il suo requisito è segnalato da giocatori ma non concorda con tutte le tabelle. Non servono tutte le altre 68 quest. Consegna nei giorni scolastici utili, senza contare sul 5 febbraio per ogni NPC.",
+    "body_en": "Find the principal at Yasogami, Classroom Building 3F, for A Student Should Study. Answers: Wind → Upper, Middle, and Lower → 7 → Mameluke. January 23 is the unlock date, not the deadline. Complete Q49 as a precaution: players report it as a prerequisite, but not all tables agree. You do not need all the other 68 quests. Hand it in on a suitable school day instead of counting on every NPC being available on February 5.",
+    "conditions": {
+      "optional": true,
+      "questsIncompleteAny": [
+        69
+      ]
+    },
+    "sectionId": "quest_69",
+    "sourceIds": [
+      "GFK",
+      "STEAM",
+      "NEO",
+      "GF69"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/65282",
+      "https://steamcommunity.com/sharedfiles/filedetails/?id=2132194286",
+      "https://www.neoseeker.com/p4golden/Quest_Guide",
+      "https://gamefaqs.gamespot.com/boards/641695-persona-4-golden/64783685"
+    ]
+  },
+  {
+    "id": "last-ordinary-free-time",
+    "from": "02-01",
+    "to": "02-05",
+    "severity": "missable",
+    "dateKind": "hard_deadline",
+    "eventDate": "02-05",
+    "title_it": "5 febbraio: termina il tempo libero ordinario",
+    "title_en": "February 5: ordinary free time ends",
+    "body_it": "Chiudi le consegne ancora accessibili, i libri e le attività opzionali prima che finisca il tempo libero ordinario il 5 febbraio. Questa è una chiusura del calendario, NON una garanzia che ogni NPC sia presente quel giorno o che ogni quest scada esattamente allora. Le consegne scolastiche e le catene con più visite andavano anticipate. Per le quest già scadute occorre un vecchio salvataggio; ricaricarlo perde i progressi successivi di quel ramo.",
+    "body_en": "Finish any still-accessible hand-ins, books and optional activities before ordinary free time ends on February 5. This is a calendar cutoff, NOT a guarantee that every NPC is present that day or that every quest expires exactly then. School hand-ins and multi-visit chains should be completed earlier. Already expired quests require an older save; reloading it loses later progress on that branch.",
+    "conditions": {
+      "optional": true,
+      "routesAny": [
+        "normal",
+        "true",
+        "golden"
+      ]
+    },
+    "sectionId": "quest_regole",
+    "sourceIds": [
+      "E07",
+      "GFAQ",
+      "GFJAN"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/february",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/activities",
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/january"
+    ]
+  },
+  {
+    "id": "hollow-forest-one-day",
+    "from": "02-10",
+    "to": "02-13",
+    "severity": "critical",
+    "dateKind": "event",
+    "eventDate": "02-13",
+    "title_it": "13 febbraio: salva Marie in Hollow Forest",
+    "title_en": "February 13: rescue Marie in Hollow Forest",
+    "body_it": "Serve la ricerca attivata con Margaret il 2 gennaio. Conserva un backup la sera del 10 febbraio e salva alla farfalla blu nell’hub del 13. Completa Hollow Forest e salva Marie nello stesso giorno. Equipaggiamento e oggetti ordinari sono sospesi nel dungeon e gli SP vengono dimezzati dopo gli scontri: usa le risorse locali e la guida dedicata. L’hub del 13 è un backup di sicurezza, non il bivio consigliato per ottenere True senza epilogo.",
+    "body_en": "Margaret’s search must have been activated on January 2. Keep a backup on the evening of February 10 and save at the blue butterfly in the hub on the 13th. Complete Hollow Forest and rescue Marie on that same day. Ordinary equipment and items are suspended inside the dungeon, and SP is halved after battles: use local resources and the dedicated guide. The February 13 hub is a safety backup, not the recommended split for obtaining True without the epilogue.",
+    "conditions": {
+      "routesAny": [
+        "golden"
+      ],
+      "flagsNotTrue": [
+        "hollowForest"
+      ]
+    },
+    "sectionId": "golden",
+    "sourceIds": [
+      "E07",
+      "DUN2",
+      "DUN3",
+      "DUN4",
+      "DUN5"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/february",
+      "https://www.hxchector.com/persona-4-golden-walkthrough/hollow-forest/",
+      "https://gamewith.jp/persona4/538284",
+      "https://www.neoseeker.com/p4golden/Hollow_Forest"
+    ]
+  },
+  {
+    "id": "march-final-investigation",
+    "from": "03-20",
+    "to": "03-20",
+    "severity": "critical",
+    "dateKind": "event",
+    "eventDate": "03-20",
+    "title_it": "20 marzo: salva D prima di scegliere se tornare a casa",
+    "title_en": "March 20: save D before deciding whether to go home",
+    "body_it": "Conserva D prima dell’ultimo saluto. Tornare a casa porta a Normal anche se Marie è stata salvata. Per True/Golden scegli No., torna a Junes e segui tutta l’indagine della scheda: Food Court → Dojima al Samegawa → Igor e Orb of Sight → benzinaio Moel → Yomotsu Hirasaka. Golden richiede anche Marie salvata. Se vuoi la sfida NG+ di Margaret e ne hai preparato i requisiti, rientra nella Velvet Room subito dopo Orb of Sight e prima del benzinaio. Proteggi un ultimo save nell’hub TV.",
+    "body_en": "Preserve D before the final farewell. Going home leads to Normal even if Marie was rescued. For True/Golden, choose No., return to Junes and follow the full investigation in the guide: Food Court → Dojima at Samegawa → Igor and Orb of Sight → Moel gas attendant → Yomotsu Hirasaka. Golden also requires Marie to have been rescued. If you want Margaret’s NG+ battle and have prepared its requirements, re-enter the Velvet Room immediately after Orb of Sight and before the gas attendant. Keep a final save in the TV hub.",
+    "conditions": {
+      "routesAny": [
+        "normal",
+        "true",
+        "golden"
+      ]
+    },
+    "sectionId": "true",
+    "sourceIds": [
+      "E02",
+      "E03",
+      "E08",
+      "E09",
+      "NG1",
+      "NG2",
+      "NG3"
+    ],
+    "urls": [
+      "https://steamcommunity.com/sharedfiles/filedetails/?id=2157901068",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/65282",
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/march",
+      "https://w.atwiki.jp/persona4_g/pages/129.html",
+      "https://privespa.org/p4g/extra/margaret.html",
+      "https://omoteura.com/persona4/p4g/chart_clear.html",
+      "https://www.neoseeker.com/p4golden/Margaret"
+    ]
+  }
+]

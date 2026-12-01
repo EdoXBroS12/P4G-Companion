@@ -4,11 +4,18 @@
 
 Un’app Windows offline per **Persona 4 Golden**: segui i percorsi dei finali, registra le quest e prepara le richieste di fusione di Margaret. Scegli gli obiettivi prima di giocare e tieni accanto al gioco una piccola lista sempre in primo piano. L’interfaccia e le guide testuali sono disponibili in italiano e inglese.
 
-**Spoiler integrali della storia.** È un progetto indipendente realizzato da fan, senza affiliazione o approvazione di ATLUS o SEGA. Versione **1.4.1**.
+**Spoiler integrali della storia.** È un progetto indipendente realizzato da fan, senza affiliazione o approvazione di ATLUS o SEGA. Versione **1.5.0**.
 
-La versione 1.4.1 aggiunge il piano della sessione, un overlay dedicato alla lista e una navigazione più chiara, con grafica gialla e nera ispirata alle TV di Persona 4. I contenuti della guida di gioco restano quelli della versione 1.2.0.
+La versione 1.5.0 aggiunge il piano della sessione, un overlay dedicato alla lista e una navigazione più chiara, con grafica gialla e nera ispirata alle TV di Persona 4. I contenuti della guida di gioco restano quelli della versione 1.2.0.
 
 ![P4G Companion](docs/screenshots/home-en.png)
+
+## Novità della 1.5
+
+- **Completa Inaba**: calendario manuale della partita con 25 promemoria verificati e bilingui.
+- Raccolta per dungeon dalle 69 quest, con nemici, oggetti, piani, avvisi e aggiunta alla sessione overlay.
+- 13 guide da completista: NG+, Margaret, Reaper, boss di ritorno, libri, Compendium, Skill Card, Risette e preparazione al combattimento.
+- Data, percorso, ranghi e progressi sono separati per ramo. I requisiti ignoti restano tali; i termini prudenti restano distinti dalle scadenze assolute.
 
 ## Novità della 1.4
 

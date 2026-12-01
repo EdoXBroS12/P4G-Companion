@@ -1,0 +1,394 @@
+[
+  {
+    "id": "ngplus_carryover",
+    "title_it": "New Game+: cosa conservi davvero",
+    "title_en": "New Game+: what actually carries over",
+    "category": "ngplus",
+    "summary_it": "Il clear data avvia un nuovo calendario. Conserva una base utile, ma non trasferisce il completamento della run precedente.",
+    "summary_en": "Clear data starts a new calendar. It preserves useful resources, but does not transfer the previous run's completion.",
+    "steps_it": [
+      "Prima del finale registra le versioni dei Persona che vuoi conservare e le Skill Card importanti; lascia denaro per richiamarli.",
+      "Passano yen, qualità sociali, Compendium e relativi sconti, oggetti chiave dei Social Link, capienza dei Persona, carte registrate, costumi e disponibilità già sbloccate da Daidara.",
+      "Ripartono livelli dei personaggi, Social Link, quest e analisi dei nemici. I Persona attualmente posseduti, l'equipaggiamento ordinario e il resto dell'inventario non passano come oggetti utilizzabili.",
+      "Ricompera da Daidara ciò che serve e richiama dal Compendium le versioni registrate: disponibilità del negozio e possesso dell'arma sono cose diverse.",
+      "Salva i dati di completamento in uno slot separato. Per iniziare il ciclo successivo carica quel clear data, conservando il salvataggio prima del finale."
+    ],
+    "steps_en": [
+      "Before the ending, register the Persona builds and important Skill Cards you want to keep; retain enough money to summon them again.",
+      "Yen, social qualities, the Compendium and its discounts, Social Link key items, Persona capacity, registered cards, costumes and previously unlocked Daidara stock carry over.",
+      "Character levels, Social Links, quests and enemy analysis reset. Currently held Personas, ordinary equipment and the rest of the inventory do not transfer as usable items.",
+      "Buy the equipment you need again and summon registered Personas: having an item unlocked in the shop is different from owning it.",
+      "Save completion data in a separate slot. Load that clear data to start the next cycle, keeping your pre-ending save."
+    ],
+    "warnings_it": [
+      "Una ricarica precedente ripristina quello stato: non fonde quest, libri, denaro o Compendium di due rami.",
+      "Non confondere il trasporto di oggetti e livelli di Persona 3 o Persona 5 con quello di Golden.",
+      "Il diario del Companion è manuale e separato dai salvataggi del gioco."
+    ],
+    "warnings_en": [
+      "Loading an older save restores that state; it does not merge quests, books, money or Compendium changes from two branches.",
+      "Do not apply Persona 3 or Persona 5 equipment and level carryover rules to Golden.",
+      "The Companion journal is manual and separate from the game's saves."
+    ],
+    "sourceUrls": ["https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/gameplay-mechanics", "https://megatenwiki.com/wiki/New_Game%2B"],
+    "guideSections": ["ngplus", "salvataggi"]
+  },
+  {
+    "id": "margaret_secret_boss",
+    "title_it": "Margaret: aprire il combattimento segreto",
+    "title_en": "Margaret: unlock the secret battle",
+    "category": "bosses",
+    "summary_it": "Obiettivo facoltativo del NG+: Empress al rango 10, sei boss di ritorno e una visita aggiuntiva alla Velvet Room il 20 marzo.",
+    "summary_en": "An optional NG+ objective: Empress rank 10, six return bosses and an extra Velvet Room visit on March 20.",
+    "steps_it": [
+      "Nella run attuale completa Empress e sconfiggi i sei boss elencati nella scheda Boss di ritorno. Piano prudente: fallo prima di concludere Magatsu Inaba, idealmente entro il 22 dicembre.",
+      "Il 20 marzo crea un salvataggio separato e segui l'indagine True/Golden: non accettare di tornare a casa dopo i saluti.",
+      "Dopo aver ricevuto Orb of Sight da Igor, esci e rientra immediatamente nella Velvet Room, prima di parlare al benzinaio. Margaret deve essere sola e consegnare Aqua Invitation.",
+      "Completa l'indagine del benzinaio; prepara cure, SP, equipaggiamento e Persona prima di entrare nella TV.",
+      "Nel mondo TV conserva un salvataggio all'hub e raggiungi Heaven 10F per la sfida, prima di affrontare il boss conclusivo di Yomotsu Hirasaka.",
+      "Se manca l'invito, ricarica il salvataggio del 20 marzo e controlla i prerequisiti; non proseguire sperando che venga consegnato dopo il finale."
+    ],
+    "steps_en": [
+      "In the current run, complete Empress and defeat the six bosses listed under Return bosses. Conservative plan: do this before finishing Magatsu Inaba, ideally by December 22.",
+      "On March 20, create a separate save and follow the True/Golden investigation: do not agree to go home after your farewells.",
+      "After Igor gives you the Orb of Sight, leave and immediately re-enter the Velvet Room before speaking to the gas station attendant. Margaret should be alone and give you the Aqua Invitation.",
+      "Complete the attendant investigation; prepare healing, SP, equipment and Personas before entering the TV.",
+      "Keep a hub save in the TV World and reach Heaven 10F for the challenge before fighting Yomotsu Hirasaka's final boss.",
+      "If the invitation is missing, reload your March 20 save and check the prerequisites; do not proceed expecting it after the ending."
+    ],
+    "warnings_it": [
+      "La data è 20 marzo, non 21 marzo. La vittoria non serve per alcun ending; Marie MAX e tutte le quest non sono requisiti di questa sfida.",
+      "Le fonti divergono sull'ultima data utile dei prerequisiti. Il 22 dicembre è un anticipo prudente del nostro piano, non una scadenza tecnica dimostrata; un gennaio già iniziato non prova da solo che la sfida sia persa.",
+      "In Golden non dichiarare la sfida bloccata soltanto perché il clear precedente era un Bad Ending. La condizione del True precedente riguarda invece Izanagi-no-Okami."
+    ],
+    "warnings_en": [
+      "The date is March 20, not March 21. Winning is not required for any ending; maxing Marie and completing every quest are not prerequisites for this battle.",
+      "Sources disagree on the last possible prerequisite date. December 22 is our conservative planning target, not a proven technical deadline; having reached January does not by itself prove the battle is lost.",
+      "In Golden, do not declare the battle unavailable solely because the previous clear was a Bad Ending. A previous True Ending is instead relevant to Izanagi-no-Okami."
+    ],
+    "sourceUrls": ["https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/march-ng-plus-", "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/dungeons", "https://megatenwiki.com/wiki/New_Game%2B", "https://www.neoseeker.com/p4golden/Margaret"],
+    "guideSections": ["ngplus", "dicembre", "true", "salvataggi"]
+  },
+  {
+    "id": "dungeon_return_bosses",
+    "title_it": "Sei ritorni nei dungeon, sei ricompense",
+    "title_en": "Six dungeon returns, six rewards",
+    "category": "bosses",
+    "summary_it": "Dopo la storia dei singoli dungeon, torna nelle stanze finali quando il nuovo boss è disponibile. Registra separatamente vittoria e oggetto raccolto.",
+    "summary_en": "After each dungeon's story, revisit its final room when the new boss becomes available. Track the victory and collected item separately.",
+    "steps_it": [
+      "Yukiko's Castle, 8F: Contrarian King → Suzaku Feather per Yukiko. Dopo lo scontro esamina la zona davanti al trono.",
+      "Steamy Bathhouse, 11F: Intolerant Officer → Iron Plate per Kanji.",
+      "Marukyu Striptease, 11F: Momentary Child → Bear Claw per Teddie.",
+      "Void Quest, 10F: Escapist Soldier → Gaia Sword per Yu.",
+      "Secret Laboratory, B9F: Extreme Vessel → Algernon per Naoto; controlla il tavolo dopo la vittoria.",
+      "Heaven, 10F: Lost Okina → Chakra Ring. È un accessorio, non un'arma.",
+      "Abbina questi ritorni alla raccolta di materiali per quest già accettate. Prima di uscire controlla la stanza e l'inventario, poi salva."
+    ],
+    "steps_en": [
+      "Yukiko's Castle, 8F: Contrarian King → Suzaku Feather for Yukiko. Inspect the area in front of the throne after the battle.",
+      "Steamy Bathhouse, 11F: Intolerant Officer → Iron Plate for Kanji.",
+      "Marukyu Striptease, 11F: Momentary Child → Bear Claw for Teddie.",
+      "Void Quest, 10F: Escapist Soldier → Gaia Sword for Yu.",
+      "Secret Laboratory, B9F: Extreme Vessel → Algernon for Naoto; check the table after winning.",
+      "Heaven, 10F: Lost Okina → Chakra Ring. This is an accessory, not a weapon.",
+      "Combine these visits with material gathering for quests you have already accepted. Check the room and inventory before leaving, then save."
+    ],
+    "warnings_it": [
+      "Aver sconfitto lo Shadow della storia non equivale ad aver sconfitto il boss di ritorno.",
+      "Non aggiungere Reaper o un presunto secondo boss di Magatsu ai sei requisiti di Margaret.",
+      "Una vittoria ottenuta in un ramo poi abbandonato non viene trasferita alla linea finale."
+    ],
+    "warnings_en": [
+      "Defeating the story Shadow does not count as defeating the return boss.",
+      "Do not add the Reaper or a supposed second Magatsu boss to Margaret's six requirements.",
+      "A victory on a subsequently abandoned branch does not transfer to your final route."
+    ],
+    "sourceUrls": ["https://gamefaqs.gamespot.com/ps4/370927-persona-4-golden/cheats", "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/dungeons", "https://www.hxchector.com/persona-4-golden-walkthrough/yukikos-castle/", "https://www.hxchector.com/persona-4-golden-walkthrough/secret-laboratory/", "https://www.hxchector.com/persona-4-golden-walkthrough/heaven/"],
+    "guideSections": ["ngplus", "material_reserve", "quest_regole"]
+  },
+  {
+    "id": "reaper_hunt",
+    "title_it": "Reaper: tentativi controllati, non una comparsa garantita",
+    "title_en": "Reaper: controlled attempts, not a guaranteed spawn",
+    "category": "bosses",
+    "summary_it": "In Golden il Reaper può comparire già nella prima run attraverso i forzieri. Restare immobili ad aspettare, come in altri Persona, non è il metodo di questo gioco.",
+    "summary_en": "In Golden, the Reaper can appear from chests even on a first playthrough. Waiting in place, as in other Persona games, is not this game's method.",
+    "steps_it": [
+      "Prepara un salvataggio dedicato, cure, recupero SP e protezioni contro Luce/Oscurità; valuta la squadra prima di accettare l'avvertimento del forziere.",
+      "Per un ciclo noto, quando senti le catene cambia piano per terminare quell'occasione. Ricomincia a contare i forzieri normali; evita quelli dorati durante il tentativo.",
+      "Metodo comunemente documentato: dopo 20 aperture dal reset esci con Goho-M e salva; prepara un ritorno al 5F di Yukiko's Castle, che ha due forzieri.",
+      "Apri il primo forziere del 5F e ascolta. Se partono le catene, resta sullo stesso piano e prova il secondo forziere normale; la comparsa dipende comunque dal caso.",
+      "Se non compare, ricarica il salvataggio prima delle ultime aperture. Se le catene non partono quando previsto, ricontrolla il contatore invece di trattare il tentativo come garantito.",
+      "Dopo una vittoria controlla la ricompensa e salva prima di ripetere. I risultati casuali non sono una promessa di un'arma specifica al prossimo scontro."
+    ],
+    "steps_en": [
+      "Prepare a dedicated save, healing, SP recovery and Light/Dark protection; assess your party before accepting a chest warning.",
+      "For a known cycle, change floors when you hear chains to end that opportunity. Start counting normal chests again; avoid golden chests during the attempt.",
+      "Commonly documented method: after 20 openings from a reset, leave with Goho-M and save; prepare to return to Yukiko's Castle 5F, which has two chests.",
+      "Open the first chest on 5F and listen. If the chains begin, stay on that floor and try the second normal chest; the encounter is still random.",
+      "If it does not appear, reload the save before the final openings. If the chains do not begin when expected, recheck the count instead of treating the attempt as guaranteed.",
+      "After a victory, check the reward and save before repeating. Random results do not promise a specific weapon on the next fight."
+    ],
+    "warnings_it": [
+      "Le guide usano conteggi 20/21/22 non sempre coerenti: le catene e l'avvertimento effettivo del gioco hanno priorità sul numero annotato.",
+      "Dopo l'avvio delle catene, cambiare piano perde l'occasione. Un forziere normale può comunque non contenere il Reaper.",
+      "Non è un requisito dei finali o dell'invito di Margaret. Se costa troppi tentativi, conserva la preparazione e torna più avanti."
+    ],
+    "warnings_en": [
+      "Guides use 20/21/22 counts inconsistently: the actual chain sound and in-game warning take precedence over your written count.",
+      "Changing floors after the chains begin loses that opportunity. A normal chest may still not contain the Reaper.",
+      "It is not required for endings or Margaret's invitation. If attempts become costly, preserve your preparation and return later."
+    ],
+    "sourceUrls": ["https://www.neoseeker.com/p4golden/Reaper", "https://www.trueachievements.com/a381474/the-reaper-becomes-the-reaped-achievement", "https://www.hxchector.com/persona-4-golden-walkthrough/achievements-trophies/", "https://megatenwiki.com/wiki/New_Game%2B"],
+    "guideSections": ["ngplus", "salvataggi"]
+  },
+  {
+    "id": "compendium_archive",
+    "title_it": "Compendium: conserva le abilità, non solo il nome",
+    "title_en": "Compendium: preserve the build, not just the name",
+    "category": "personas",
+    "summary_it": "La registrazione è la tua copia riacquistabile. Una versione utile per Margaret può valere più di una versione di livello superiore senza l'abilità richiesta.",
+    "summary_en": "Registration is your purchasable backup. A build useful for Margaret may matter more than a higher-level version missing the requested skill.",
+    "steps_it": [
+      "Prima di fondere o congedare un Persona utile, controlla il Compendium e registra la versione attuale se è quella che vuoi conservare.",
+      "Confronta abilità, statistiche e costo prima di sovrascrivere una registrazione. Evita una registrazione in blocco quando stai conservando donatori specifici.",
+      "Tieni registrati i nove bersagli di Margaret con le abilità richieste; il nome del Persona da solo non basta.",
+      "Nel NG+ puoi richiamare una versione già registrata anche sopra il livello attuale di Yu; creare una nuova fusione resta soggetto al livello del protagonista.",
+      "Per ampliare la collezione, cerca le voci mancanti e le fusioni sbloccate dagli oggetti dei Social Link. Non è necessario massimizzare ogni link nella stessa run soltanto per riutilizzare il Compendium."
+    ],
+    "steps_en": [
+      "Before fusing or dismissing a useful Persona, check the Compendium and register its current build if that is the version you want to preserve.",
+      "Compare skills, stats and cost before overwriting a registration. Avoid registering everything at once while preserving specific skill donors.",
+      "Keep Margaret's nine targets registered with their requested skills; the Persona name alone is insufficient.",
+      "In NG+, you can summon a registered build above Yu's current level; creating a new fusion remains limited by the protagonist's level.",
+      "To expand the collection, look for missing entries and fusions unlocked by Social Link items. You do not need to max every link in the same run merely to reuse the Compendium."
+    ],
+    "warnings_it": ["Il Compendium segue il salvataggio caricato. Una registrazione fatta dopo il checkpoint non rimane quando torni indietro.", "Izanagi-no-Okami è un'eccezione: non si registra nel Compendium di Golden."],
+    "warnings_en": ["The Compendium follows the loaded save. A registration made after a checkpoint is lost when you return to that checkpoint.", "Izanagi-no-Okami is an exception: it cannot be registered in Golden's Compendium."],
+    "sourceUrls": ["https://www.hxchector.com/persona-4-golden-walkthrough/persona-guide/", "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/answers/579968-can-i-summon-a-persona-from-compendium-if-its-higher-level-than-me", "https://www.rpgsite.net/feature/9837-persona-4-golden-fusion-solutions-for-the-empress-social-link-margaret", "https://megatenwiki.com/wiki/Izanagi-no-Okami"],
+    "guideSections": ["ngplus", "salvataggi"]
+  },
+  {
+    "id": "fusion_preview",
+    "title_it": "Fusioni: controlla l'anteprima prima di spendere",
+    "title_en": "Fusion: inspect the preview before spending",
+    "category": "personas",
+    "summary_it": "Usa le ricette Golden verificate come percorso; usa l'anteprima del gioco come controllo finale di bersaglio, livello ed eredità.",
+    "summary_en": "Use the verified Golden recipes as your route; use the game's preview as the final check of target, level and inheritance.",
+    "steps_it": [
+      "Registra gli ingredienti e salva prima di una catena costosa. Annota il livello attuale dei tre ingredienti se usi una fusione triangolare.",
+      "Nelle fusioni normali a due contano i livelli base; nelle triangolari il Persona di livello attuale più alto influisce sull'Arcano del risultato. Alzare i donatori può cambiare una ricetta triangolare.",
+      "In Golden seleziona manualmente l'abilità ereditabile. Controlla che il donatore la possieda ancora: raggiungere un livello in passato non basta se l'hai cancellata.",
+      "Esempio verificato: Sylph con Sukukaja + Cu Sith → Ippon-Datara, livello base 17, scegliendo Sukukaja in eredità. Se l'anteprima non coincide, fermati e ricontrolla i nomi.",
+      "Le fusioni a quattro, cinque e sei ingredienti si sbloccano il 10 luglio. I bersagli speciali usano ingredienti fissi: un percorso alternativo può preparare diversamente l'abilità, senza cambiare la combinazione finale.",
+      "Dopo la fusione verifica nome e abilità nel risultato effettivo, poi registra. Un incidente di fusione può produrre qualcosa di diverso dall'anteprima."
+    ],
+    "steps_en": [
+      "Register ingredients and save before an expensive chain. Record all three current ingredient levels when using a triangle fusion.",
+      "Normal two-Persona fusion uses base levels; in triangle fusion, the Persona with the highest current level affects the resulting Arcana. Leveling donors can change a triangle recipe.",
+      "In Golden, choose inheritable skills manually. Check that the donor still has the skill: having reached its learning level previously is not enough if you deleted it.",
+      "Verified example: Sylph with Sukukaja + Cu Sith → Ippon-Datara, base level 17, with Sukukaja selected for inheritance. If the preview differs, stop and check the names.",
+      "Four-, five- and six-ingredient fusions unlock on July 10. Special targets have fixed ingredients: an alternative route can prepare the skill differently without changing the final combination.",
+      "After fusion, check the actual result's name and skill, then register it. A fusion accident can produce something different from the preview."
+    ],
+    "warnings_it": ["Le ricette e il calcolatore usano i dati di Golden, non la sola tabella di Persona 4 originale.", "Non annullare ripetutamente per ottenere abilità casuali come nelle guide PS2: Golden permette la selezione manuale."],
+    "warnings_en": ["The recipes and calculator use Golden data, not just the original Persona 4 table.", "Do not repeatedly cancel to reroll skills as PS2 guides suggest: Golden allows manual selection."],
+    "sourceUrls": ["https://www.rpgsite.net/feature/9837-persona-4-golden-fusion-solutions-for-the-empress-social-link-margaret", "https://aqiu384.github.io/megaten-database/fusion-theory", "https://github.com/aqiu384/megaten-fusion-tool/tree/0b207612f6cdcff092e62af16f5c355271a1d892/src/app/p4/data", "https://www.hxchector.com/persona-4-golden-walkthrough/persona-guide/"],
+    "guideSections": ["ngplus"]
+  },
+  {
+    "id": "skill_card_library",
+    "title_it": "Skill Card: costruisci una biblioteca riutilizzabile",
+    "title_en": "Skill Cards: build a reusable library",
+    "category": "personas",
+    "summary_it": "Registra le nuove carte con Marie prima di consumarle: potrai comprarne altre copie per completare build e richieste.",
+    "summary_en": "Register new cards with Marie before using them: you can then buy more copies for builds and requests.",
+    "steps_it": [
+      "Raccogli le carte Sword durante Shuffle Time. Prima di usare una carta rara, controlla se è già nella biblioteca della Velvet Room.",
+      "Dai a Marie una carta non registrata; verifica che sia comparsa nella lista acquistabile. Il registro delle carte passa al NG+.",
+      "A Chagall Café, Okina City, equipaggia il Persona con l'abilità segnata dall'icona della carta. Il caffè consuma tempo; la prima visita è un'eccezione e dà Dia.",
+      "Una Skill Card insegna l'abilità a un Persona di Yu, non al Persona di un compagno. Controlla quale abilità sostituirai quando tutti gli spazi sono occupati.",
+      "Per Card Collector servono 100 carte diverse registrate, non 100 acquisti della stessa carta. Usa la lista di Marie come controllo e distribuisci la raccolta fra dungeon diversi."
+    ],
+    "steps_en": [
+      "Collect Sword cards during Shuffle Time. Before using a rare card, check whether it is already in the Velvet Room library.",
+      "Give Marie an unregistered card and check that it appears in the purchase list. The registered card library carries into NG+.",
+      "At Chagall Café in Okina City, equip the Persona whose desired skill has the card icon. Coffee consumes time; the first visit is an exception and gives Dia.",
+      "A Skill Card teaches a skill to one of Yu's Personas, not a teammate's Persona. Check which skill you will replace when all slots are occupied.",
+      "Card Collector requires 100 different registered cards, not 100 purchases of one card. Use Marie's list to check progress and gather cards across different dungeons."
+    ],
+    "warnings_it": ["Possedere una carta nell'inventario non significa averla registrata.", "Una carta non registrata consumata su un Persona non viene automaticamente aggiunta alla biblioteca."],
+    "warnings_en": ["Having a card in your inventory does not mean you have registered it.", "Using an unregistered card on a Persona does not automatically add it to the library."],
+    "sourceUrls": ["https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/skill-cards", "https://www.hxchector.com/persona-4-golden-walkthrough/items/", "https://www.hxchector.com/persona-4-golden-walkthrough/achievements-trophies/", "https://www.trueachievements.com/a381466/card-collector-achievement"],
+    "guideSections": ["marie", "ngplus"]
+  },
+  {
+    "id": "risette_250",
+    "title_it": "Hardcore Risette Fan: diversifica e registra",
+    "title_en": "Hardcore Risette Fan: vary encounters and keep records",
+    "category": "completion",
+    "summary_it": "L'obiettivo richiede 250 battute diverse di navigazione di Rise. Ripetere la stessa frase non aumenta il totale delle frasi uniche.",
+    "summary_en": "The objective requires 250 different Rise navigation lines. Hearing the same line repeatedly does not increase the unique-line total.",
+    "steps_it": [
+      "Da quando Rise naviga, annota le nuove frasi effettivamente ascoltate in combattimento con il relativo riquadro; tieni distinti personaggio, condizione e frase.",
+      "Alterna i compagni. Cerca occasioni diverse: vantaggio iniziale, gruppi di dimensioni differenti, debolezze, atterramenti multipli e situazioni di difficoltà dei singoli membri.",
+      "Per le condizioni alterate usa nemici gestibili e una scorta di cure. Non lasciare Yu in pericolo soltanto per aspettare una battuta.",
+      "Conserva i progressi salvando dopo la sessione. Se ricarichi uno stato precedente, non sommare automaticamente le frasi annotate nei due rami.",
+      "Se manca lo sblocco, individua le categorie poco esplorate e cambia squadra o situazione. Il Companion non legge il contatore interno del gioco."
+    ],
+    "steps_en": [
+      "Once Rise becomes the navigator, record new lines actually heard in battle with their dialogue box; distinguish the character, trigger and spoken line.",
+      "Rotate teammates. Seek different situations: opening advantage, different enemy group sizes, weaknesses, multiple knockdowns and individual teammates getting into trouble.",
+      "Use manageable enemies and carry cures when exploring ailment triggers. Do not leave Yu in danger simply to wait for a line.",
+      "Preserve progress by saving after the session. If you load an earlier state, do not automatically add together the lines noted on both branches.",
+      "If the achievement has not unlocked, identify underexplored categories and change your team or situation. The Companion does not read the game's internal counter."
+    ],
+    "warnings_it": [
+      "Non trattare i commenti dell'esplorazione o della schermata Analysis come 250 battute valide.",
+      "Le fonti discordano su alcune battute dei boss e sul trasporto del contatore fra run: il piano prudente punta a 250 battute valide nella stessa linea di salvataggi.",
+      "Più trigger possono competere per la stessa battuta. Nessuna combinazione di nemico e azione garantisce un tempo di completamento."
+    ],
+    "warnings_en": [
+      "Do not treat exploration or Analysis-screen comments as 250 qualifying lines.",
+      "Sources disagree about some boss lines and counter carryover between runs: the conservative plan targets 250 qualifying lines on one save lineage.",
+      "Several triggers can compete for the same dialogue opportunity. No enemy/action combination guarantees a completion time."
+    ],
+    "sourceUrls": ["https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/hardcore-risette-fan", "https://steamcommunity.com/sharedfiles/filedetails/?id=2181123046", "https://www.trueachievements.com/a381468/hardcore-risette-fan-achievement"],
+    "guideSections": ["ngplus", "salvataggi"]
+  },
+  {
+    "id": "books_32",
+    "title_it": "Compulsive Reader: tutti i 32 libri",
+    "title_en": "Compulsive Reader: all 32 books",
+    "category": "collections",
+    "summary_it": "In Golden sono 32 libri e vanno letti interamente nella stessa run. Avere il libro non equivale ad averlo finito.",
+    "summary_en": "Golden has 32 books, all of which must be fully read in one playthrough. Owning a book is not the same as finishing it.",
+    "steps_it": [
+      "Controlla la sezione Libri prima degli inviti sportivi: 29 maggio, telefonata del 15 luglio per l'uscita del 17, e 10 agosto. I ranghi di Strength influenzano gli inviti.",
+      "Proteggi anche il festival del 21 agosto e pianifica gli otto pasti da Aiya per The Ramen Way. Usa la guida collegata per le condizioni precise, senza presumere che tutti i libri siano in negozio.",
+      "Completa la catena quest 18 → 20 → 34 → 40 → 45 per i cinque libri premio e compra le nuove uscite di Yomenaido.",
+      "Dal 4 agosto compra e completa Hyperspeed Reading: poi puoi leggere due capitoli per sessione.",
+      "A casa controlla dal divano quali libri restano da finire. Dedica le serate libere ai capitoli rimanenti prima che termini il calendario giocabile."
+    ],
+    "steps_en": [
+      "Check the Books section before the sports invitations: May 29, the July 15 call for the July 17 outing, and August 10. Strength ranks affect these invitations.",
+      "Protect the August 21 festival too, and plan eight Aiya meals for The Ramen Way. Use the linked guide for the exact conditions rather than assuming every book is sold in the shop.",
+      "Complete quest chain 18 → 20 → 34 → 40 → 45 for its five reward books, and buy Yomenaido's new releases.",
+      "From August 4, buy and finish Hyperspeed Reading: you can then read two chapters per session.",
+      "At home, check the sofa menu for unfinished books. Use free evenings for remaining chapters before the playable calendar ends."
+    ],
+    "warnings_it": ["Le date d'uscita in libreria sono disponibilità, non scadenze di acquisto.", "Un libro perso in un evento unico può impedire il completamento di questa run. I libri letti in rami alternativi non si sommano.", "Non serve imporre una romance soltanto per seguire il piano prudente del festival già descritto nella guida."],
+    "warnings_en": ["Bookstore release dates are availability dates, not purchase deadlines.", "Missing a one-time event book can prevent completion in this run. Books read on alternative branches do not add together.", "You do not need to impose a romance merely to follow the conservative festival plan already described in the guide."],
+    "sourceUrls": ["https://www.rpgsite.net/feature/9851-persona-4-golden-books-how-to-get-every-book-for-the-compulsive-reader-achievement", "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/books", "https://steamcommunity.com/sharedfiles/filedetails/?id=2134406411"],
+    "guideSections": ["libri", "quest_18", "quest_20", "quest_34", "quest_40", "quest_45"]
+  },
+  {
+    "id": "combat_loadout",
+    "title_it": "Prima del boss: affinità, cure e ruoli",
+    "title_en": "Before a boss: affinities, recovery and roles",
+    "category": "combat",
+    "summary_it": "Controllo pratico della squadra: sopravvivere e mantenere le cure disponibili conta più del solo numero d'attacco dell'arma.",
+    "summary_en": "A practical party check: survival and reliable healing matter more than a weapon's attack number alone.",
+    "steps_it": [
+      "Leggi la schermata del Persona equipaggiato da Yu. Weak è debolezza; Resist riduce il danno, Null lo annulla, Repel lo rimanda e Drain recupera HP da quell'elemento.",
+      "Prepara almeno un'azione di danno alternativa contro nemici che annullano, riflettono o assorbono il tuo attacco principale.",
+      "Controlla le debolezze dei compagni e gli effetti scritti degli accessori. Non scambiare aumento dell'evasione per immunità.",
+      "Porta recupero HP/SP, resurrezione e cure per gli stati previsti. Silence impedisce le abilità e blocca anche il cambio Persona di Yu; cura lo stato con un compagno o un oggetto.",
+      "Cura Fear contro chi dispone di Ghastly Wail. Quando il boss prepara un colpo potenziato, valuta Guard e la difesa invece di consumare ogni turno in attacco.",
+      "Prima della porta del boss controlla chi può curare se il guaritore è fuori combattimento. Salva un assetto recuperabile e modifica una cosa alla volta dopo una sconfitta."
+    ],
+    "steps_en": [
+      "Read Yu's equipped Persona screen. Weak indicates vulnerability; Resist reduces damage, Null cancels it, Repel reflects it and Drain restores HP from that element.",
+      "Prepare at least one alternative damage option for enemies that nullify, repel or absorb your main attack.",
+      "Check teammates' weaknesses and the written accessory effects. Do not confuse increased evasion with immunity.",
+      "Carry HP/SP recovery, revival and cures for expected ailments. Silence prevents skills and also stops Yu from changing Persona; use a teammate or item to cure it.",
+      "Cure Fear against enemies with Ghastly Wail. When a boss prepares a charged attack, consider Guard and defense rather than spending every turn attacking.",
+      "Before entering the boss room, check who can heal if your main healer is incapacitated. Save a recoverable setup and change one thing at a time after a defeat."
+    ],
+    "warnings_it": ["Resistenze e abilità possono cambiare durante uno scontro; non ripetere automaticamente lo stesso elemento.", "Una build utile per farmare battute di Rise non è necessariamente adatta a un boss: ripristina protezioni e cure prima della sfida."],
+    "warnings_en": ["Resistances and abilities may change during a fight; do not automatically repeat the same element.", "A setup for collecting Rise lines is not necessarily suitable for a boss: restore protection and healing before the challenge."],
+    "sourceUrls": ["https://www.hxchector.com/persona-4-golden-walkthrough/persona-guide/", "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/gameplay-mechanics", "https://megamitensei.fandom.com/wiki/Status_Changes_in_Persona_4", "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/march-ng-plus-"],
+    "guideSections": ["ngplus", "true", "golden"]
+  },
+  {
+    "id": "shuffle_sweep",
+    "title_it": "Shuffle Time: pianifica lo Sweep Bonus",
+    "title_en": "Shuffle Time: plan a Sweep Bonus",
+    "category": "combat",
+    "summary_it": "Prendere tutte le carte attiva lo Sweep Bonus e facilita il successivo Shuffle Time. Scegli in base all'obiettivo della sessione.",
+    "summary_en": "Taking every card activates a Sweep Bonus and improves the next Shuffle Time. Choose according to the session's objective.",
+    "steps_it": [
+      "Prima di scegliere, conta carte rimaste e pescate disponibili. Cerca una sequenza che usi le carte con pescate aggiuntive per esaurire il tavolo.",
+      "Uno Sweep garantisce Shuffle Time dopo la successiva vittoria idonea e permette di partire con tre pescate invece di una.",
+      "Per materiali di quest, valuta il costo delle carte negative: Lovers elimina gli oggetti ottenuti dal combattimento. Non sacrificare un drop necessario solo per completare lo Sweep.",
+      "Per il Compendium cerca Persona nuovi; per la biblioteca delle abilità cerca Sword. Le opportunità cambiano con il dungeon.",
+      "Registra dopo il giro un Persona che hai migliorato e le nuove Skill Card. La crescita utile va conservata nel salvataggio prima di ricaricare un ramo."
+    ],
+    "steps_en": [
+      "Before selecting, count remaining cards and available draws. Look for an order that uses extra-draw cards to clear the table.",
+      "A Sweep guarantees Shuffle Time after the next eligible victory and starts it with three draws instead of one.",
+      "When collecting quest materials, assess negative-card costs: Lovers removes items earned from that battle. Do not sacrifice a needed drop solely to complete a Sweep.",
+      "Look for new Personas for the Compendium, or Sword cards for the skill library. Available opportunities vary by dungeon.",
+      "After the expedition, register any improved Persona and new Skill Cards. Preserve useful growth in a save before loading another branch."
+    ],
+    "warnings_it": ["Non tutte le vittorie possono produrre Shuffle Time: non contare su uno Sweep dopo i boss.", "L'achievement Fill Your Hand richiede 50 Sweep Bonus; una sola lunga sessione non è un requisito."],
+    "warnings_en": ["Not every victory can produce Shuffle Time: do not expect a Sweep after bosses.", "Fill Your Hand requires 50 Sweep Bonuses; completing them in one long session is not a requirement."],
+    "sourceUrls": ["https://megatenwiki.com/wiki/Shuffle_Time_in_Persona_4_Golden", "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/gameplay-mechanics", "https://steamcommunity.com/achievements/1113000"],
+    "guideSections": ["material_reserve", "quest_regole", "ngplus"]
+  },
+  {
+    "id": "completion_strategy",
+    "title_it": "Completismo: scegli cosa appartiene a questa run",
+    "title_en": "Completion: decide what belongs in this run",
+    "category": "completion",
+    "summary_it": "Finali, quest e achievement sono obiettivi distinti. Una raccolta efficiente protegge prima gli eventi mancabili e conserva una linea principale coerente.",
+    "summary_en": "Endings, quests and achievements are separate objectives. Efficient completion protects missable events first and preserves one consistent main route.",
+    "steps_it": [
+      "Apri l'elenco della tua piattaforma: Steam elenca 50 achievement. Il linguaggio dei trofei PlayStation e del platino non sostituisce la verifica dello stato su Steam.",
+      "Scegli una linea di salvataggi per libri, boss di ritorno, quest e collezioni. Usa rami separati per gli ending e torna poi al checkpoint previsto.",
+      "Distingui i prerequisiti: Adachi per Complice; Marie e ricerca per Golden; Empress e boss di ritorno per Margaret. Tutti i Social Link MAX sono un obiettivo ulteriore, non un requisito generale degli ending.",
+      "Prima di avanzare un mese controlla inviti, libri e catene di quest. Le raccolte ripetibili nei dungeon vengono dopo gli eventi con una sola occasione.",
+      "Quando un achievement si sblocca, controllalo nella piattaforma. Se vuoi conservare anche ricompense e progressi nel gioco, salva nel ramo principale prima di ricaricare.",
+      "Mantieni clear data True/Golden per il futuro NG+ di Izanagi-no-Okami; non spostare l'obiettivo della run attuale solo per cercare di fondere qualcosa che il suo clear di origine non ha sbloccato."
+    ],
+    "steps_en": [
+      "Open your platform's list: Steam lists 50 achievements. PlayStation trophy and platinum terminology does not replace checking your actual Steam status.",
+      "Choose one save lineage for books, return bosses, quests and collections. Use separate branches for endings, then reload the intended checkpoint.",
+      "Distinguish prerequisites: Adachi for Accomplice; Marie and the search for Golden; Empress and return bosses for Margaret. Maxing every Social Link is a separate objective, not a universal ending requirement.",
+      "Before advancing a month, check invitations, books and quest chains. Repeatable dungeon collection comes after one-time events.",
+      "When an achievement unlocks, check it on the platform. To retain in-game rewards and progress too, save on the main branch before reloading.",
+      "Keep True/Golden clear data for a future Izanagi-no-Okami NG+; do not derail this run to pursue a fusion its originating clear has not unlocked."
+    ],
+    "warnings_it": ["Le spunte manuali del Companion non assegnano achievement e non provano che Steam li abbia registrati.", "Il totale di ending visti non è un indicatore del completamento di libri, Social Link o quest nella partita caricata."],
+    "warnings_en": ["Manual Companion checkmarks do not award achievements or prove that Steam recorded them.", "The total of endings seen does not indicate book, Social Link or quest completion in the loaded game."],
+    "sourceUrls": ["https://steamcommunity.com/achievements/1113000", "https://www.playstationtrophies.org/game/persona-4-golden-ps4/trophies/", "https://www.rpgsite.net/feature/9824-persona-4-golden-endings-guide-true-ending-requirements-how-to-get-the-canon-end", "https://megatenwiki.com/wiki/New_Game%2B"],
+    "guideSections": ["checklist", "salvataggi", "libri", "ngplus", "quest_regole"]
+  },
+  {
+    "id": "izanagi_no_okami",
+    "title_it": "Izanagi-no-Okami: pianifica il clear giusto",
+    "title_en": "Izanagi-no-Okami: prepare the right clear data",
+    "category": "ngplus",
+    "summary_it": "La fusione è un obiettivo del NG+ sbloccato dal True Ending. Non serve per vedere il True o l'epilogo Golden.",
+    "summary_en": "This fusion is an NG+ objective unlocked by the True Ending. It is not needed to see the True Ending or Golden epilogue.",
+    "steps_it": [
+      "Se la tua attuale seconda run deriva soltanto da un Bad Ending, termina prima True/Golden e conserva quel clear data per avviare un nuovo ciclo.",
+      "Nel ciclo idoneo raggiungi il 10 luglio, quando si aprono le fusioni speciali, e porta Yu almeno al livello 91.",
+      "Prepara i dodici ingredienti: Izanagi, Sandman, Nata Taishi, Girimehkala, Norn, Okuninushi, Orthrus, Kartikeya, Mithra, Tzitzimitl, Cu Chulainn e Legion.",
+      "Controlla Norn in anticipo: puoi richiamarne una versione già registrata; per crearla devi soddisfare il suo sblocco Fortune MAX e usare Clotho, Lachesis e Atropos.",
+      "Registra gli ingredienti, salva e seleziona la fusione Dodecagon. Controlla l'anteprima e il risultato; conserva un salvataggio dopo la creazione se vuoi mantenere il Persona."
+    ],
+    "steps_en": [
+      "If your current second run derives only from a Bad Ending, first finish True/Golden and keep that clear data to start a new cycle.",
+      "In the eligible cycle, reach July 10 when special fusions open, and raise Yu to at least level 91.",
+      "Prepare the twelve ingredients: Izanagi, Sandman, Nata Taishi, Girimehkala, Norn, Okuninushi, Orthrus, Kartikeya, Mithra, Tzitzimitl, Cu Chulainn and Legion.",
+      "Check Norn early: you can summon an already registered version; creating it requires its max-Fortune unlock and Clotho, Lachesis and Atropos.",
+      "Register the ingredients, save and select Dodecagon fusion. Check the preview and result; keep a post-fusion save if you want to retain the Persona."
+    ],
+    "warnings_it": ["Vedere il True e poi ricaricare un vecchio slot non aggiunge retroattivamente questo sblocco alla run caricata.", "Izanagi-no-Okami non può essere registrato nel Compendium di Golden: non congedarlo aspettandoti di ricomprarlo.", "Non applicare la ricetta o il sistema DLC di Persona 5 Royal a Golden."],
+    "warnings_en": ["Seeing the True Ending and then loading an old slot does not retroactively add this unlock to the loaded run.", "Izanagi-no-Okami cannot be registered in Golden's Compendium: do not dismiss it expecting to buy it back.", "Do not apply Persona 5 Royal's recipe or DLC system to Golden."],
+    "sourceUrls": ["https://github.com/aqiu384/megaten-fusion-tool/tree/0b207612f6cdcff092e62af16f5c355271a1d892/src/app/p4/data", "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/persona-compendium", "https://www.hxchector.com/persona-4-golden-walkthrough/persona-guide/izanagi-no-okami/", "https://www.playstationtrophies.org/game/persona-4-golden-ps4/guide/", "https://megatenwiki.com/wiki/Izanagi-no-Okami"],
+    "guideSections": ["ngplus", "true", "golden", "salvataggi"]
+  }
+]

@@ -4,11 +4,18 @@
 
 An offline Windows companion for **Persona 4 Golden**: follow ending routes, track side quests and prepare Margaret’s fusion requests. Choose your goals before playing, then keep a small, always-on-top checklist beside the game. The interface and textual guides are available in Italian and English.
 
-**Full story spoilers.** This is an independent fan project, with no affiliation with or endorsement by ATLUS or SEGA. Version **1.4.1**.
+**Full story spoilers.** This is an independent fan project, with no affiliation with or endorsement by ATLUS or SEGA. Version **1.5.0**.
 
-Version 1.4.1 adds a session planner, a dedicated checklist overlay and clearer navigation in a yellow-and-black TV-inspired interface. The gameplay guide content is unchanged from 1.2.0.
+Version 1.5.0 adds a session planner, a dedicated checklist overlay and clearer navigation in a yellow-and-black TV-inspired interface. The gameplay guide content is unchanged from 1.2.0.
 
 ![P4G Companion in English](docs/screenshots/home-en.png)
+
+## New in 1.5
+
+- **Complete Inaba**: a manual game calendar with 25 verified, bilingual reminders.
+- Collection goals grouped by dungeon, built from all 69 canonical quests and linked to your session overlay.
+- 13 completionist guides: NG+ carryover, Margaret, Reaper, return bosses, books, Compendium, Skill Cards, Risette and combat preparation.
+- Game date, route, Social Link ranks and progress remain separate for each diary branch. Unknown requirements stay unknown; safe planning targets are not labelled as hard deadlines.
 
 ## What changed in 1.4
 
