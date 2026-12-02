@@ -4,13 +4,20 @@
 
 Un’app Windows offline per **Persona 4 Golden**: segui i percorsi dei finali, registra le quest e prepara le richieste di fusione di Margaret. Scegli gli obiettivi prima di giocare e tieni accanto al gioco una piccola lista sempre in primo piano. L’interfaccia e le guide testuali sono disponibili in italiano e inglese.
 
-**Spoiler integrali della storia.** È un progetto indipendente realizzato da fan, senza affiliazione o approvazione di ATLUS o SEGA. Versione **1.5.0**.
+**Spoiler integrali della storia.** È un progetto indipendente realizzato da fan, senza affiliazione o approvazione di ATLUS o SEGA. Versione **1.6.0**.
 
-La versione 1.5.0 aggiunge il piano della sessione, un overlay dedicato alla lista e una navigazione più chiara, con grafica gialla e nera ispirata alle TV di Persona 4. I contenuti della guida di gioco restano quelli della versione 1.2.0.
+![Stato della partita e promemoria del 29 maggio](docs/screenshots/run-it.png)
 
-![P4G Companion](docs/screenshots/home-en.png)
+## Novità della 1.6
 
-## Novità della 1.5
+- **Apri la data del bivio.** Nel tab **Risposte** ogni gruppo mostra le scelte di un luogo e giorno. Per Bad Ending 3 trovi aperte le istruzioni del 5 dicembre. [Anteprima della schermata](docs/screenshots/bad3-answers-it.png)
+- **Guarda cosa fare oggi.** Imposta il giorno mostrato in Persona 4 Golden, il percorso e i ranghi di Adachi e Marie. La Home apre il finale scelto nel diario e dà precedenza agli eventi vicini. In agenda puoi segnare i salvataggi dei personaggi e i libri già ottenuti, oppure ripristinare il promemoria.
+- **Prepara l’overlay.** Premi **Cosa fare** per leggere le istruzioni di un promemoria. Con **+ Nella sessione** lo ritrovi accanto al gioco. Ogni evento ha una voce propria, anche quando due libri sono descritti nello stesso capitolo.
+- **Segui una catena di quest.** Nel catalogo puoi digitare un numero come `Q05`. Apri **Quest collegate** per vedere lo stato dei prerequisiti nel tuo ramo, leggere le eventuali riserve delle fonti e tornare alla richiesta di partenza.
+- **Porta Margaret nella sessione.** Apri un rango della Velvet Room per aggiungere alla lista la Persona e l’abilità richieste. Il collegamento nell’overlay riapre le ricette di quel rango.
+
+
+## Contenuti introdotti nella 1.5
 
 - **Completa Inaba**: calendario manuale della partita con 25 promemoria verificati e bilingui.
 - Raccolta per dungeon dalle 69 quest, con nemici, oggetti, piani, avvisi e aggiunta alla sessione overlay.
@@ -29,7 +36,7 @@ Corretto anche il livello di primo piano dell’overlay su Windows.
 
 ## Scaricare e avviare
 
-1. Apri [Releases](https://github.com/EdoXBroS12/P4G-Companion/releases) e scarica **P4G_Companion_Windows.zip**.
+1. Apri [Releases](https://github.com/EdoXBroS12/P4G-Companion/releases) e scarica **P4G_Companion_1.6.0_Windows.zip**.
 2. In Windows scegli **Estrai tutto**. Conserva la cartella completa **P4G_Companion_Windows**, con tutti i suoi file e sottocartelle.
 3. Apri la cartella estratta e avvia **P4G Companion.exe**. Lascia l’eseguibile nella cartella: avviarlo direttamente dallo ZIP o spostare soltanto l’EXE lascia indietro i file necessari. È l’app desktop; non servono browser, Node.js o Python.
 4. Scegli la lingua con **IT / EN** nell’intestazione. Apri **Piano / Overlay** per preparare la sessione oppure scegli un finale, il catalogo quest o la guida di Margaret.
@@ -86,7 +93,7 @@ Nelle impostazioni puoi regolare testo e opacità. I menu con ricerca funzionano
 
 ## Diario e rami di salvataggio
 
-La guida inclusa usa una partita di esempio in New Game+ dal **22 maggio**, con ranghi Social Link e slot numerati di riferimento. Frasi come «dal tuo 22 maggio» descrivono quello scenario: **non sono una lettura in tempo reale della tua partita**. Verifica data, ranghi e slot effettivi prima di seguirne il calendario. La guida non include l'importazione di un salvataggio del gioco o del diario personale di un giocatore.
+La guida illustrata usa una partita di esempio in New Game+ dal **22 maggio**, con ranghi Social Link e slot numerati di riferimento. Frasi come «dal tuo 22 maggio» descrivono quello scenario: **non sono una lettura in tempo reale della tua partita**. La home permette di inserire data e ranghi per filtrare i promemoria, ma non importa salvataggi. Verifica la data e lo slot effettivi prima di seguire un percorso.
 
 Il diario è un registro manuale: non legge, modifica o sincronizza i salvataggi del gioco. Segna una quest completata soltanto dopo aver controllato il registro del gioco.
 

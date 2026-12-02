@@ -4,9 +4,9 @@
   "verification_date": "2026-11-08",
   "current_run": {
     "date": "22 maggio, pomeriggio",
-    "source": "Lettura in sola lettura del salvataggio locale, comunicata dall'agente principale",
+    "source": "Scenario di riferimento delle schede illustrate",
     "ng_plus": true,
-    "kanji_rescued": "Dichiarato dal giocatore; non equivale ad avere accettato le quest del dungeon",
+    "kanji_rescued": "Già salvato nello scenario di riferimento. Verifica le quest accettate nel registro del gioco.",
     "adachi_rank": 1,
     "marie_rank": 2,
     "margaret_rank": 2,

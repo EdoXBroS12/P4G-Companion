@@ -42,6 +42,8 @@ npm run build
 
 Test the resulting executable as well as the development app. Unit and content checks do not replace interactive Windows tests of focus, keyboard navigation, overlay placement, imports or closing the window immediately after a change.
 
+With Playwright available to Node, run `node scripts/check-session-flow.cjs` to exercise the journal, quest links, calendar and Margaret pins in the native window and overlay. Set `P4G_TEST_EXE` to the full executable path to test the packaged app. The check creates a disposable diary.
+
 ## Change content and translations together
 
 Keep canonical IDs, route keys, quest numbers, filenames and source references stable. Preserve original English game dialogue and proper names. Translate explanations; do not invent a new English option to make a sentence sound smoother.

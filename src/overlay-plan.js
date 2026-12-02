@@ -8,12 +8,21 @@ const newId = () => 'plan-' + (globalThis.crypto?.randomUUID?.() || Date.now().t
 const kindAndRef = (kind, ref) => {
   const value = String(ref ?? '');
   if (kind === 'quest' && /^(?:[1-9]|[1-6][0-9])$/.test(value)) return { kind: 'quest', ref: value };
-  if ((kind === 'chapter' || kind === 'mastery') && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,99}$/.test(value)) return {kind,ref:value};
+  if (kind === 'margaret' && /^(?:[2-9]|10)$/.test(value)) return { kind, ref: value };
+  if (['chapter', 'mastery', 'calendar'].includes(kind) && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,99}$/.test(value)) return {kind,ref:value};
   const route = value.split('@');
   if (kind === 'route' && PLAN_ROUTES.has(route[0]) && (route.length === 1 ||
       route.length === 2 && /^[a-zA-Z0-9_-]{1,100}$/.test(route[1]))) return { kind: 'route', ref: value };
   return { kind: 'manual', ref: '' };
 };
+
+export function calendarPinControl(row, items, button) {
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,99}$/.test(row.id)) return '';
+  if (items.some(item => item.kind === 'calendar' && item.ref === row.id)) {
+    return button('Nella sessione · apri lista', 'go', 'data-view="plan"', 'small');
+  }
+  return button('+ Nella sessione', 'calendar-pin', `data-id="${row.id}"`, 'small');
+}
 
 export function ensurePlan(profile) {
   if (!profile || typeof profile !== 'object' || Array.isArray(profile)) throw new TypeError('A diary profile is required');
@@ -121,11 +130,17 @@ export function createOverlayPlan(c) {
   }
   function addSuggestion(kind, ref) {
     if (kind === 'quest') return addQuest(ref);
+    if (kind === 'margaret') {
+      const target = margaretTarget(ref);
+      return target ? addPlanItem(profile(), {
+        kind, ref: String(target.rank), text: `Margaret ${target.rank} · ${target.name} + ${target.skill}`,
+      }) : { ok: false, reason: 'missing' };
+    }
     const reading = readingItem();
     return reading && kind === 'route' && reading.ref === String(ref)
       ? addPlanItem(profile(), reading) : { ok: false, reason: 'missing' };
   }
-  const typeLabel = item => item.kind === 'chapter' ? 'Capitolo della guida' : item.kind === 'mastery' ? 'Contenuto avanzato' : item.kind === 'quest' ? 'Quest' : item.kind === 'route' ? 'Percorso della guida' : 'Promemoria';
+  const typeLabel = item => ({ chapter: 'Capitolo della guida', calendar: 'Promemoria del calendario', mastery: 'Contenuto avanzato', margaret: 'Richiesta di Margaret', quest: 'Quest', route: 'Percorso della guida' })[item.kind] || 'Promemoria';
   const action = (name, label, extra = '', icon = '', disabled = false) => `<button type="button" class="plan-button ${icon ? 'plan-icon-button' : ''}" data-action="${name}" ${extra} ${disabled ? 'disabled' : ''} aria-label="${e(label)}" title="${e(label)}">${icon ? `<span aria-hidden="true">${icon}</span>` : e(label)}</button>`;
   const linked = item => item.kind !== 'manual' ? action('plan-open', 'Apri guida', `data-plan-id="${rawEsc(item.id)}" data-plan-kind="${item.kind}" data-plan-ref="${rawEsc(item.ref)}"`, '↗') : '';
   const count = items => `<span class="plan-progress-count"><strong>${items.filter(item => item.done).length}/${items.length}</strong><span>${e('completati')}</span></span>`;
@@ -151,6 +166,21 @@ export function createOverlayPlan(c) {
     const items = ensurePlan(profile()).items;
     const present = items.some(entry => entry.kind === 'quest' && entry.ref === item.ref);
     return `<button type="button" class="btn plan-quest-button" data-action="plan-suggest" data-plan-kind="quest" data-plan-ref="${rawEsc(item.ref)}" ${present || items.length >= MAX_PLAN_ITEMS ? 'disabled' : ''}>${e(present ? 'Già nella lista della sessione' : '+ Aggiungi alla sessione')}</button>`;
+  }
+
+  function margaretTarget(rank) {
+    return D.fusion?.targets?.find(target => String(target.rank) === String(rank));
+  }
+
+  function margaretRequest(rank) {
+    const target = margaretTarget(rank);
+    if (!target) return '';
+    const items = ensurePlan(profile()).items;
+    const present = items.some(item => item.kind === 'margaret' && item.ref === String(rank));
+    const button = present
+      ? `<button class="btn" type="button" data-action="go" data-view="plan">${e('Nella sessione · apri lista')}</button>`
+      : `<button class="btn" type="button" data-action="plan-suggest" data-plan-kind="margaret" data-plan-ref="${target.rank}">${e('+ Porta la richiesta in sessione')}</button>`;
+    return `<section class="margaret-request-bar" data-margaret-request="${target.rank}"><div><h2>${rawEsc(target.name)}</h2><p>${e('Abilità richiesta')} · <strong>${rawEsc(target.skill)}</strong></p></div>${button}</section>`;
   }
 
   function planView() {
@@ -181,5 +211,5 @@ export function createOverlayPlan(c) {
     </section>`;
   }
 
-  return { planView, compactView, suggestions, addSuggestion, addQuest, questButton };
+  return { planView, compactView, suggestions, addSuggestion, addQuest, questButton, margaretRequest };
 }

@@ -255,6 +255,19 @@ test('checkboxes expose the individual goal as their accessible name in both vie
   }
 });
 
+test('independent calendar events remain distinct even when their guide chapter is the same', async () => {
+  const api = await modulePromise, diary = profile();
+  const keep = (kind, ref) => api.addPlanItem(diary, {text:ref, kind, ref});
+  assert.ok(keep('chapter', 'libri').ok);
+  assert.ok(keep('calendar', 'book-witch-detective').ok);
+  assert.ok(keep('calendar', 'book-polyland').ok);
+  assert.equal(keep('calendar', 'book-polyland').reason, 'duplicate');
+  const restored = api.ensurePlan(JSON.parse(JSON.stringify(diary)));
+  assert.deepEqual(restored.items.map(({kind,ref})=>[kind,ref]), [
+    ['chapter','libri'], ['calendar','book-witch-detective'], ['calendar','book-polyland']
+  ]);
+});
+
 test('passive mode shows the unlock shortcut and does not alter the session plan', async () => {
   const api = await modulePromise, current = profile();
   api.addPlanItem(current, 'Read next step');

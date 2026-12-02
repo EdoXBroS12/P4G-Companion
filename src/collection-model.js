@@ -105,6 +105,24 @@ export function searchCollection(rows, query = '') {
   return rows.filter(q => terms.every(term => q.searchText.includes(term)));
 }
 
+/** Link only quest numbers cited in the catalogue's prerequisite notes.
+ * The note stays attached to the link, including any disagreement between sources. */
+export function questLinks(catalogue, id) {
+  const before = [], after = [];
+  const byId = new Map(catalogue.map(q => [q.id, q]));
+  for (const quest of catalogue) {
+    for (const note of quest.prerequisites || []) {
+      for (const match of note.matchAll(/\bQ0*(\d{1,2})\b/gi)) {
+        const cited = byId.get(Number(match[1]));
+        if (!cited || cited.id === quest.id) continue;
+        if (quest.id === id) before.push({ quest: cited, note });
+        if (cited.id === id) after.push({ quest, note });
+      }
+    }
+  }
+  return { before, after };
+}
+
 /** pending includes active + todo; todo alone never pretends that a quest is accepted. */
 export function filterByStatus(rows, status = 'all') {
   if (status === 'all') return [...rows];

@@ -4,13 +4,20 @@
 
 An offline Windows companion for **Persona 4 Golden**: follow ending routes, track side quests and prepare Margaret’s fusion requests. Choose your goals before playing, then keep a small, always-on-top checklist beside the game. The interface and textual guides are available in Italian and English.
 
-**Full story spoilers.** This is an independent fan project, with no affiliation with or endorsement by ATLUS or SEGA. Version **1.5.0**.
+**Full story spoilers.** This is an independent fan project, with no affiliation with or endorsement by ATLUS or SEGA. Version **1.6.0**.
 
-Version 1.5.0 adds a session planner, a dedicated checklist overlay and clearer navigation in a yellow-and-black TV-inspired interface. The gameplay guide content is unchanged from 1.2.0.
+![Playthrough status with the May 29 book reminder](docs/screenshots/run-en.png)
 
-![P4G Companion in English](docs/screenshots/home-en.png)
+## New in 1.6
 
-## New in 1.5
+- **Jump to a decision.** The **Answers** tab groups choices by day and location. Bad Ending 3 opens on the December 5 accusation. [Preview in Italian](docs/screenshots/bad3-answers-it.png)
+- **See what to do today.** Enter the date shown in Persona 4 Golden, your target ending and your Adachi and Marie ranks. Home opens the route you selected and prioritises nearby events. Mark rescued characters and collected books in the planner, or restore a reminder later.
+- **Build your overlay.** Select **What to do** for a reminder’s instructions, then **+ Add to session** to take it into the game. Two books can have separate checklist entries even when they share a guide chapter.
+- **Follow quest chains.** Search the catalogue for an exact ID such as `Q05`. Open **Quest chain** to see prerequisite quests and their status in your branch, read the original caveats and jump back to the quest you were following.
+- **Take a Margaret request with you.** Open a Velvet Room rank to add the requested Persona and skill to your session. Its overlay link takes you back to that rank’s recipes.
+
+
+## Included from 1.5
 
 - **Complete Inaba**: a manual game calendar with 25 verified, bilingual reminders.
 - Collection goals grouped by dungeon, built from all 69 canonical quests and linked to your session overlay.
@@ -29,7 +36,7 @@ The Windows overlay also uses a verified always-on-top level.
 
 ## Download and start
 
-1. Open [Releases](https://github.com/EdoXBroS12/P4G-Companion/releases) and download **P4G_Companion_Windows.zip**.
+1. Open [Releases](https://github.com/EdoXBroS12/P4G-Companion/releases) and download **P4G_Companion_1.6.0_Windows.zip**.
 2. In Windows, choose **Extract All**. Keep the complete **P4G_Companion_Windows** folder with all of its files and subfolders.
 3. Open the extracted folder and run **P4G Companion.exe**. Keep the executable inside that folder; running it directly from the ZIP or moving only the EXE will leave required files behind. This is the desktop app; no browser, Node.js or Python installation is needed.
 4. Use **IT / EN** in the header to choose a language. Open **Plan / Overlay** to prepare your session, or select an ending, the quest catalogue or Margaret’s guide.
@@ -86,7 +93,7 @@ Text size and opacity are adjustable in settings. Searchable dropdowns support t
 
 ## Progress and save branches
 
-The bundled guide uses an example New Game+ run starting on **22 May**, with sample Social Link ranks and numbered save slots. References such as “your 22 May position” describe that guide scenario; they are **not a live reading of your game**. Check your own date, ranks and save slots before following its schedule. The app does not import a player's game save or personal journal with the guide.
+The illustrated guide uses an example New Game+ run starting on **22 May**, with sample Social Link ranks and numbered save slots. References such as “your 22 May position” describe that guide scenario; they are **not a live reading of your game**. The home card lets you enter your own date and ranks for relevant reminders, but still does not import a game save. Check the actual date and save slot before following a route.
 
 The journal is a manual record. It does not read, edit or synchronise the game’s save files. Mark a quest completed only after checking the in-game quest log.
 

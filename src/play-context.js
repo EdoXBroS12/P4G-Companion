@@ -1,7 +1,12 @@
 /** Manual game calendar. April 2011–March 2012; never reads the system date. */
 const DAY=86400000,START=Date.UTC(2011,3,1);
-export const PLAY_ROUTES=['any','complice','normal','true','golden'];
-export const CONTEXT_FLAGS=['marieSearch','hollowForest','decemberDungeon'];
+export const PLAY_ROUTES=['any','bad1','bad2','bad3','complice','normal','true','golden'];
+const ACTIVITY_FLAGS = [
+ 'kanjiRescued', 'riseRescued', 'voidQuestCompleted', 'naotoRescued', 'nanakoRescued',
+ 'bookWitchDetectiveObtained', 'bookPolylandObtained', 'bookOchaObtained',
+ 'bookDivineWayObtained', 'threeNanakoVisitsCompleted', 'femaleGekkouUniformsObtained'
+];
+export const CONTEXT_FLAGS=['marieSearch','hollowForest','decemberDungeon',...ACTIVITY_FLAGS];
 export function gameDay(value){
  const match=/^(\d{2})-(\d{2})$/.exec(typeof value==='string'?value:'');if(!match)return null;
  const month=Number(match[1]),day=Number(match[2]);if(month<1||month>12||day<1||day>31)return null;
@@ -28,15 +33,50 @@ export function matchesConditions(row,context,states={}){
  return true;
 }
 export function relevantAdvice(rows,context,states={},lookahead=14){
- const today=gameDay(context.date);if(today===null)return [];
- const priority={critical:0,missable:1,tip:2};
- return rows.filter(row=>{const from=gameDay(row.from),to=gameDay(row.to);return from!==null&&to!==null&&to>=today&&from<=today+lookahead&&matchesConditions(row,context,states);})
- .map(row=>({...row,startsIn:Math.max(0,gameDay(row.from)-today)}))
- .sort((a,b)=>(priority[a.severity]??2)-(priority[b.severity]??2)||a.startsIn-b.startsIn||a.id.localeCompare(b.id));
+ const today = gameDay(context.date);
+ if (today === null) return [];
+ const groupOrder = {upcoming: 0, ongoing: 1, planning: 2};
+ const severity = {critical: 0, missable: 1, tip: 2};
+ const result = [];
+ for (const row of rows) {
+  const from = gameDay(row.from), to = gameDay(row.to);
+  if (from === null || to === null || to < today || from > today + lookahead || !matchesConditions(row, context, states)) continue;
+  const dates = [row.eventDate || row.from, ...(row.followUpDates || [])];
+  const focusDate = dates.find(date => daysUntil(context.date, date) >= 0) || dates.at(-1);
+  const eventIn = daysUntil(context.date, focusDate);
+  const agendaGroup = eventIn < 0 ? 'ongoing' : eventIn <= lookahead ? 'upcoming' : 'planning';
+  result.push({...row, focusDate, eventIn, agendaGroup, startsIn: Math.max(0, from - today)});
+ }
+ return result.sort((a,b) => groupOrder[a.agendaGroup] - groupOrder[b.agendaGroup]
+  || Math.abs(a.eventIn) - Math.abs(b.eventIn)
+  || (severity[a.severity] ?? 2) - (severity[b.severity] ?? 2)
+  || a.id.localeCompare(b.id));
+}
+// These flags belong to the activity itself. A condition such as decemberDungeon
+// on Marie's Social Link card is only a cutoff and must not be toggled by it.
+export function calendarActivityFlag(row) {
+ return row?.conditions?.flagsNotTrue?.find(flag => ACTIVITY_FLAGS.includes(flag)) || null;
+}
+export function setCalendarCompletion(profile, row, completed) {
+ const flag = calendarActivityFlag(row);
+ if (!flag || typeof completed !== 'boolean') return false;
+ ensurePlayContext(profile).flags[flag] = completed || null;
+ return true;
 }
 export function questTiming(quest,date){
  const due=questDate(quest.deadline),distance=daysUntil(date,due);
  return {canCheckDate:availableFrom(quest,date),safeTarget:due,distance,kind:quest.deadline?'recommended':'unknown'};
+}
+export function questTargets(quests, states, date, lookahead=14) {
+ const upcoming = [], past = [];
+ for (const q of quests) {
+  if (states[q.id] === 'done') continue;
+  const timing = questTiming(q, date);
+  if (timing.distance === null || timing.canCheckDate === false || timing.distance > lookahead) continue;
+  (timing.distance < 0 ? past : upcoming).push({q, timing});
+ }
+ const byProximity = (a,b) => Math.abs(a.timing.distance) - Math.abs(b.timing.distance) || a.q.id - b.q.id;
+ return {upcoming: upcoming.sort(byProximity), past: past.sort(byProximity)};
 }
 export function formatGameDate(value,language='it'){
  if(gameDay(value)===null)return '';

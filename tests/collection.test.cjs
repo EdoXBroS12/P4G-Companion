@@ -17,6 +17,17 @@ const freeze = value => { if (value && typeof value === 'object') { Object.freez
 freeze(catalogue); freeze(sections);
 const t = s => ({ 'Accetta prima la quest': 'Accept the quest first', 'Dettagli nella scheda': 'Details in the guide', ...dictionary }[s] || s);
 
+test('quest links retain both prerequisites, reverse links, and source uncertainty', async () => {
+  const { questLinks } = await apiPromise;
+  const links = id => questLinks(catalogue.quests, id);
+  assert.deepEqual(links(53).before.map(link => link.quest.id), [43, 52]);
+  assert.ok(links(43).after.some(link => link.quest.id === 53));
+  assert.ok(links(52).after.some(link => link.quest.id === 53));
+  assert.deepEqual(links(13).before.map(link => link.quest.id), [12, 20]);
+  assert.match(links(69).before[0].note, /prudenza/);
+  assert.equal(links(69).before[0].note, catalogue.quests[68].prerequisites[0]);
+});
+
 test('all 69 normalized rows preserve canonical fields and never infer accepted quests from completion or date', async () => {
   const api = await apiPromise, states = freeze({ 4: 'active', 5: 'done', 6: 'invalid' });
   const rows = api.normalizeCollection(catalogue, { states, sections, t });

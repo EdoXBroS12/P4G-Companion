@@ -8,9 +8,10 @@ Ricerca conclusa l’8 novembre 2026. Persona 4 Golden, numerazione quest occide
 - [Social Link, calendario, libri e dungeon](calendar_verification.md)
 - [Tutte le quest e le discrepanze](quest_verification.md)
 
-## Verifica personale del salvataggio
+## Come usare lo scenario della guida
 
-Lettura in sola lettura di data0003.bin e relativo .binslot: 22 maggio pomeriggio, Casa Dojima, NG+1, livello21; Adachi1, Marie2, Margaret2, Hermit2, Strength non avviato. La data/luogo/numero completamenti sono nel metadata; i ranghi seguono la struttura pubblica a offset6512, record16byte, ID e rango a +0/+2. Il giorno51 all’offset4 corrisponde al22maggio e coincide con il metadata. Non sono stati modificati save, cloud, lingua o impostazioni. Lo stato delle quest non è stato decodificato.
+Le schede illustrate seguono un esempio in New Game+ dal 22 maggio. Il calendario dell’app usa la data e i ranghi inseriti nel diario selezionato. Per le missioni già accettate, controlla il registro Quest del gioco.
+
 
 ## Regole di interpretazione
 

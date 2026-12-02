@@ -1,8 +1,9 @@
 import { ENDING_CARDS, CONTENT_GROUPS, ROUTE_ORDER } from './content-map.js';
 import { routeGuideSteps, journalHelp } from './journey-model.js';
+import { contextSection } from './route-context.js';
 
 export function createClarityViews(c) {
-  const {e,rawEsc,btn,hero,tabbar,asset,blocks,notes,gallery,quickChoices,saveCardById,nav}=c;
+  const {e,rawEsc,btn,hero,tabbar,asset,blocks,notes,gallery,saveCardById,nav}=c;
   const status=(r)=>c.state.endings[r.id]?'Già visto':'Da ottenere';
   function shell(){
     const done=ENDING_CARDS.filter(r=>c.state.endings[r.id]).length;
@@ -15,7 +16,7 @@ export function createClarityViews(c) {
       <div class="nav-group"><details ${extra.includes(c.ui.view)?'open':''}><summary>Preparazione e altre guide</summary>${nav('Preparazione','preparazione','◉')}${nav('Social Link','social','♡')}${nav('Libri, pesca e materiali','utility','◇')}${nav('Fonti e documenti','sources','☷')}</details>${nav('App e progressi','settings','⚙')}</div>
       <div class="footer-status"><img src="${asset('teddie_layout.png')}" alt="Teddie"><p>Un passo alla volta.<small>Guide e diario offline</small></p></div>
       </aside><div class="workspace"><header class="topbar"><strong class="topbar-title">P4G COMPANION</strong><div class="searchbox"><input type="search" id="global-search" placeholder="Cerca nella guida e premi Invio" aria-label="Cerca nella guida"></div><div class="header-actions"><div class="language-switch" role="group" aria-label="Language" data-no-translate>${['it','en'].map(l=>`<button data-action="language" data-value="${l}" aria-pressed="${c.i18n.getLanguage()===l}" title="${l==='it'?'Italiano':'English'}">${l.toUpperCase()}</button>`).join('')}</div>${btn('▣ <span class="full-only">Overlay</span>','compact','title="Apri il pannello compatto"','icon')}${btn(c.windowMode.pinned?'◆':'◇','pin','title="Sempre in primo piano"','icon')}${btn('—','minimize','title="Riduci a icona"','icon')}</div></header>
-      <div class="toolbar"><select class="compact-nav" id="compact-nav" aria-label="Sezione">${[['home','La tua Inaba'],...ENDING_CARDS.map(r=>['ending:'+r.id,r.title]),['plan','Piano / Overlay'],['quests','69 quest'],['saves','Salvataggi'],['margaret','Margaret / Fusioni'],['roadmap','Finali e percorsi'],['settings','App e progressi']].map(([id,t])=>`<option value="${id}" ${c.ui.view===id?'selected':''}>${e(t)}</option>`).join('')}</select><div class="journal-selector"><label for="profile">Diario selezionato</label><select id="profile" class="profile-name">${Object.entries(c.state.profiles).map(([id,p])=>`<option value="${e(id)}" ${id===c.state.activeProfile?'selected':''}>${rawEsc(p.name)}</option>`).join('')}</select></div>${btn('+ Nuovo ramo','new-profile','','small')}${btn('?','journal-help','aria-label="Come funziona il diario"','icon')}<p class="journal-bar-help">Spunte e appunti separati per ogni ramo.</p></div>
+      <div class="toolbar"><select class="compact-nav" id="compact-nav" aria-label="Sezione">${[['home','La tua Inaba'],...ENDING_CARDS.map(r=>['ending:'+r.id,r.title]),['plan','Piano / Overlay'],['quests','69 quest'],['saves','Salvataggi'],['margaret','Margaret / Fusioni'],['mastery','Completa Inaba'],['roadmap','Finali e percorsi'],['preparazione','Preparazione'],['social','Social Link'],['utility','Libri, pesca e materiali'],['sources','Fonti e documenti'],['settings','App e progressi']].map(([id,t])=>`<option value="${id}" ${c.ui.view===id?'selected':''}>${e(t)}</option>`).join('')}</select><div class="journal-selector"><label for="profile">Diario selezionato</label><select id="profile" class="profile-name">${Object.entries(c.state.profiles).map(([id,p])=>`<option value="${e(id)}" ${id===c.state.activeProfile?'selected':''}>${rawEsc(p.name)}</option>`).join('')}</select></div>${btn('+ Nuovo ramo','new-profile','','small')}${btn('?','journal-help','aria-label="Come funziona il diario"','icon')}<p class="journal-bar-help">Spunte e appunti separati per ogni ramo.</p></div>
       <main class="content" id="content"></main></div></div>`;
   }
   function home(){
@@ -36,12 +37,58 @@ export function createClarityViews(c) {
       </div>
       <div class="panel mascot-note"><img src="${asset('teddie.png')}" alt="Teddie"><p><strong>La lista da portare in gioco</strong><br>Prepara le attività in Piano / Overlay: durante il gioco vedrai solo la tua lista. <kbd>Ctrl + Shift + Spazio</kbd> la mostra o la nasconde.</p></div>`;
   }
+  function answerGroups(r) {
+    const groups = [];
+    const add = (title, sectionId, indices, open = false) => {
+      const section = contextSection(c.byId[sectionId], {...r, seen: !!c.state.endings[r.id]});
+      const rows = indices ? indices.map(index => section.blocks.find(b => b.sourceBlockIndex === index)).filter(Boolean) : section.blocks;
+      groups.push({title, sectionId, rows, open});
+    };
+    if (r.id === 'bad1' || r.id === 'bad2') {
+      add('3 dicembre · ospedale', '03_dicembre', null, true);
+      return groups;
+    }
+    add('3 dicembre · ospedale', '03_dicembre', [0,2,3,4,5,6,7,8,9]);
+    if (r.id === 'bad3') {
+      add('5 dicembre · sbaglia tutte e tre le accuse', '05_dicembre', [0,6,7,9], true);
+      return groups;
+    }
+    if (r.id === 'complice') {
+      add('5 dicembre · proteggere Adachi', 'complice', [0,1,2], true);
+      add('20 marzo · Adachi e la lettera', 'complice', [3,4,5,6,7,8,9,10,11]);
+      return groups;
+    }
+    add('5 dicembre · identificare Adachi', '05_dicembre', [0,6,7,8,11]);
+    const golden = r.id === 'golden';
+    add('2 gennaio · Margaret', '02_gennaio', [0,1,2,3,4,...(golden ? [7] : [5,6])], golden);
+    if (r.id === 'normal') {
+      add('20 marzo · tornare a casa', 'normal', [9,4,5,6,7], true);
+      return groups;
+    }
+    if (golden) add('13 febbraio · Hollow Forest', 'golden', [8,9,27]);
+    add('20 marzo · ultimo saluto', 'true', [0,1,3,4,5], !golden);
+    add('20 marzo · Junes e Food Court', 'true', [6,7,8,9,10,11,12]);
+    add('20 marzo · Samegawa Riverbank', 'true', [13,14,15,16,17,18]);
+    add('20 marzo · Velvet Room e distributore Moel', 'true', [19,20,21,22,23,24,25,26,27,28,29]);
+    return groups;
+  }
+  function routeAnswers(r) {
+    function choiceRow(b, sectionId) {
+      const key = 'guide:'+sectionId+':'+b.sourceBlockIndex;
+      const heading = b.check
+        ? `<label class="check-label"><input type="checkbox" data-check="${rawEsc(key)}" ${c.profile().checks[key]?'checked':''}><span>${e(b.label)}</span></label>`
+        : `<h3>${e(b.label)}</h3>`;
+      return `<div class="answer-row ${rawEsc(b.kind || 'info')}">${heading}${b.en?`<p class="answer-option" lang="en" data-no-translate>${rawEsc(b.en)}</p>`:''}${b.it&&c.i18n.getLanguage()==='it'?`<p class="answer-it">${e(b.it)}</p>`:''}${b.text?`<p>${e(b.text)}</p>`:''}</div>`;
+    }
+    const groups = answerGroups(r).map(group => `<details class="answer-group" ${group.open?'open':''}><summary><span>${e(group.title)}</span></summary><div class="answer-rows">${group.rows.map(b => choiceRow(b,group.sectionId)).join('')}</div></details>`).join('');
+    return `<section class="route-responses"><header class="answer-intro"><h2>${e('Scelte per questo finale')}</h2><p>${e('Apri la data che vedi nel gioco. Le opzioni in inglese sono evidenziate in giallo.')}</p></header>${groups}<div class="answer-links">${btn(e('Vai alla guida passo passo'),'route-tab','data-value="guida"','small')}${r.id==='complice'?btn(e('Apri tutte le risposte dell’ospedale'),'zoom','data-file="SCELTE_03_DICEMBRE.png"','small'):''}</div></section>`;
+  }
   function routeView(r){
     const tabs=[['guida','Passo passo'],['scelte','Risposte'],['checkpoint','Salvataggi'],['appunti','Appunti']];
     const t=[...tabs.map(([id])=>id),'schede'].includes(c.ui.tab)?c.ui.tab:'guida';
     const heading=c.windowMode.compact?`<div class="compact-route-title"><img src="${asset(r.artFile)}" alt="${e(r.characters.join(', '))}"><div><h1>${e(r.title)}</h1><p>${e(r.subtitle)}</p></div></div>`:hero(r.title,r.subtitle,r.artFile,r.characters.join(' · '),`<span class="pill">${e(status(r))}</span><span class="pill">${e(r.decisiveDate)}</span>`);
-    const tabHelp={guida:'Leggi una tappa alla volta e passa alla successiva solo dopo aver seguito le istruzioni nel gioco.',scelte:'Risposte rapide: per requisiti e ordine degli eventi usa Passo passo.',checkpoint:'Questi slot vanno creati nel gioco. Le caselle sono solo un promemoria nel diario.',appunti:'Appunti personali del percorso, salvati nel diario selezionato.'};const head=heading+tabbar(tabs,t)+(tabHelp[t]?'<p class="route-tab-help">'+e(tabHelp[t])+'</p>':'');
-    if(t==='scelte')return head+'<section class="route-responses">'+`<div class="page-intro"><h2>Le risposte da riconoscere nel gioco</h2><p>Usa il testo inglese per individuare l’opzione. Per preparazione e ordine completo degli eventi torna a Passo passo.</p></div>`+quickChoices(r)+'</section>';
+    const tabHelp={guida:'Leggi una tappa alla volta e passa alla successiva solo dopo aver seguito le istruzioni nel gioco.',checkpoint:'Questi slot vanno creati nel gioco. Le caselle sono solo un promemoria nel diario.',appunti:'Appunti personali del percorso, salvati nel diario selezionato.'};const head=heading+tabbar(tabs,t)+(tabHelp[t]?'<p class="route-tab-help">'+e(tabHelp[t])+'</p>':'');
+    if(t==='scelte')return head+routeAnswers(r);
     if(t==='checkpoint')return head+`<div class="page-intro"><h2>I salvataggi di questo percorso</h2><p>Devi crearli nel gioco. La casella qui sotto è soltanto un promemoria del tuo diario.</p></div>`+r.checkpointIds.map(saveCardById).join('')+finishPanel(r);
     if(t==='appunti')return head+notes('ending:'+r.id);
     if(t==='schede')return head+`<p>${btn('← Torna al percorso','route-tab','data-value="guida"')}</p>`+gallery(r.sectionIds);

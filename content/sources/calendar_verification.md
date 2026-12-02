@@ -2,9 +2,13 @@
 
 Ricerca effettuata l'8 novembre 2026. Ambito: **Persona 4 Golden**, inclusi i port moderni. Le traduzioni italiane dei nomi e delle risposte sono di servizio, non una localizzazione ufficiale. Le istruzioni qui sotto sono una sintesi originale; non sono riproduzioni delle guide consultate.
 
-## Situazione da cui parte il piano
+## Scenario di esempio
 
-L'agente principale ha letto il salvataggio locale senza modificarlo: 22 maggio, pomeriggio, NG+, Adachi 1, Marie 2, Margaret 2, Hermit 2, Strength non avviato, Sun con Ayane 1. Kanji salvato è anche una dichiarazione esplicita del giocatore. Il punto urgente è il libro del 29 maggio: è ancora recuperabile, avviando il club sportivo prima dell'invito. La scelta proposta è calcio/Daisuke, non basket/Kou; non impone di massimizzare Strength.
+Le schede illustrate partono dal 22 maggio in New Game+, con Kanji già salvato. Per seguire la pista dei libri, prepara il club sportivo prima dell’invito del 29 maggio. Nell’app inserisci la tua data e i tuoi ranghi per adattare l’agenda al diario selezionato.
+
+Il calendario distingue il giorno dell’invito per *Poly-land* (15 luglio) dal giorno dell’uscita (17 luglio). [GameFAQs, Books](https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/books) · [RPG Site, Books](https://www.rpgsite.net/feature/9851-persona-4-golden-books-how-to-get-every-book-for-the-compulsive-reader-achievement)
+
+I collegamenti fra le quest seguono le note del catalogo. Per Q53 sono indicati sia Q43 sia Q52. Per Q69 il collegamento a Q49 conserva la riserva segnalata nella scheda. [GameFAQs, Uruhara, Quest Guide](https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/67176) · [Neoseeker, Quest Guide](https://www.neoseeker.com/p4golden/Quest_Guide)
 
 ## Punti critici e riscontri
 

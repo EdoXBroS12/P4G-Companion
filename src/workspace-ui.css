@@ -1,4 +1,21 @@
 /* Stable, explicit page structure shared by the everyday tools. */
+.content > .margaret-request-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  max-width: var(--reading-width);
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid #aa91ed;
+  border-radius: var(--radius);
+  background: var(--surface);
+  scroll-margin-block-start: 12px;
+}
+.margaret-request-bar h2 { margin: 0; font-size: 1.23em; }
+.margaret-request-bar p { margin: 3px 0 0; color: var(--muted); }
+.margaret-request-bar strong { color: #eee8ff; }
 .desk-page-body { width:100%; max-width:1040px!important; min-width:0; margin-inline:auto; }
 .desk-page-body > * + * { margin-top:24px; }
 .desk-page-body > .panel { margin-inline:0; }
@@ -107,6 +124,20 @@
 .quest-detail-body { max-width:1040px!important; width:100%; margin-inline:auto; }
 .quest-detail-body > * + * { margin-top:22px; }
 .quest-detail-body .guide-grid { max-width:none; }
+.quest-chain h3 { margin:18px 0 6px; font-size:1em; }
+.quest-chain summary { color:#e7d7ff; font-weight:650; cursor:pointer; padding-block:12px; }
+.quest-chain-list { list-style:none; padding:0; margin:0; }
+.quest-chain-list li { border-top:1px solid #383444; padding-block:9px; }
+.quest-chain-list li p { margin:4px 0 6px; color:#b6c0cd; font-size:.9em; }
+.quest-chain-link { width:100%; display:grid; grid-template-columns:auto 1fr auto auto; align-items:center; gap:12px; padding:8px 0; border:0; background:transparent; color:#f1eef7; text-align:left; font:inherit; cursor:pointer; }
+.quest-chain-link:hover strong { text-decoration:underline; }
+.quest-chain-number { color:#d5b5ff; font-weight:750; }
+.quest-chain-link small { color:#bbc7db; }
+@media(max-width:680px) {
+  .quest-chain-link { grid-template-columns:auto 1fr auto; }
+  .quest-chain-link small { grid-column:2; grid-row:2; }
+  .quest-chain-link > span:last-child { grid-row:1; grid-column:3; }
+}
 .sidebar .nav-subtitle { display:none!important; }
 .sidebar .nav-item { padding-block:11px; min-height:46px; }
 .sidebar .nav-group { margin-top:18px; }
