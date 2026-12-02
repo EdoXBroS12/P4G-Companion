@@ -62,4 +62,4 @@ Ogni ramo termina in un finale o in un salvataggio esistente. Non occorre ricomi
 - I testi di Margaret e dei prompt Junes sono stati verificati anche su un corpus pubblico di messaggi estratti dal gioco; questo controlla le stringhe, mentre la procedura e gli effetti sono confrontati con walkthrough indipendenti.
 - I salvataggi manuali A–F sono una progettazione basata sui momenti disponibili nelle guide; non è stato giocato dal vivo l'intero periodo maggio–marzo in questa verifica.
 - Le guide divergono sul rifiuto di Hollow Forest il 13 febbraio: il progetto non dipende da quel ramo.
-- Le traduzioni italiane sono traduzioni di servizio della guida, non presunte stringhe ufficiali dell'edizione italiana. Riconoscere l'opzione inglese o il suo significato nella lingua impostata.
+- Le prime schede d’archivio riportano traduzioni redazionali. Nell’app e nelle nuove edizioni PDF le scelte evidenziate usano il testo dei menu verificato negli archivi della versione Steam nelle due lingue. [Verifica della localizzazione](game-language.md)

@@ -197,6 +197,7 @@ test('native progress persistence preserves separate profiles and recovers a val
     module: { exports: {} },
     require(name) {
       if (name === 'electron') return { app: { getPath: () => userData } };
+      if (name === './src/edition-pdf.cjs') return { editionPdf() { assert.fail('Unexpected PDF export during journal persistence'); } };
       if (name === 'fs') return mockFs;
       if (name === 'path') return path;
       throw Error(`unexpected module in persistence: ${name}`);

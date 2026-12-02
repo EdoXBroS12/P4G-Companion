@@ -235,7 +235,7 @@ test('Margaret translations preserve exact Persona and skill names, including re
   }
 });
 
-test('original English game dialogue remains byte-for-byte unchanged in both languages', () => {
+test('editorial dictionaries preserve legacy dialogue lookup keys for the paired game menu resolver', () => {
   const quotes = new Set();
   const collect = object => {
     if (!object || typeof object !== 'object') return;
@@ -249,7 +249,7 @@ test('original English game dialogue remains byte-for-byte unchanged in both lan
   const { i18n } = environment();
   for (const language of ['en', 'it']) {
     i18n.setLanguage(language);
-    for (const quote of quotes) assert.equal(i18n.t(quote), quote, `${language}: ${quote}`);
+    for (const quote of quotes) assert.equal(i18n.tFor(quote, language), quote, `${language}: ${quote}`);
   }
 });
 

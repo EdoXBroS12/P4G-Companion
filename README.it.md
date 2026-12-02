@@ -4,9 +4,17 @@
 
 Un’app Windows offline per **Persona 4 Golden**: segui i percorsi dei finali, registra le quest e prepara le richieste di fusione di Margaret. Scegli gli obiettivi prima di giocare e tieni accanto al gioco una piccola lista sempre in primo piano. L’interfaccia e le guide testuali sono disponibili in italiano e inglese.
 
-**Spoiler integrali della storia.** È un progetto indipendente realizzato da fan, senza affiliazione o approvazione di ATLUS o SEGA. Versione **1.6.0**.
+**Spoiler integrali della storia.** È un progetto indipendente realizzato da fan, senza affiliazione o approvazione di ATLUS o SEGA. Versione **1.7.0**.
 
 ![Stato della partita e promemoria del 29 maggio](docs/screenshots/run-it.png)
+
+## Novità della 1.7
+
+- **Leggi le risposte nella lingua del gioco.** Scegli **IT** o **EN**. I menu dei finali e le risposte degli incontri con Adachi usano le voci confrontate nelle due edizioni Steam, comprese punteggiatura e virgolette. [Verifica dei testi](content/sources/game-language.md)
+- **Riconosci quest e richieste di Margaret.** I titoli delle 69 quest seguono la lingua selezionata. Al rango 10 vedrai *Trombettiere* con *Concentrazione* in italiano e *Trumpeter* con *Mind Charge* in inglese. Anche un obiettivo già aggiunto al diario cambia lingua. Il testo che scrivi o modifichi personalmente conserva le tue parole.
+- **Risolvi il quiz nella tua edizione.** La guida mostra le 29 opzioni verificate di 11 quest. Nella Q64 la risposta corretta è *Francia* in italiano e *Uruguay* in inglese.
+- **Vedi il gioco attraverso l’overlay.** Sposta **Opacità dello sfondo** nella lista compatta o nelle impostazioni. Il valore iniziale è 68% e puoi regolarlo dal 25% al 100%. Testo e spunte rimangono nitidi.
+- **Consulta le schede nella stessa lingua.** La galleria e gli schemi usano la lingua selezionata. Da **Fonti e documenti** puoi creare localmente il PDF della guida completa o quello di Margaret.
 
 ## Novità della 1.6
 
@@ -36,7 +44,7 @@ Corretto anche il livello di primo piano dell’overlay su Windows.
 
 ## Scaricare e avviare
 
-1. Apri [Releases](https://github.com/EdoXBroS12/P4G-Companion/releases) e scarica **P4G_Companion_1.6.0_Windows.zip**.
+1. Scarica [P4G Companion 1.7.0 per Windows](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v1.7.0/P4G_Companion_1.7.0_Windows.zip).
 2. In Windows scegli **Estrai tutto**. Conserva la cartella completa **P4G_Companion_Windows**, con tutti i suoi file e sottocartelle.
 3. Apri la cartella estratta e avvia **P4G Companion.exe**. Lascia l’eseguibile nella cartella: avviarlo direttamente dallo ZIP o spostare soltanto l’EXE lascia indietro i file necessari. È l’app desktop; non servono browser, Node.js o Python.
 4. Scegli la lingua con **IT / EN** nell’intestazione. Apri **Piano / Overlay** per preparare la sessione oppure scegli un finale, il catalogo quest o la guida di Margaret.
@@ -48,7 +56,7 @@ Il programma autoestraente è stato bloccato dai controlli di reputazione Window
 ## Contenuti
 
 - Sette esiti pratici: Bad 1, Bad 2, Bad 3, Complice, Normal/Good, True e Golden. Alcune guide raggruppano diversamente le varianti negative; Golden aggiunge contenuti alla conclusione True.
-- Istruzioni, risposte originali inglesi, checkpoint e roadmap generale.
+- Istruzioni, scelte di gioco verificate in italiano e inglese, checkpoint e roadmap generale.
 - Tutte le **69 quest**, con obiettivi, prerequisiti, luoghi, ricompense e note che distinguono disponibilità, scadenze e termini prudenti.
 - Preparazione, Social Link, libri, pesca e altri contenuti mancabili.
 - Nove richieste di Margaret, ricette guidate, Skill Card e calcolatore con livelli attuali delle Persona modificabili.
@@ -56,7 +64,7 @@ Il programma autoestraente è stato bloccato dai controlli di reputazione Window
 - Rami separati del diario per lista della sessione, quest, checklist, appunti e livelli delle fusioni; storico comune dei finali già visti.
 - Schede illustrate, PDF e dossier delle fonti locali.
 
-**Copertura delle lingue:** il cambio lingua traduce l’interfaccia e le guide testuali. Le schede illustrate, i PNG e i PDF attualmente inclusi restano in **italiano**. Nomi e dialoghi originali inglesi del gioco sono mantenuti per riconoscere le opzioni. Le spiegazioni italiane sono traduzioni redazionali, non una dichiarazione di corrispondenza alla localizzazione ufficiale.
+**Lingua della guida.** La lingua selezionata viene usata nell’app, nella lista della sessione e nelle istruzioni. Le opzioni di gioco verificate riproducono il testo mostrato da Persona 4 Golden. I consigli e le spiegazioni sono scritti dagli autori della guida. Le esportazioni illustrate originali della guida personale sono archiviate in italiano.
 
 La barra laterale distingue **La tua sessione** dai **Canali di Inaba**: finali, quest, salvataggi e Margaret. Preparazione, Social Link, attività e fonti sono raccolti in **Preparazione e altre guide**.
 

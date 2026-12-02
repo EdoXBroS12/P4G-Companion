@@ -2,8 +2,17 @@
 export const MAX_PLAN_ITEMS = 30;
 export const MAX_PLAN_TEXT = 140;
 
+export function overlayOpacityControl(escape, value, compact = false) {
+  const percent = Math.round((Number.isFinite(value) ? value : .68) * 100);
+  return `<div class="${compact ? 'plan-opacity' : 'desk-range'}"><label for="opacity">${escape('Opacità dello sfondo')}</label><output id="opacity-value" for="opacity">${percent}%</output><input id="opacity" type="range" min="25" max="100" step="1" value="${percent}"></div>`;
+}
+
 const PLAN_ROUTES = new Set(['bad1', 'bad2', 'bad3', 'complice', 'normal', 'true', 'golden']);
 const cleanText = value => (typeof value === 'string' ? value : '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, MAX_PLAN_TEXT).replace(/[\uD800-\uDBFF]$/, '').trimEnd();
+export { cleanText as cleanPlanText };
+const labelMode = (kind, mode) => kind !== 'manual' &&
+  (mode === 'custom' || mode === 'title' || (kind === 'quest' && ['materials','materials-first'].includes(mode)))
+  ? {labelMode: mode} : {};
 const newId = () => 'plan-' + (globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10));
 const kindAndRef = (kind, ref) => {
   const value = String(ref ?? '');
@@ -37,7 +46,8 @@ export function ensurePlan(profile) {
     let id = typeof raw.id === 'string' && /^[a-zA-Z0-9_-]{1,100}$/.test(raw.id) ? raw.id : newId();
     if (used.has(id)) id = newId();
     used.add(id);
-    items.push({ id, text, done: raw.done === true, ...kindAndRef(raw.kind, raw.ref) });
+    const link = kindAndRef(raw.kind, raw.ref);
+    items.push({ id, text, done: raw.done === true, ...link, ...labelMode(link.kind, raw.labelMode) });
     if (items.length === MAX_PLAN_ITEMS) break;
   }
   profile.overlayPlan = { schema: 1, items };
@@ -53,7 +63,7 @@ export function addPlanItem(profile, value) {
   const duplicate = link.kind !== 'manual' && plan.items.find(entry => entry.kind === link.kind && entry.ref === link.ref);
   if (duplicate) return { ok: false, reason: 'duplicate', item: duplicate };
   if (plan.items.length >= MAX_PLAN_ITEMS) return { ok: false, reason: 'limit' };
-  const next = { id: newId(), text, done: false, ...link };
+  const next = { id: newId(), text, done: false, ...link, ...labelMode(link.kind, item.labelMode) };
   plan.items.push(next);
   return { ok: true, item: next };
 }
@@ -65,6 +75,7 @@ export function updatePlanItem(profile, id, patch) {
     const text = cleanText(patch.text);
     if (!text) return { ok: false, reason: 'empty' };
     item.text = text;
+    if (item.kind !== 'manual') item.labelMode = 'custom';
   }
   if (typeof patch?.done === 'boolean') item.done = patch.done;
   return { ok: true, item };
@@ -109,7 +120,7 @@ export function createOverlayPlan(c) {
   const questRows = () => Array.isArray(D?.quests?.quests) ? D.quests.quests : [];
   const questItem = id => {
     const quest = questRows().find(item => String(item.id) === String(id));
-    return quest ? { kind: 'quest', ref: String(quest.id), text: cleanText('Q' + String(quest.id).padStart(2, '0') + ' · ' + translate(quest.name_it || quest.name_en)) } : null;
+    return quest ? { kind: 'quest', ref: String(quest.id), labelMode: 'title', text: cleanText('Q' + String(quest.id).padStart(2, '0') + ' · ' + translate(quest.name_it || quest.name_en)) } : null;
   };
   const readingItem = () => {
     const position = profile().position;
@@ -117,7 +128,7 @@ export function createOverlayPlan(c) {
     const section = byId?.[position.chapterId];
     const title = c.readingTitle?.(position) || section?.title;
     const ref = position.routeId + (/^[a-zA-Z0-9_-]{1,100}$/.test(position.stepId || '') ? '@' + position.stepId : '');
-    return title ? { kind: 'route', ref, text: cleanText(translate(title)) } : null;
+    return title ? { kind: 'route', ref, labelMode: 'title', text: cleanText(translate(title)) } : null;
   };
   function suggestions() {
     const reading = readingItem();
@@ -133,7 +144,7 @@ export function createOverlayPlan(c) {
     if (kind === 'margaret') {
       const target = margaretTarget(ref);
       return target ? addPlanItem(profile(), {
-        kind, ref: String(target.rank), text: `Margaret ${target.rank} · ${target.name} + ${target.skill}`,
+        kind, ref: String(target.rank), labelMode: 'title', text: `Margaret ${target.rank} · ${target.name} + ${target.skill}`,
       }) : { ok: false, reason: 'missing' };
     }
     const reading = readingItem();
@@ -148,16 +159,17 @@ export function createOverlayPlan(c) {
 
   function row(item, index, length, compact) {
     const id = rawEsc(item.id);
+    const text = rawEsc(c.displayGoal?.(item) ?? item.text);
     return `<li class="plan-item ${item.done ? 'is-done' : ''}">
-      <label class="plan-check"><input type="checkbox" data-plan-check="${id}" ${item.done ? 'checked' : ''}><span class="plan-check-glyph" aria-hidden="true"></span>${compact ? `<span class="plan-item-text" data-no-translate>${rawEsc(item.text)}</span>` : `<span class="plan-sr-only" data-no-translate>${rawEsc(item.text)}</span>`}</label>
-      ${compact ? '' : `<div class="plan-item-body"><textarea class="plan-item-edit" data-plan-text="${id}" rows="2" maxlength="${MAX_PLAN_TEXT}" aria-label="${e('Modifica obiettivo')}" data-no-translate>${rawEsc(item.text)}</textarea><span class="plan-kind">${e(typeLabel(item))}</span></div>`}
+      <label class="plan-check"><input type="checkbox" data-plan-check="${id}" ${item.done ? 'checked' : ''}><span class="plan-check-glyph" aria-hidden="true"></span>${compact ? `<span class="plan-item-text" data-no-translate>${text}</span>` : `<span class="plan-sr-only" data-no-translate>${text}</span>`}</label>
+      ${compact ? '' : `<div class="plan-item-body"><textarea class="plan-item-edit" data-plan-text="${id}" rows="2" maxlength="${MAX_PLAN_TEXT}" aria-label="${e('Modifica obiettivo')}" data-no-translate>${text}</textarea><span class="plan-kind">${e(typeLabel(item))}</span></div>`}
       <div class="plan-item-actions">${linked(item)}${compact ? '' : `${action('plan-up', 'Sposta prima', `data-plan-id="${id}"`, '↑', index === 0)}${action('plan-down', 'Sposta dopo', `data-plan-id="${id}"`, '↓', index === length - 1)}${action('plan-remove', 'Rimuovi obiettivo', `data-plan-id="${id}"`, '×')}`}</div>
     </li>`;
   }
 
   function suggestionRow(item, items) {
     const present = items.some(entry => entry.kind === item.kind && entry.ref === item.ref);
-    return `<li class="plan-suggestion"><div><span class="plan-kind">${e(item.kind === 'route' ? 'Ultima lettura' : 'Quest in corso nel diario')}</span><p data-no-translate>${rawEsc(item.text)}</p></div>${action('plan-suggest', present ? 'Già nella lista' : 'Aggiungi alla sessione', `data-plan-kind="${item.kind}" data-plan-ref="${rawEsc(item.ref)}"`, present ? '✓' : '+', present || items.length >= MAX_PLAN_ITEMS)}</li>`;
+    return `<li class="plan-suggestion"><div><span class="plan-kind">${e(item.kind === 'route' ? 'Ultima lettura' : 'Quest in corso nel diario')}</span><p data-no-translate>${rawEsc(c.displayGoal?.(item) ?? item.text)}</p></div>${action('plan-suggest', present ? 'Già nella lista' : 'Aggiungi alla sessione', `data-plan-kind="${item.kind}" data-plan-ref="${rawEsc(item.ref)}"`, present ? '✓' : '+', present || items.length >= MAX_PLAN_ITEMS)}</li>`;
   }
 
   function questButton(id) {
@@ -180,7 +192,7 @@ export function createOverlayPlan(c) {
     const button = present
       ? `<button class="btn" type="button" data-action="go" data-view="plan">${e('Nella sessione · apri lista')}</button>`
       : `<button class="btn" type="button" data-action="plan-suggest" data-plan-kind="margaret" data-plan-ref="${target.rank}">${e('+ Porta la richiesta in sessione')}</button>`;
-    return `<section class="margaret-request-bar" data-margaret-request="${target.rank}"><div><h2>${rawEsc(target.name)}</h2><p>${e('Abilità richiesta')} · <strong>${rawEsc(target.skill)}</strong></p></div>${button}</section>`;
+    return `<section class="margaret-request-bar" data-margaret-request="${target.rank}"><div><h2>${e(target.name)}</h2><p>${e('Abilità richiesta')} · <strong>${e(target.skill)}</strong></p></div>${button}</section>`;
   }
 
   function planView() {
@@ -205,9 +217,9 @@ export function createOverlayPlan(c) {
     const passive = c.windowMode?.mousePassthrough === true;
     return `<section class="overlay-widget plan-widget ${passive ? 'is-passive' : ''}" aria-label="${e('Lista della sessione')}">
       <header class="plan-widget-header"><img src="${asset('teddie.png')}" alt="Teddie"><div><p class="plan-kicker">P4G COMPANION</p><h1>${e('La tua sessione')}</h1></div><div class="plan-widget-controls">${action('compact', 'Torna all’app', '', '↗')}${action('overlay-lock', passive ? 'Riattiva i clic sull’overlay' : 'Passa i clic al gioco', `aria-pressed="${passive}"`, passive ? '◈' : '◇')}${action('overlay-hide', 'Nascondi overlay', '', '—')}</div></header>
-      <div class="plan-widget-progress">${count(items)}<span class="plan-widget-branch" data-no-translate title="${rawEsc(profile().name)}">${rawEsc(profile().name)}</span></div>${progress(items)}
+      <div class="plan-widget-progress">${count(items)}<span class="plan-widget-branch" data-no-translate title="${rawEsc(c.profileLabel?.() ?? profile().name)}">${rawEsc(c.profileLabel?.() ?? profile().name)}</span></div>${progress(items)}
       <div class="plan-widget-body">${items.length ? `<ol class="plan-list">${items.map((item, index) => row(item, index, items.length, true)).join('')}</ol>` : `<div class="plan-empty"><h2>${e('Scegli gli obiettivi prima di partire.')}</h2><p>${e('Prepara la lista nella guida, poi torna qui mentre giochi.')}</p>${action('plan-main', 'Prepara la sessione')}</div>`}${complete ? `<p class="plan-all-done"><span aria-hidden="true">✓</span> ${e('Tutti gli obiettivi della lista sono spuntati.')}</p>` : ''}</div>
-      <footer class="plan-widget-footer"><div class="plan-shortcuts"><span><kbd>${e('Ctrl + Shift + Spazio')}</kbd> ${e('mostra / nascondi')}</span>${passive ? `<strong>${e('Passivo · clic al gioco')}</strong><span><kbd>Ctrl + Shift + I</kbd> ${e('riattiva i clic')}</span>` : `<span>${e('Lista del diario · spunte manuali')}</span>`}</div>${action('plan-main', 'Modifica lista')}</footer>
+      <footer class="plan-widget-footer">${passive ? '' : overlayOpacityControl(e, c.windowMode?.opacity, true)}<div class="plan-footer-actions"><div class="plan-shortcuts"><span><kbd>${e('Ctrl + Shift + Spazio')}</kbd> ${e('mostra / nascondi')}</span>${passive ? `<strong>${e('Passivo · clic al gioco')}</strong><span><kbd>Ctrl + Shift + I</kbd> ${e('riattiva i clic')}</span>` : `<span>${e('Lista del diario · spunte manuali')}</span>`}</div>${action('plan-main', 'Modifica lista')}</div></footer>
     </section>`;
   }
 

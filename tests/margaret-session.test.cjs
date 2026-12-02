@@ -46,7 +46,7 @@ test('edited and completed Margaret goals retain the rank link after reopening t
   updatePlanItem(profile, item.id, { done: true, text: 'My note for the Velvet Room' });
   const loaded = await setup(JSON.parse(JSON.stringify(profile)));
   assert.deepEqual(loaded.ensurePlan(loaded.profile).items[0], {
-    id: item.id, kind: 'margaret', ref: '3', text: 'My note for the Velvet Room', done: true,
+    id: item.id, kind: 'margaret', ref: '3', text: 'My note for the Velvet Room', done: true, labelMode: 'custom',
   });
   loaded.removePlanItem(loaded.profile, item.id);
   assert.ok(loaded.view.margaretRequest(3).includes('Add this request'));

@@ -65,7 +65,23 @@
 .plan-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* The compact window is one checklist, with its own scroll area and no guide chrome. */
-.overlay-widget.plan-widget { position:fixed;inset:0;display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 320px; min-height: 0; overflow: hidden; border-top: 3px solid #ffdf09; background: #14171e; color: #f0f2f6; font-family: "Segoe UI", sans-serif;font-size:calc(17px * var(--font-scale,1)); }
+body { padding-top: env(titlebar-area-height, 0px); }
+body::before {
+  content: "P4G Companion";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(titlebar-area-height, 0px);
+  overflow: hidden;
+  padding-inline: 12px;
+  background: #171a22;
+  color: #d3dae7;
+  font: 600 12px / env(titlebar-area-height, 28px) "Segoe UI", sans-serif;
+  app-region: drag;
+  user-select: none;
+}
+body.compact::before { background: rgb(15 18 26 / var(--overlay-opacity, .68)); }
+.compact .overlay-widget.plan-widget { top: env(titlebar-area-height, 0px); bottom: 0; height: auto; }
+.overlay-widget.plan-widget { position:fixed;inset:0;display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 320px; min-height: 0; overflow: hidden; border-top: 3px solid #ffdf09; background: rgb(15 18 26 / var(--overlay-opacity, .68)); text-shadow: 0 1px 3px #000, 0 0 1px #000; color: #f0f2f6; font-family: "Segoe UI", sans-serif;font-size:calc(17px * var(--font-scale,1)); }
 .plan-widget-header { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; min-height: 76px; padding: 12px 15px 10px; }
 .plan-widget-header > img { flex: 0 0 38px; width: 38px; height: 45px; object-fit: contain; }
 .plan-widget-header > div { flex: 1; min-width: 0; }
@@ -89,14 +105,25 @@
 .plan-widget .plan-empty p { font-size: 16px; }
 .plan-all-done { display: flex; gap: 10px; margin: 22px 20px; color: #b8eacb; font-size: 15px; line-height: 1.6; }
 .plan-all-done > span { color: #9ee4b4; font-size: 19px; }
-.plan-widget-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: 0 0 auto; min-height: 63px; padding: 12px 18px; border-top: 1px solid #3a414d; background: #1b2029; }
-.plan-widget-footer > span { color: #a6b3c7; font-size: 11px; line-height: 1.5; }
-.plan-widget-footer > .plan-button { min-height: 35px; padding: 7px 10px; font-size: 13px; }
+.plan-widget-footer { display: grid; gap: 7px; flex: 0 0 auto; padding: 8px 18px 10px; border-top: 1px solid #cdd8ea45; }
+.plan-footer-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.plan-footer-actions > .plan-button { min-height: 32px; padding: 5px 9px; font-size: 13px; }
 .plan-shortcuts { display: flex; flex-direction: column; gap: 3px; min-width: 0; color: #a6b3c7; font-size: 10px; line-height: 1.6; }
 .plan-shortcuts kbd { padding: 0; border: 0; border-radius: 0; background: transparent; color: #dbe2ef; font: 600 10px/1.6 "Segoe UI", sans-serif; }
 .plan-shortcuts > strong { color: #ffdf79; font-size: 11px; font-weight: 650; }
 .plan-widget.is-passive { border-top-color: #d3b848; }
 .plan-widget.is-passive .plan-widget-controls [data-action="overlay-lock"] { border-color: #d3b848; color: #ffe08b; background: #39331d; }
+
+html:has(body.compact), body.compact, body.compact #app {
+  background: transparent;
+}
+html:has(body.compact) { color-scheme: normal; }
+.plan-opacity { display: grid; grid-template-columns: auto minmax(40px, 1fr) 4ch; align-items: center; gap: 10px; color: #f0f3f8; font: 600 12px/1.5 "Segoe UI", sans-serif; }
+.plan-opacity output { grid-column: 3; grid-row: 1; text-align: right; font-variant-numeric: tabular-nums; }
+.plan-opacity input[type="range"] { grid-column: 2; grid-row: 1; width: 100%; margin: 0; height: 22px; background: transparent; cursor: pointer; }
+.plan-opacity input::-webkit-slider-runnable-track { height: 5px; background: #8792a5; border-radius: 6px; }
+.plan-opacity input::-webkit-slider-thumb { margin-top: -6px; }
+.plan-widget .plan-widget-branch, .plan-widget .plan-shortcuts, .plan-widget .plan-progress-count, .plan-widget .plan-empty p { color: #d6deea; }
 
 @media (max-width: 1160px) {
   .plan-layout { grid-template-columns: minmax(0, 1fr); }

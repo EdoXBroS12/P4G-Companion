@@ -1,15 +1,15 @@
 const normalized=s=>String(s??'').replace(/\r\n/g,'\n').replace(/[\u2018\u2019]/g,"'").replace(/\s+/g,' ').trim();
-export function createI18n(){
+export function createI18n(formatText = value => value){
   let language='it',dictionary=new Map(),observer=null,queued=false;
   const originals=new WeakMap(),originalAttrs=new WeakMap();
   const skip='script,style,textarea,[data-no-translate],.en,.profile-name,#profile';
-  function t(value){
+  function tFor(value,language){
     const original=String(value??'');if(language!=='en'||!original.trim())return original;
     const exact=dictionary.get(normalized(original));if(exact)return exact;
-    const questTitle=/^(Q\d+ · )(.+)$/.exec(original);if(questTitle)return questTitle[1]+t(questTitle[2]);
+    const questTitle=/^(Q\d+ · )(.+)$/.exec(original);if(questTitle)return questTitle[1]+tFor(questTitle[2],language);
     const period=/^DIARIO \/ (.+)$/.exec(original);if(period)return 'JOURNAL / '+({'aprile-giugno':'April–June','luglio-agosto':'July–August','settembre-ottobre':'September–October','novembre-dicembre':'November–December','gennaio-febbraio':'January–February'}[period[1]]||period[1]);
     const guideHeading=/^GUIDA \/ (.+)$/.exec(original);if(guideHeading)return 'GUIDE / '+({'PREPARAZIONE':'PREPARATION','SOCIAL LINK':'SOCIAL LINKS','UTILITY':'ACTIVITIES'}[guideHeading[1]]||guideHeading[1]);
-    const selectSearch=/^Cerca in (.+)$/.exec(original);if(selectSearch)return 'Search '+t(selectSearch[1]);
+    const selectSearch=/^Cerca in (.+)$/.exec(original);if(selectSearch)return 'Search '+tFor(selectSearch[1],language);
     const rules=[
       [/^Ora stai cercando come creare (.+)\.$/,'You are now looking for a way to fuse $1.'],
       [/^È un ingrediente intermedio\. La richiesta finale resta (.+) con (.+)\.$/,'This is an intermediate ingredient. The final request is still $1 with $2.'],
@@ -42,6 +42,7 @@ export function createI18n(){
     for(const [pattern,replacement]of rules)if(pattern.test(original.trim()))return original.trim().replace(pattern,replacement);
     return original;
   }
+  const t=value=>formatText(tFor(value,language),language);
   function nodeText(node){
     if(node.parentElement?.closest(skip)||!node.nodeValue?.trim())return;
     if(!originals.has(node))originals.set(node,node.nodeValue);
@@ -66,5 +67,5 @@ export function createI18n(){
       if(queued)return;queued=true;queueMicrotask(()=>{queued=false;translateDOM(root)});
     });observer.observe(root,{subtree:true,childList:true,characterData:true});translateDOM(root);
   }
-  return {t,translateDOM,observe,setLanguage(l){language=l==='en'?'en':'it';document.documentElement.lang=language;},getLanguage:()=>language,setDictionary(obj){dictionary=new Map(Object.entries(obj).filter(([,v])=>typeof v==='string').map(([k,v])=>[normalized(k),v]));},has:s=>dictionary.has(normalized(s))};
+  return {t,tFor,translateDOM,observe,setLanguage(l){language=l==='en'?'en':'it';document.documentElement.lang=language;},getLanguage:()=>language,setDictionary(obj){dictionary=new Map(Object.entries(obj).filter(([,v])=>typeof v==='string').map(([k,v])=>[normalized(k),v]));},has:s=>dictionary.has(normalized(s))};
 }

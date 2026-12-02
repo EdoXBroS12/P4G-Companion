@@ -25,7 +25,7 @@
       },
       {
         "label": "Come consultarla",
-        "text": "Apri index.html per indice, ricerca e spunte; PNG per schede da tenere nelle Foto; PDF per il volume completo. Le parti numerate dello stesso capitolo vanno lette in ordine. Testi inglesi per riconoscere le risposte; italiano redazionale, non trascrizione ufficiale.",
+        "text": "Scegli IT o EN e apri il percorso. Le opzioni evidenziate riportano il testo del menu di gioco nella lingua selezionata. Per leggere fuori dall’app, apri il PDF nella stessa lingua.",
         "kind": "info"
       }
     ],
@@ -364,7 +364,7 @@
       },
       {
         "label": "Verso rango 10 4",
-        "text": "Al rango 9 puoi scegliere amicizia o relazione: EN Because you're my friend. / IT Perché sei mia amica. mantiene la route amichevole. Il Golden non richiede la romance.",
+        "text": "Al rango 9, scegli Because you're my friend. (opzione 2) per restare amici. Puoi ottenere il finale Golden anche scegliendo la relazione.",
         "kind": "info",
         "check": true
       },
@@ -652,7 +652,7 @@
       },
       {
         "label": "Le varianti del testo",
-        "text": "RPG Site abbrevia due risposte in Their true feelings e Something's been bothering me. La guida usa la sequenza Golden concordante di Steam e GameFAQs. Riconosci il senso e la posizione verificata: 3, 1, 3, 2, 3, 2.",
+        "text": "Le sei opzioni sono state confrontate con i menu di Persona 4 Golden in entrambe le lingue. Le loro posizioni, in ordine, sono 3, 1, 3, 2, 3, 2.",
         "kind": "info"
       },
       {
@@ -1118,7 +1118,7 @@
       },
       {
         "label": "Solo se compare questa schermata",
-        "text": "Se insiste per mandarti a casa, rispondi No. Se chiede se c'è ancora qualcosa da fare, seleziona There is something. (C'è qualcosa, prima opzione), poi Yes alla proposta di entrare nel Food Court. Alcune guide Golden mostrano direttamente il solo Yes: rispondi al prompt che appare. I'm not finished yet è una parafrasi di altre guide, non la stringa verificata Golden.",
+        "text": "Se l'ascensore ti propone di tornare a casa, scegli No. Se chiede se c'è ancora qualcosa da fare, scegli There is something. (prima opzione). Quando puoi entrare nel Food Court, scegli Yes. Se l'ascensore ti offre subito quest'ultima scelta, accettala.",
         "kind": "info"
       },
       {
@@ -1513,7 +1513,7 @@
       },
       {
         "label": "Solo se compare questa schermata",
-        "text": "Se insiste per mandarti a casa, rispondi No. Se chiede se c'è ancora qualcosa da fare, seleziona There is something. (C'è qualcosa, prima opzione), poi Yes alla proposta di entrare nel Food Court. Alcune guide Golden mostrano direttamente il solo Yes: rispondi al prompt che appare. I'm not finished yet è una parafrasi di altre guide, non la stringa verificata Golden.",
+        "text": "Se l'ascensore ti propone di tornare a casa, scegli No. Se chiede se c'è ancora qualcosa da fare, scegli There is something. (prima opzione). Quando puoi entrare nel Food Court, scegli Yes. Se l'ascensore ti offre subito quest'ultima scelta, accettala.",
         "kind": "info"
       },
       {

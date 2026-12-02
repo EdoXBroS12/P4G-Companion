@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { _electron } = require('playwright');
+const {endingTextReference} = require('../tests/ending-text-reference.cjs');
 
 const root = path.resolve(__dirname, '..');
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'p4g-session-check-'));
@@ -90,6 +91,7 @@ async function currentState() {
 }
 
 async function checkFlow() {
+  const {localizedTerm, gameQuestTitle} = await import('../src/game-terms.js');
   fs.mkdirSync(pictures, {recursive: true});
   await launch();
   await navigate('home');
@@ -99,7 +101,7 @@ async function checkFlow() {
   const firstBook = books[0];
   const secondBook = books[1];
   assert.equal(await card.locator('[data-action="calendar-pin"]').getAttribute('data-id'), firstBook.id);
-  assert.ok((await card.innerText()).includes(firstBook.title_it));
+  assert.ok((await card.innerText()).includes(localizedTerm(firstBook.title_it,'it')));
   assert.match(await card.innerText(), /Rango 6/);
   await screenshot(card, 'run-it.png');
   await chooseLanguage('en');
@@ -173,6 +175,10 @@ async function checkFlow() {
   assert.deepEqual(await page.locator('.quest-card .quest-id').allTextContents(), ['Q05']);
   await page.locator('#quest-search').fill('53');
   await page.locator('.quest-card [data-action="quest"][data-id="53"]').click();
+  for (const language of ['it','en']) {
+    await chooseLanguage(language);
+    assert.equal(await page.locator('.hero h1').innerText(),'Q53 · '+gameQuestTitle(53,language));
+  }
   const prerequisite = id => page.locator('.quest-chain [data-action="quest-related"][data-id="' + id + '"]');
   assert.ok(await prerequisite(43).isVisible());
   assert.ok(await prerequisite(52).isVisible());
@@ -199,9 +205,8 @@ async function checkFlow() {
   assert.equal(await groups.first().evaluate(node => node.open), false);
   assert.ok(await groups.last().locator('.answer-rows .answer-row.warning').isVisible());
   await groups.first().locator('summary').click();
-  const hospitalChoices = require('../content/data/guide_content.json')
-    .find(chapter => chapter.id === '03_dicembre').blocks.slice(3, 9).map(block => block.en);
-  assert.deepEqual(await groups.first().locator('.answer-row .answer-option').allTextContents(), hospitalChoices);
+  const hospitalChoices = groups.first().locator('.answer-row .answer-option');
+  assert.deepEqual(await hospitalChoices.allTextContents(), (await endingTextReference('en')).hospital);
   const alignment = await page.locator('.route-responses').evaluate(section => {
     const column = section.getBoundingClientRect();
     return [...section.children].filter(element => {
@@ -212,6 +217,9 @@ async function checkFlow() {
   assert.deepEqual(alignment, []);
   console.log('PASS Bad 3 opens with the decisive warning, six exact hospital answers expand in order in the same column');
   await chooseLanguage('it');
+  if (!await groups.first().evaluate(node => node.open)) await groups.first().locator('summary').click();
+  assert.deepEqual(await hospitalChoices.allTextContents(), (await endingTextReference('it')).hospital);
+  await groups.first().locator('summary').click();
   await screenshot(page.locator('.answer-group[open]'), 'bad3-answers-it.png');
   await chooseLanguage('en');
 
@@ -236,8 +244,11 @@ async function checkFlow() {
   await navigate('margaret');
   await page.locator('[data-rank="10"]').click();
   const request = page.locator('[data-margaret-request="10"]');
-  assert.match(await request.innerText(), /Trumpeter/);
-  assert.match(await request.innerText(), /Mind Charge/);
+  for (const language of ['it','en']) {
+    await chooseLanguage(language);
+    assert.equal(await request.locator('h2').innerText(),localizedTerm('Trumpeter',language));
+    assert.equal(await request.locator('strong').innerText(),localizedTerm('Mind Charge',language));
+  }
   await request.locator('[data-action="plan-suggest"]').click();
   await request.locator('[data-view="plan"]').click();
   const margaret = '[data-action="plan-open"][data-plan-kind="margaret"][data-plan-ref="10"]';

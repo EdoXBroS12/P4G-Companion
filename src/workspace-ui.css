@@ -124,6 +124,7 @@
 .quest-detail-body { max-width:1040px!important; width:100%; margin-inline:auto; }
 .quest-detail-body > * + * { margin-top:22px; }
 .quest-detail-body .guide-grid { max-width:none; }
+.quest-menu-option { color:#ffdf67; font-weight:700; }
 .quest-chain h3 { margin:18px 0 6px; font-size:1em; }
 .quest-chain summary { color:#e7d7ff; font-weight:650; cursor:pointer; padding-block:12px; }
 .quest-chain-list { list-style:none; padding:0; margin:0; }

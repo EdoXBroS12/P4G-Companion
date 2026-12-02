@@ -192,6 +192,7 @@ export function installSelectControls(root = document) {
       }
       lastGroup = row.group;
       const option = make('div', 'p4g-select-option');
+      if (state.control.select.id === 'profile') option.dataset.noTranslate = '';
       option.id = `${state.control.id}-option-${row.index}`;
       option.dataset.optionIndex = row.index;
       option.setAttribute('role', 'option');

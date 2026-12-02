@@ -44,9 +44,11 @@ Test the resulting executable as well as the development app. Unit and content c
 
 With Playwright available to Node, run `node scripts/check-session-flow.cjs` to exercise the journal, quest links, calendar and Margaret pins in the native window and overlay. Set `P4G_TEST_EXE` to the full executable path to test the packaged app. The check creates a disposable diary.
 
+Run `node scripts/check-session-language.cjs` to verify existing IT/EN pins and edited goals after a language switch. On Windows, `node scripts/check-overlay-opacity.cjs` tests compositing against a controlled background. Both accept the same `P4G_TEST_EXE` setting and create separate test profiles.
+
 ## Change content and translations together
 
-Keep canonical IDs, route keys, quest numbers, filenames and source references stable. Preserve original English game dialogue and proper names. Translate explanations; do not invent a new English option to make a sentence sound smoother.
+Keep canonical IDs, route keys, quest numbers, filenames and source references stable. For selectable dialogue, match the message ID and option index in the English and Italian game data. Preserve punctuation, quotation marks, and the difference between spoken choices and menu commands. Write explanations separately. [Verification sources](content/sources/game-language.md)
 
 When changing an Italian source string, update the corresponding English dictionary entry and relevant coverage tests. Check quantities, conditions, dates and checkpoint reload instructions in both languages. Use the project’s **DD/MM** date convention consistently.
 

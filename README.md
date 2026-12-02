@@ -4,9 +4,17 @@
 
 An offline Windows companion for **Persona 4 Golden**: follow ending routes, track side quests and prepare Margaret’s fusion requests. Choose your goals before playing, then keep a small, always-on-top checklist beside the game. The interface and textual guides are available in Italian and English.
 
-**Full story spoilers.** This is an independent fan project, with no affiliation with or endorsement by ATLUS or SEGA. Version **1.6.0**.
+**Full story spoilers.** This is an independent fan project, with no affiliation with or endorsement by ATLUS or SEGA. Version **1.7.0**.
 
 ![Playthrough status with the May 29 book reminder](docs/screenshots/run-en.png)
+
+## New in 1.7
+
+- **Read the choices in the language you play.** Select **IT** or **EN** for ending decisions and Adachi meetings. The menu entries come from matching messages in the two Steam editions, including the displayed punctuation and quotation marks. [Game text verification](content/sources/game-language.md)
+- **Match quests and Margaret requests to the game.** All 69 quest titles follow your language. Rank 10 shows *Trumpeter* with *Mind Charge* in English and *Trombettiere* with *Concentrazione* in Italian. Existing generated goals follow your language too. Anything you type or edit keeps your wording.
+- **Follow the quiz in your own edition.** The guide uses the game’s 29 choices across 11 quests, including Q64 where the correct answer is *Uruguay* in English and *Francia* in Italian.
+- **See your game through the overlay.** Adjust **Background opacity** in the compact checklist or settings. The default is 68%, adjustable from 25% to 100%. Text and checkboxes stay crisp.
+- **Keep the same language in the illustrated guide.** The gallery and diagrams use your selection. Open **Sources and documents** to generate the full guide or Margaret PDF locally.
 
 ## New in 1.6
 
@@ -36,7 +44,7 @@ The Windows overlay also uses a verified always-on-top level.
 
 ## Download and start
 
-1. Open [Releases](https://github.com/EdoXBroS12/P4G-Companion/releases) and download **P4G_Companion_1.6.0_Windows.zip**.
+1. Download [P4G Companion 1.7.0 for Windows](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v1.7.0/P4G_Companion_1.7.0_Windows.zip).
 2. In Windows, choose **Extract All**. Keep the complete **P4G_Companion_Windows** folder with all of its files and subfolders.
 3. Open the extracted folder and run **P4G Companion.exe**. Keep the executable inside that folder; running it directly from the ZIP or moving only the EXE will leave required files behind. This is the desktop app; no browser, Node.js or Python installation is needed.
 4. Use **IT / EN** in the header to choose a language. Open **Plan / Overlay** to prepare your session, or select an ending, the quest catalogue or Margaret’s guide.
@@ -48,7 +56,7 @@ The self-extracting launcher was blocked by Windows reputation checks on the tes
 ## What is included
 
 - Seven practical ending routes: Bad 1, Bad 2, Bad 3, Accomplice, Normal/Good, True and Golden. Some guides group the bad-ending variants differently; Golden extends the True conclusion with additional content.
-- Instructions, original English dialogue choices, checkpoint reminders and a master roadmap.
+- Instructions, verified Italian and English game choices, checkpoint reminders and a master roadmap.
 - All **69 side quests**, with objectives, prerequisites, locations, rewards and notes distinguishing availability from deadlines or precautionary target dates.
 - Preparation, Social Links, books, fishing and other missable content.
 - Margaret’s nine requests, guided fusion recipes, Skill Cards and a calculator with adjustable current Persona levels.
@@ -56,7 +64,7 @@ The self-extracting launcher was blocked by Windows reputation checks on the tes
 - Separate journal branches for session lists, quest states, checklists, notes and fusion levels; shared history of endings you have seen.
 - Local illustrated cards, PDFs and source notes.
 
-**Language coverage:** the language switch translates the interface and textual guides. The currently bundled illustrated cards, PNGs and PDFs remain in **Italian**. In-game English names and quoted dialogue are retained so that you can identify the correct prompts. Italian explanations are editorial translations, not a claim to reproduce an official localisation.
+**Guide language.** Your chosen language applies to the app, session list and instructions. Verified game choices reproduce the text displayed by Persona 4 Golden. Tips and explanations are written by the guide authors. The original illustrated exports from the personal guide are archived in Italian.
 
 The sidebar groups **Your session** separately from **Inaba channels**: endings, quests, saves and Margaret. Preparation, Social Links, activities and sources remain together under **Preparation and other guides**.
 
