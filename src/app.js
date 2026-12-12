@@ -1,7 +1,11 @@
+import {questShortcut,answerStrip,questStrip,stripView} from './choice-overlay.js';
 import {createPublication} from './publication.js';
 import {createMasteryViews} from './mastery-views.js';
 import {optionInGame} from './game-option-view.js';
-import {getGameChoice} from './game-dialogue.js';
+import {daybook, previewDate} from './daybook.js';
+import {lunchesView} from './lunches.js';
+import {expeditionView, expeditionForQuest} from './expedition.js';
+import {createGuideSearch} from './guide-search.js';
 import {highlightQuestAnswers} from './quest-answers.js';
 import {ensurePlayContext,gameDay,setCalendarCompletion} from './play-context.js';
 import {makeCollectionGoal,normalizeQuest} from './collection-model.js';
@@ -45,8 +49,8 @@ function nav(text,view,icon='◈',small=''){const sub=({home:'Il tuo punto di pa
 function route(){return ENDING_CARDS.find(r=>'ending:'+r.id===ui.view);}
 function hero(title,subtitle,art='team.png',kicker='IL TUO COMPAGNO A INABA',meta=''){return `<div class="hero"><img class="hero-art" src="${asset(art)}" alt="Illustrazione ${e(title)}"><div class="hero-copy"><p class="eyebrow">${e(kicker)}</p><h1>${e(title).replaceAll('\n','<br>')}</h1><p>${e(subtitle)}</p>${meta?'<div class="hero-meta">'+meta+'</div>':''}</div></div>`;}
 function tabbar(tabs,active){return `<div class="tabbar">${tabs.map(([id,title])=>`<button class="tab ${id===active?'active':''}" data-tab="${id}">${e(title)}</button>`).join('')}</div>`;}
-function blocks(section,prefix='guide'){
- section=contextSection(section,route()?{...route(),seen:!!state.endings[route().id]}:null);
+function blocks(section,prefix='guide',context=route()?{...route(),seen:!!state.endings[route().id]}:null){
+ section=contextSection(section,context);
  return '<div class="guide-grid">'+section.blocks.map((b,i)=>{
   const key=prefix+':'+section.id+':'+(b.sourceBlockIndex??i);
   const support=/^(Fonti|Trascrizione e verifica|Le varianti del testo|Come consultarla)$/i.test(b.label||'');
@@ -61,8 +65,13 @@ function blocks(section,prefix='guide'){
 function chapters(ids,prefix='guide'){if(!ids.includes(ui.chapter))ui.chapter=ids[0];let sec=(prefix==='guide'?byId:mById)[ui.chapter];return `<div class="section-jump"><label class="small">CAPITOLO</label><select id="chapter">${ids.map(id=>`<option value="${id}" ${ui.chapter===id?'selected':''}>${e((prefix==='guide'?byId:mById)[id].title.replaceAll('\n',' '))}</option>`).join('')}</select></div><h2 class="chapter-title">${e(sec.title)}</h2>${blocks(sec,prefix)}`;}
 function routeCard(r){return `<button class="route-card" data-nav="ending:${r.id}" style="--accent:${r.color}"><img class="route-art" src="${asset(r.artFile)}" alt="${e(r.characters.join(', '))}"><div class="route-body"><span class="route-status ${state.endings[r.id]?'completed':''}">${state.endings[r.id]?'✓ GIÀ VISTO':r.priority?'PERCORSO '+r.priority:'DA VEDERE'}</span><h3 class="route-title">${e(r.title)}</h3><p>${e(r.subtitle)}</p><div class="route-meta">${e(r.decisiveDate)} · SAVE ${e(r.startCheckpoint)}</div></div></button>`;}
 function shell(){return clarity.shell();}
-function render(keepScroll=false){ensurePlan(profile());document.documentElement.style.setProperty('--font-scale',Math.max(.85,Math.min(1.35,state.settings.font/100)));if(windowMode.compact){$('#app').innerHTML=plan.compactView();i18n.translateDOM(document.body);persist();return;}let old=$('#content')?.scrollTop||0;$('#app').innerHTML=shell();document.documentElement.style.setProperty('--font-scale',Math.max(.85,Math.min(1.35,state.settings.font/100)));let r=route(),color=r?.color||({quests:'#a78bfa',margaret:'#a78bfa',saves:'#3db8b0',social:'#f05b65',utility:'#3cb9dd'}[ui.view])||'#ffdc00';document.documentElement.style.setProperty('--accent',color);document.documentElement.style.setProperty('--accent-soft',color+'20');let c=$('#content');if(r)c.innerHTML=routeView(r);else if(ui.view==='home')c.innerHTML=home();else if(ui.view==='plan')c.innerHTML=plan.planView();else if(ui.view==='mastery')c.innerHTML=mastery.view();else if(ui.view==='roadmap')c.innerHTML=roadmap();else if(ui.view==='quests')c.innerHTML=questView();else if(ui.view==='saves')c.innerHTML=saveView();else if(ui.view==='margaret')c.innerHTML=margaret();else if(ui.view==='settings')c.innerHTML=settings();else if(ui.view==='sources')c.innerHTML=sources();else c.innerHTML=library();i18n.translateDOM(document.body);if(keepScroll)c.scrollTop=old;if(ui.view==='margaret'&&ui.tab==='calculator')setTimeout(calculateFusion,0);persist();}
-function home(){return desk.home();}
+function render(keepScroll=false){ensurePlan(profile());document.documentElement.style.setProperty('--font-scale',Math.max(.85,Math.min(1.35,state.settings.font/100)));if(windowMode.compact){$('#app').innerHTML=plan.compactView(ui.choiceStrip ? stripView(ui.choiceStrip,i18n.getLanguage(),rawEsc) : '');i18n.translateDOM(document.body);persist();return;}let old=$('#content')?.scrollTop||0;$('#app').innerHTML=shell();document.documentElement.style.setProperty('--font-scale',Math.max(.85,Math.min(1.35,state.settings.font/100)));let r=route(),color=r?.color||({quests:'#a78bfa',margaret:'#a78bfa',saves:'#3db8b0',social:'#f05b65',utility:'#3cb9dd'}[ui.view])||'#ffdc00';document.documentElement.style.setProperty('--accent',color);document.documentElement.style.setProperty('--accent-soft',color+'20');let c=$('#content');if(r)c.innerHTML=routeView(r);else if(ui.view==='home')c.innerHTML=home();else if(ui.view==='plan')c.innerHTML=plan.planView();
+else if(ui.view==='expedition')c.innerHTML=expeditionView(dailyViews);
+else if(ui.view==='lunches')c.innerHTML=lunchesView(dailyViews);
+else if(ui.view==='mastery')c.innerHTML=mastery.view();else if(ui.view==='roadmap')c.innerHTML=roadmap();else if(ui.view==='quests')c.innerHTML=questView();else if(ui.view==='saves')c.innerHTML=saveView();else if(ui.view==='margaret')c.innerHTML=margaret();else if(ui.view==='settings')c.innerHTML=settings();else if(ui.view==='sources')c.innerHTML=sources();else c.innerHTML=library();i18n.translateDOM(document.body);if(keepScroll)c.scrollTop=old;if(ui.view==='margaret'&&ui.tab==='calculator')setTimeout(calculateFusion,0);persist();}
+const dailyViews = {D,ui,profile,extras:EXTRA,i18n,rawEsc,e,btn,
+  get state(){return state;}, displayGoal:item=>goalLabel(item,i18n.getLanguage())};
+function home(){return daybook(dailyViews);}
 function routeView(r){return clarity.routeView(r);}
 
 function saveCardById(id){const s=D.saves.find(s=>s.id===id);if(!s)return '';return `<article class="panel" style="--accent:${s.color}"><div class="title-inline"><div><span class="save-letter">${e(s.id)}</span><span class="save-slot"> · SLOT ${String(s.slot).padStart(2,'0')}</span></div><label class="check-label"><input type="checkbox" data-check="save:${e(id)}" ${profile().checks['save:'+id]?'checked':''}> Creato nel gioco</label></div><h3>${e(s.when)}</h3><p><strong>Dove:</strong> ${e(s.where)}</p><p><strong>Ricarica:</strong> ${e(s.reload)}</p><p class="small"><strong>Progressi persi:</strong> ${e(s.lost)}</p></article>`;}
@@ -74,7 +83,18 @@ function notes(key){return `<article class="panel"><h2>I tuoi appunti</h2><p cla
 function roadmap(){return hero('Tutte le strade\nportano alla verità.','Sette esiti, con i finali che hai segnato come visti distinti dagli obiettivi rimasti.','team.png','MASTER ROADMAP')+publication().roadmap(state.endings)+`<div class="card-grid">${ENDING_CARDS.map(routeCard).join('')}</div>`;}
 function questView(){return ui.quest?questDetail(D.quests.quests.find(q=>q.id===ui.quest)):desk.quests();}
 let questTrail = [];
-function questDetail(q){const previous=questTrail.at(-1);const back=previous?btn('← Q'+String(previous).padStart(2,'0'),'quest-previous','','small'):'';const sec=byId['quest_'+String(q.id).padStart(2,'0')];return `<p class="desk-actions">${back}${btn(e('← Tutte le quest'),'quest-back')}</p>`+hero('Q'+String(q.id).padStart(2,'0')+' · '+gameQuestTitle(q.id,i18n.getLanguage()),q.location,'team.png','DIARIO / '+q.period,`<span class="pill">Dal ${e(q.available_from||'requisito Hermit')}</span>`)+`<section class="quest-detail-body"><article class="panel"><div class="title-inline"><h2>Stato nel ramo</h2><select data-quest-state="${q.id}">${[['todo','Da accettare / verificare'],['active','In corso'],['done','Completata']].map(([id,t])=>`<option value="${id}" ${(profile().quests[q.id]||'todo')===id?'selected':''}>${t}</option>`).join('')}</select></div><p class="small">Spunta Completata solo quando il registro del gioco lo conferma.</p>${plan.questButton(q.id)}</article>${desk.questChain(q.id)}${blocks(sec)}${notes('quest:'+q.id)}</section>`;}
+function questNavigation(q) {
+  const links=[];
+  if (ui.questOrigin) {
+    const label=ui.questOrigin.view==='home'?'Torna alla giornata':'Torna al dungeon';
+    links.push(btn('← '+e(label),'quest-origin','','small'));
+  }
+  if (expeditionForQuest(q.id) && ui.questOrigin?.view!=='expedition') {
+    links.push(btn(e('Apri i piani')+' →','expedition-at','data-id="'+q.id+'"','small'));
+  }
+  return links.join('');
+}
+function questDetail(q){const previous=questTrail.at(-1);const back=previous?btn('← Q'+String(previous).padStart(2,'0'),'quest-previous','','small'):'';const sec=byId['quest_'+String(q.id).padStart(2,'0')];return `<p class="desk-actions">${back}${questNavigation(q)}${btn(e('← Tutte le quest'),'quest-back')}</p>`+hero('Q'+String(q.id).padStart(2,'0')+' · '+gameQuestTitle(q.id,i18n.getLanguage()),q.location,'team.png','DIARIO / '+q.period,`<span class="pill">Dal ${e(q.available_from||'requisito Hermit')}</span>`)+`<section class="quest-detail-body"><article class="panel"><div class="title-inline"><h2>Stato nel ramo</h2><select data-quest-state="${q.id}">${[['todo','Da accettare / verificare'],['active','In corso'],['done','Completata']].map(([id,t])=>`<option value="${id}" ${(profile().quests[q.id]||'todo')===id?'selected':''}>${t}</option>`).join('')}</select></div><p class="small">Spunta Completata solo quando il registro del gioco lo conferma.</p><div class="desk-actions">${plan.questButton(q.id)}${questShortcut(q.id,i18n.getLanguage())}</div></article>${desk.questChain(q.id)}${blocks(sec)}${notes('quest:'+q.id)}</section>`;}
 function saveView(){return desk.saves();}
 function margaret(){const tabs=[['guida','Nove richieste'],['calculator','Calcolatore'],['carte','Skill Card e café'],['regole','Regole e NG+'],['schede','Schede illustrate']];let t=tabs.some(([id])=>id===ui.tab)?ui.tab:'guida';let head=hero('La Velvet Room\nè aperta.','Ricette verificate, abilità da trasmettere e tutte le fusioni dirette. Parti dal rango che ti serve.','golden.png','MARGARET / EMPRESS',`<span class="pill">Nove richieste · ranghi 2–10</span><span class="pill">Scegli la richiesta da completare</span>`)+tabbar(tabs,t);if(t==='calculator')return head+fusionView();if(t==='carte')return head+chapters(['carte','caffe'],'margaret');if(t==='regole')return head+chapters(['regole','metodi','indice','chiusura'],'margaret');if(t==='schede')return head+gallery(D.margaret.map(s=>s.id),true);let rank=ui.rank;return head+`<div class="tabbar">${D.fusion.targets.map(t=>`<button class="tab ${rank===t.rank?'active':''}" data-rank="${t.rank}">Rango ${t.rank}</button>`).join('')}</div>${plan.margaretRequest(rank)}${blocks(mById['rango_'+String(rank).padStart(2,'0')],'margaret')}<p>${btn('Apri PDF completo Margaret','document','data-file="Margaret_Fusioni/MARGARET_FUSIONI.pdf"')}</p>`;}
 function fusionView(){return clarity.fusionView();}
@@ -84,7 +104,7 @@ function renderLevels(q=''){if(!$('#level-list'))return;$('#level-list').innerHT
 function library(){const group=CONTENT_GROUPS.find(g=>g.id===ui.view)||CONTENT_GROUPS.find(g=>g.id==='utility');return hero(group.title,group.subtitle,group.artFile,'GUIDA / '+group.title.toUpperCase())+chapters(group.sectionIds.filter(id=>byId[id]));}
 function settings(){return desk.settings();}
 function sources(){return hero('La verità\nha le sue fonti.','Guide, verifiche e file originali restano disponibili anche nell’app.','golden.png','FONTI / DOCUMENTI')+publication().sources();}
-function navigate(view){questTrail=[];ui.view=view;ui.tab='guida';ui.chapter=null;ui.journeyStep=null;ui.quest=null;render();}
+function navigate(view){questTrail=[];ui.questOrigin=null;ui.previewDate=null;ui.view=view;ui.tab='guida';ui.chapter=null;ui.journeyStep=null;ui.quest=null;render();}
 function closeModal(){const m=$('#modal');if(m.classList.contains('hidden'))return;m.classList.add('hidden');$('#app').inert=false;const target=modalReturnFocus?.isConnected?modalReturnFocus:$('[data-action="new-profile"]');target?.focus();}
 function modal(title,body,cls=''){if($('#modal').classList.contains('hidden'))modalReturnFocus=document.activeElement;const m=$('#modal');m.classList.remove('hidden');m.innerHTML=`<div class="modal-card ${cls}" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1"><div class="modal-top"><h2 id="dialog-title">${e(title)}</h2>${btn('×','close-modal','aria-label="'+e('Chiudi finestra')+'"','icon')}</div><div class="modal-body">${body}</div></div>`;$('#app').inert=true;i18n.translateDOM(m);queueMicrotask(()=>($('#new-profile-name')||m.querySelector('button')||m.firstElementChild).focus());}
 function createProfile(){const input=$('#new-profile-name');if(!input)return;const name=input.value.trim(),error=$('#branch-name-error');if(!name||name.length>70){input.setAttribute('aria-invalid','true');error.textContent=i18n.t(!name?'Inserisci un nome per il nuovo ramo.':'Il nome può contenere al massimo 70 caratteri.');input.focus();return;}const id='ramo-'+Date.now();state.profiles[id]=JSON.parse(JSON.stringify(profile()));state.profiles[id].name=name;state.activeProfile=id;closeModal();render();$('[data-action="new-profile"]')?.focus();toast(i18n.t('Ramo creato copiando le spunte attuali'));}
@@ -107,11 +127,74 @@ function changeLanguage(language) {
   if ($('#content')) $('#content').scrollTop = scroll;
   document.querySelector('[data-action="language"][data-value="'+language+'"]')?.focus({preventScroll:true});
 }
-function searchText(value) {
-  return String(value ?? '').normalize('NFD').replace(/\p{M}/gu,'').replace(/['’‘"“”«»]/g,'').replace(/…/g,'...').trim().toLowerCase();
+const search = createGuideSearch({D, extras:EXTRA, i18n, modal, profile});
+
+function browseDay(date) {
+  ui.previewDate=date;
+  render(true);
+  document.querySelector('.week-strip [aria-pressed="true"]')?.focus({preventScroll:true});
 }
-function search(query){const q=searchText(query);if(!q)return;const hits=[...D.guide,...D.margaret.map(s=>({...s,id:'margaret::'+s.id}))].filter(s=>searchText([s.title,i18n.t(s.title),...s.blocks.flatMap(b=>[b.label,b.text,b.en,b.it,getGameChoice(b.en,i18n.getLanguage())].filter(Boolean).flatMap(v=>[v,i18n.t(v)]))].join(' ')).includes(q));modal('Cerca nella guida',`<p class="small">${hits.length} capitoli trovati</p><div class="search-results">${hits.slice(0,50).map(s=>`<button class="search-result" data-action="chapter" data-section="${s.id}"><strong>${e(s.title)}</strong><small>${e(s.kicker||'Guida')}</small></button>`).join('')}</div>`);}
-document.addEventListener('click',async ev=>{let n=ev.target.closest('[data-action],[data-nav],[data-tab],[data-rank],[data-fusion-target]');if(!n)return;if(n.dataset.nav)return navigate(n.dataset.nav);if(n.dataset.tab){ui.tab=n.dataset.tab;ui.chapter=null;render();return}if(n.dataset.rank){ui.rank=+n.dataset.rank;render();return}if(n.dataset.fusionTarget){ui.fusionTarget=n.dataset.fusionTarget;ui.fusionDonor=false;ui.fusionPage=0;render(true);return}try{switch(n.dataset.action){case'mastery-chapter':{const id=n.dataset.section;if(Object.hasOwn(byId,id))modal(byId[id].title,blocks(byId[id]));break;}case'home-context':{ui.masteryTab='today';ui.view='mastery';render();const contextDetails=document.querySelector('.master-context');if(contextDetails){contextDetails.open=true;contextDetails.scrollIntoView({block:'start'});}break;}case'mastery-tab':ui.view='mastery';ui.masteryTab=n.dataset.value;render();break;case'quest-from-mastery':questTrail=[];ui.view='quests';ui.quest=Number(n.dataset.id);ui.tab='guida';render();break;case'collection-all':ui.collectionStatus='all';ui.collectionDungeon='all';ui.collectionSearch='';render();break;case'context-clear':ensurePlayContext(profile()).date=null;render(true);toast(i18n.t('Data rimossa dal diario.'));break;case'collection-pin':{const q=D.quests.quests.find(q=>q.id===Number(n.dataset.id));if(q){const row=normalizeQuest(q,{states:profile().quests,t:i18n.t});const goal=makeCollectionGoal(row,i18n.t);goal.labelMode=row.status==='todo'?'materials-first':'materials';planFeedback(addPlanItem(profile(),goal));}break;}case'calendar-detail':showCalendarDetail(n.dataset.id);break;
+function showRecipe(id) {
+  closeModal();
+  ui.lunchFilter='all';
+  ui.lunchGuest='';
+  navigate('lunches');
+  const recipe = document.getElementById(id);
+  if (recipe) {
+    recipe.tabIndex=-1;
+    recipe.focus({preventScroll:true});
+    recipe.scrollIntoView({block:'center'});
+  }
+}
+
+document.addEventListener('click',async ev=>{let n=ev.target.closest('[data-action],[data-nav],[data-tab],[data-rank],[data-fusion-target]');if(!n)return;if(n.dataset.nav)return navigate(n.dataset.nav);if(n.dataset.tab){ui.tab=n.dataset.tab;ui.chapter=null;render();return}if(n.dataset.rank){ui.rank=+n.dataset.rank;render();return}if(n.dataset.fusionTarget){ui.fusionTarget=n.dataset.fusionTarget;ui.fusionDonor=false;ui.fusionPage=0;render(true);return}try{switch(n.dataset.action){
+case 'answer-overlay':
+case 'quiz-overlay':{
+  const lang = i18n.getLanguage();
+  ui.choiceStrip = n.dataset.action==='quiz-overlay' ? questStrip(n.dataset.id,lang) :
+    answerStrip(clarity.answerGroups(route())[Number(n.dataset.group)],lang,i18n.t);
+  if (ui.choiceStrip) await window.p4g.window('compact');
+  break;
+}
+case 'strip-list':ui.choiceStrip=null;render(true);break;
+case 'day-shift':browseDay(previewDate(ui.previewDate || profile().playContext.date, Number(n.dataset.offset)));break;
+case 'day-preview':browseDay(n.dataset.date);break;
+case 'day-today':browseDay(null);break;
+case 'day-apply':{
+  if (gameDay(ui.previewDate)!==null) ensurePlayContext(profile()).date=ui.previewDate;
+  browseDay(null);
+  break;
+}
+case 'expedition-dungeon':ui.expeditionDungeon=n.dataset.value;ui.expeditionFloor='all';render(true);break;
+case 'expedition-floor':ui.expeditionFloor=n.dataset.value;render(true);break;
+case 'expedition-status':ui.expeditionStatus=n.dataset.value;render(true);break;
+case 'expedition-at':{
+  const area=expeditionForQuest(n.dataset.id);
+  if (!area) break;
+  ui.expeditionDungeon=area;ui.expeditionFloor='all';ui.expeditionStatus='all';
+  navigate('expedition');
+  document.getElementById('expedition-quest-'+n.dataset.id)?.scrollIntoView({block:'center'});
+  break;
+}
+case 'day-quest':
+case 'expedition-quest':{
+  ui.questOrigin={view:ui.view,scroll:$('#content').scrollTop};
+  questTrail=[];ui.view='quests';ui.quest=Number(n.dataset.id);render();break;
+}
+case 'quest-origin':{
+  const origin=ui.questOrigin;
+  ui.view=origin.view;ui.questOrigin=null;ui.quest=null;questTrail=[];render();
+  $('#content').scrollTop=origin.scroll;
+  break;
+}
+case 'lunch-open':showRecipe(n.dataset.id);break;
+case 'lunch-reset':ui.lunchGuest='';ui.lunchFilter='all';render(true);break;
+case 'lunch-filter':ui.lunchFilter=n.dataset.value;render(true);break;
+case 'mastery-chapter':{
+  const id=n.dataset.section;
+  if(Object.hasOwn(byId,id))modal(byId[id].title,n.hasAttribute('data-search-block')?blocks(byId[id],'guide',null):blocks(byId[id]));
+  break;
+}case'home-context':{ui.masteryTab='today';ui.view='mastery';render();const contextDetails=document.querySelector('.master-context');if(contextDetails){contextDetails.open=true;contextDetails.scrollIntoView({block:'start'});}break;}case'mastery-tab':ui.view='mastery';ui.masteryTab=n.dataset.value;render();break;case'quest-from-mastery':questTrail=[];ui.view='quests';ui.quest=Number(n.dataset.id);ui.tab='guida';render();break;case'collection-all':ui.collectionStatus='all';ui.collectionDungeon='all';ui.collectionSearch='';render();break;case'context-clear':ui.previewDate=null;ensurePlayContext(profile()).date=null;render(true);toast(i18n.t('Data rimossa dal diario.'));break;case'collection-pin':{const q=D.quests.quests.find(q=>q.id===Number(n.dataset.id));if(q){const row=normalizeQuest(q,{states:profile().quests,t:i18n.t});const goal=makeCollectionGoal(row,i18n.t);goal.labelMode=row.status==='todo'?'materials-first':'materials';planFeedback(addPlanItem(profile(),goal));}break;}case'calendar-detail':showCalendarDetail(n.dataset.id);break;
 case'calendar-complete':{
   const row=EXTRA.calendar.find(entry=>entry.id===n.dataset.id);
   if(row){setCalendarCompletion(profile(),row,n.dataset.value==='true');render(true);}
@@ -136,12 +219,22 @@ case'quest-related':{
   ui.quest=id;render();break;
 }
 case'quest-previous':ui.quest=questTrail.pop()||null;render();break;
-case'quest-back':questTrail=[];ui.quest=null;render();break;case'chapter':{ui.journeyStep=null;const id=n.dataset.section;closeModal();if(id.startsWith('margaret::')){const sid=id.split('::')[1];ui.view='margaret';ui.chapter=sid;if(sid.startsWith('rango_')){ui.rank=+sid.slice(6);ui.tab='guida'}else ui.tab=['carte','caffe'].includes(sid)?'carte':'regole';}else if(id.startsWith('quest_')&&/^quest_\d+$/.test(id)){questTrail=[];ui.view='quests';ui.quest=+id.slice(6)}else{let g=CONTENT_GROUPS.find(g=>g.sectionIds.includes(id));if(g)ui.view=g.id;else{const r=ENDING_CARDS.find(r=>r.sectionIds.includes(id));if(r)ui.view='ending:'+r.id;}ui.tab='guida';ui.chapter=id}render();break;}case'new-profile':modal('Crea un ramo del diario',createBranchDialog({e,rawEsc,profileName:profileLabel()}),'branch-modal');break;case'create-profile':ev.preventDefault();createProfile();break;case'export':await window.p4g.saveState(state);if(await window.p4g.exportState())toast('Progressi esportati');break;case'import':{const s=await window.p4g.importState();if(s){state=s;syncFusionLevels();render();toast('Progressi importati')}break;}case'progress-folder':await window.p4g.progressFolder();break;case'document':{if(n.dataset.file==='Margaret_Fusioni/MARGARET_FUSIONI.pdf')await showEdition('margaret');else if(n.dataset.file==='Persona4Golden_Guide.pdf')await showEdition('guide');else{const error=await window.p4g.openDocument(n.dataset.file);if(error)toast(error);}break;}case'source':await window.p4g.openSource(n.dataset.url);break;case'calculate-fusion':ui.fusionPage=0;await calculateFusion();break;case'fusion-prev':ui.fusionPage=Math.max(0,ui.fusionPage-1);filterFusion();break;case'fusion-next':ui.fusionPage++;filterFusion();break;case'reset-levels':for(const name of engine.names)engine.levels[name]=engine.dem[name].lvl;profile().fusionLevels={};persist();await calculateFusion();break;}}catch(err){toast(err.message)}});
-document.addEventListener('change',async ev=>{const n=ev.target;if(n.id==='collection-dungeon'){ui.collectionDungeon=n.value;render(true);return;}if(n.id==='collection-status'){ui.collectionStatus=n.value;render(true);return;}if(n.id==='collection-use-date'){ui.collectionDate=n.checked;render(true);return;}if(n.id==='mastery-category'){ui.masteryCategory=n.value;render(true);return;}if(n.dataset.planCheck){updatePlanItem(profile(),n.dataset.planCheck,{done:n.checked});render(true);return;}if(n.dataset.planText){const result=updatePlanItem(profile(),n.dataset.planText,{text:n.value});if(result.ok)persist();else toast('Scrivi un obiettivo prima di salvarlo.');return;}if(n.dataset.check){profile().checks[n.dataset.check]=n.checked;persist()}if(n.dataset.questState){profile().quests[n.dataset.questState]=n.value;render(true)}if(n.id==='profile'){state.activeProfile=n.value;ui.journeyStep=null;ui.chapter=null;syncFusionLevels();render(true);toast('Spunte del ramo: '+profileLabel())}if(n.id==='compact-nav')navigate(n.value);if(n.id==='chapter'){ui.chapter=n.value;ui.journeyStep=null;render(true)}if(n.id==='quest-period'){ui.questPeriod=n.value;ui.questPage=0;render()}if(n.id==='quest-status'){ui.questStatus=n.value;ui.questPage=0;render()}if(n.id==='save-filter'){ui.saveFilter=n.value;render()}if(n.id==='fusion-request'){ui.fusionRequest=n.value;ui.fusionTarget=n.value;ui.fusionDonor=true;ui.fusionSearch='';ui.fusionPage=0;render(true)}if(n.id==='fusion-target'){ui.fusionTarget=n.value;ui.fusionDonor=n.value===ui.fusionRequest;ui.fusionPage=0;render(true)}if(n.id==='fusion-kind'){ui.fusionKind=n.value;ui.fusionPage=0;filterFusion()}if(n.id==='fusion-donor'){ui.fusionDonor=n.checked;ui.fusionPage=0;filterFusion()}if(n.dataset.level){let name=n.dataset.level;engine.levels[name]=Math.max(engine.dem[name].lvl,Math.min(99,+n.value||engine.dem[name].lvl));n.value=engine.levels[name];profile().fusionLevels={...engine.levels};persist();$('#fusion-info').textContent='Livello aggiornato: premi Calcola per ricalcolare i triangoli.'}if(n.id==='opacity'){state.settings.overlayOpacity=+n.value/100;await window.p4g.window('opacity',state.settings.overlayOpacity)}if(n.id==='font'){state.settings.font=+n.value;document.documentElement.style.setProperty('--font-scale',+n.value/100);persist()}});
+case'quest-back':ui.questOrigin=null;questTrail=[];ui.quest=null;render();break;case'chapter':{ui.questOrigin=null;ui.journeyStep=null;const id=n.dataset.section;closeModal();if(id.startsWith('margaret::')){const sid=id.split('::')[1];ui.view='margaret';ui.chapter=sid;if(sid.startsWith('rango_')){ui.rank=+sid.slice(6);ui.tab='guida'}else ui.tab=['carte','caffe'].includes(sid)?'carte':'regole';}else if(id.startsWith('quest_')&&/^quest_\d+$/.test(id)){questTrail=[];ui.view='quests';ui.quest=+id.slice(6)}else{let g=CONTENT_GROUPS.find(g=>g.sectionIds.includes(id));if(g)ui.view=g.id;else{const r=ENDING_CARDS.find(r=>r.sectionIds.includes(id));if(r)ui.view='ending:'+r.id;}ui.tab='guida';ui.chapter=id}render();break;}case'new-profile':modal('Crea un ramo del diario',createBranchDialog({e,rawEsc,profileName:profileLabel()}),'branch-modal');break;case'create-profile':ev.preventDefault();createProfile();break;case'export':await window.p4g.saveState(state);if(await window.p4g.exportState())toast('Progressi esportati');break;case'import':{const s=await window.p4g.importState();if(s){state=s;syncFusionLevels();render();toast('Progressi importati')}break;}case'progress-folder':await window.p4g.progressFolder();break;case'document':{if(n.dataset.file==='Margaret_Fusioni/MARGARET_FUSIONI.pdf')await showEdition('margaret');else if(n.dataset.file==='Persona4Golden_Guide.pdf')await showEdition('guide');else{const error=await window.p4g.openDocument(n.dataset.file);if(error)toast(error);}break;}case'source':await window.p4g.openSource(n.dataset.url);break;case'calculate-fusion':ui.fusionPage=0;await calculateFusion();break;case'fusion-prev':ui.fusionPage=Math.max(0,ui.fusionPage-1);filterFusion();break;case'fusion-next':ui.fusionPage++;filterFusion();break;case'reset-levels':for(const name of engine.names)engine.levels[name]=engine.dem[name].lvl;profile().fusionLevels={};persist();await calculateFusion();break;}}catch(err){toast(err.message)}});
+document.addEventListener('change',async ev=>{const n=ev.target;if(n.id==='lunch-guest'){ui.lunchGuest=n.value;render(true);return;}
+if(n.dataset.lunch){
+  const key='lunch:'+n.dataset.lunch;
+  profile().checks[key]=n.checked;
+  render(true);return;
+}
+if(n.id==='collection-dungeon'){ui.collectionDungeon=n.value;render(true);return;}if(n.id==='collection-status'){ui.collectionStatus=n.value;render(true);return;}if(n.id==='collection-use-date'){ui.collectionDate=n.checked;render(true);return;}if(n.id==='mastery-category'){ui.masteryCategory=n.value;render(true);return;}if(n.dataset.planCheck){updatePlanItem(profile(),n.dataset.planCheck,{done:n.checked});render(true);return;}if(n.dataset.planText){const result=updatePlanItem(profile(),n.dataset.planText,{text:n.value});if(result.ok)persist();else toast('Scrivi un obiettivo prima di salvarlo.');return;}if(n.dataset.check){profile().checks[n.dataset.check]=n.checked;persist()}if(n.dataset.questState){profile().quests[n.dataset.questState]=n.value;render(true)}if(n.id==='profile'){ui.previewDate=null;ui.questOrigin=null;state.activeProfile=n.value;ui.journeyStep=null;ui.chapter=null;syncFusionLevels();render(true);toast('Spunte del ramo: '+profileLabel())}if(n.id==='compact-nav')navigate(n.value);if(n.id==='chapter'){ui.chapter=n.value;ui.journeyStep=null;render(true)}if(n.id==='quest-period'){ui.questPeriod=n.value;ui.questPage=0;render()}if(n.id==='quest-status'){ui.questStatus=n.value;ui.questPage=0;render()}if(n.id==='save-filter'){ui.saveFilter=n.value;render()}if(n.id==='fusion-request'){ui.fusionRequest=n.value;ui.fusionTarget=n.value;ui.fusionDonor=true;ui.fusionSearch='';ui.fusionPage=0;render(true)}if(n.id==='fusion-target'){ui.fusionTarget=n.value;ui.fusionDonor=n.value===ui.fusionRequest;ui.fusionPage=0;render(true)}if(n.id==='fusion-kind'){ui.fusionKind=n.value;ui.fusionPage=0;filterFusion()}if(n.id==='fusion-donor'){ui.fusionDonor=n.checked;ui.fusionPage=0;filterFusion()}if(n.dataset.level){let name=n.dataset.level;engine.levels[name]=Math.max(engine.dem[name].lvl,Math.min(99,+n.value||engine.dem[name].lvl));n.value=engine.levels[name];profile().fusionLevels={...engine.levels};persist();$('#fusion-info').textContent='Livello aggiornato: premi Calcola per ricalcolare i triangoli.'}if(n.id==='opacity'){state.settings.overlayOpacity=+n.value/100;await window.p4g.window('opacity',state.settings.overlayOpacity)}if(n.id==='font'){state.settings.font=+n.value;document.documentElement.style.setProperty('--font-scale',+n.value/100);persist()}});
 document.addEventListener('input',ev=>{const n=ev.target;if(n.id==='collection-search'||n.id==='mastery-search'){const id=n.id,pos=n.selectionStart;ui[id==='collection-search'?'collectionSearch':'masterySearch']=n.value;render(true);$('#'+id).focus();$('#'+id).setSelectionRange(pos,pos);return;}if(n.id==='font'&&$('#font-value'))$('#font-value').textContent=n.value+'%';if(n.id==='opacity'){document.documentElement.style.setProperty('--overlay-opacity',+n.value/100);$('#opacity-value').textContent=n.value+'%';}if(n.id==='new-profile-name'){n.setAttribute('aria-invalid','false');$('#branch-name-error').textContent='';}if(n.dataset.note){profile().notes[n.dataset.note]=n.value;persist()}if(n.id==='level-search')renderLevels(n.value);if(n.id==='fusion-search'){ui.fusionSearch=n.value;ui.fusionPage=0;filterFusion()}if(n.id==='quest-search'){ui.questPage=0;ui.questSearch=n.value;const pos=n.selectionStart;render(true);$('#quest-search').focus();$('#quest-search').setSelectionRange(pos,pos)}});
 document.addEventListener('submit',ev=>{if(ev.target.id==='game-context-form'){ev.preventDefault();savePlayContext();return;}if(ev.target.id==='branch-form'){ev.preventDefault();createProfile();}});
 document.addEventListener('keydown',ev=>{if(!$('#modal').classList.contains('hidden')&&ev.key==='Tab'){const nodes=[...$('#modal').querySelectorAll('button:not(:disabled),input,textarea,summary,select,[tabindex="0"]')].filter(n=>n.getClientRects().length);const first=nodes[0],last=nodes.at(-1);if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last?.focus();}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first?.focus();}return;}if(ev.key==='Enter'&&ev.target.id==='plan-text'){ev.preventDefault();document.querySelector('[data-action="plan-add"]')?.click();return;}if(ev.key==='Escape')closeModal();if(ev.key==='Enter'&&ev.target.id==='global-search'){ev.preventDefault();search(ev.target.value);}if((ev.ctrlKey||ev.metaKey)&&ev.key==='f'&&$('#global-search')){ev.preventDefault();$('#global-search').focus()}});
-window.p4g.onWindow(s=>{const entering=s.compact&&!windowMode.compact;if(entering)ui.mainScroll=$('#content')?.scrollTop||0;const changed=windowMode.compact!==s.compact||windowMode.mousePassthrough!==s.mousePassthrough||windowMode.pinned!==s.pinned;windowMode=s;state.settings.overlayOpacity=s.opacity;document.documentElement.style.setProperty('--overlay-opacity',s.opacity);document.body.classList.toggle('compact',s.compact);if(s.compact)closeModal();if(changed){render(true);if(!s.compact&&$('#content'))$('#content').scrollTop=ui.mainScroll||0;}});
+window.p4g.onWindow(s=>{const entering=s.compact&&!windowMode.compact;if(entering){ui.mainScroll=$('#content')?.scrollTop||0;ui.answerGroups=Array.from(document.querySelectorAll('.answer-group'),x=>x.open);}const changed=windowMode.compact!==s.compact||windowMode.mousePassthrough!==s.mousePassthrough||windowMode.pinned!==s.pinned;windowMode=s;state.settings.overlayOpacity=s.opacity;document.documentElement.style.setProperty('--overlay-opacity',s.opacity);document.body.classList.toggle('compact',s.compact);if(s.compact)closeModal();if(changed){render(true);if(!s.compact&&$('#content')){
+  ui.choiceStrip=null;
+  document.querySelectorAll('.answer-group').forEach((group,i)=>{if(ui.answerGroups?.[i]!==undefined)group.open=ui.answerGroups[i];});
+  $('#content').scrollTop=ui.mainScroll||0;
+}}});
 window.p4g.onShortcuts(s=>{if(Object.values(s).some(v=>!v))toast('Una scorciatoia è già in uso: i pulsanti nell’app restano disponibili.');});
 function planFeedback(result){if(result.ok){render(true);return;}toast(({empty:'Scrivi prima un obiettivo.',limit:'Hai già 30 obiettivi nella sessione.',duplicate:'Questo obiettivo è già nella lista.',missing:'Questo obiettivo non è più disponibile.',boundary:'L’obiettivo è già in questa posizione.'})[result.reason]||'Non è stato possibile aggiornare la lista.');}
 async function leaveOverlay(){if(windowMode.compact){windowMode=await window.p4g.window('compact');document.body.classList.toggle('compact',windowMode.compact);}}
@@ -156,9 +249,9 @@ function showCalendarDetail(id) {
   if (!row) return toast(i18n.t('Questo obiettivo non è più disponibile.'));
   const lang = i18n.getLanguage();
   const chapter = byId[row.sectionId];
-  const next = chapter ? btn(e('Apri il capitolo') + ' →', 'mastery-chapter', 'data-section="' + rawEsc(row.sectionId) + '"', 'small') : '';
+  const next = row.category==='lunch'?btn(e('Apri il ricettario'),'lunch-open','data-id="'+rawEsc(row.id)+'"','small'):chapter ? btn(e('Apri il capitolo') + ' →', 'mastery-chapter', 'data-section="' + rawEsc(row.sectionId) + '"', 'small') : '';
   modal(row['title_' + lang], '<div class="calendar-detail"><p>' + rawEsc(row['body_' + lang]) + '</p>' + next + '</div>');
 }
-function savePlayContext(){const old=ensurePlayContext(profile()),month=$('#context-month').value,day=$('#context-day').value,error=$('#context-error');if(Boolean(month)!==Boolean(day)){error.textContent=i18n.t('Scegli sia il mese sia il giorno.');return;}const date=month&&day?month+'-'+day:null;if(date&&gameDay(date)===null){error.textContent=i18n.t('Questa data non esiste nel calendario del gioco.');return;}const tri=id=>{const value=$('#'+id).value;return value==='true'?true:value==='false'?false:null;};profile().playContext={...old,date,route:$('#context-route').value,adachiRank:$('#context-adachi').value,marieRank:$('#context-marie').value,ngPlus:tri('context-ng'),flags:{...old.flags,marieSearch:tri('context-marieSearch'),hollowForest:tri('context-hollowForest'),decemberDungeon:tri('context-decemberDungeon')}};ensurePlayContext(profile());render(true);toast(i18n.t('Situazione aggiornata nel diario.'));}
+function savePlayContext(){ui.previewDate=null;const old=ensurePlayContext(profile()),month=$('#context-month').value,day=$('#context-day').value,error=$('#context-error');if(Boolean(month)!==Boolean(day)){error.textContent=i18n.t('Scegli sia il mese sia il giorno.');return;}const date=month&&day?month+'-'+day:null;if(date&&gameDay(date)===null){error.textContent=i18n.t('Questa data non esiste nel calendario del gioco.');return;}const tri=id=>{const value=$('#'+id).value;return value==='true'?true:value==='false'?false:null;};profile().playContext={...old,date,route:$('#context-route').value,adachiRank:$('#context-adachi').value,marieRank:$('#context-marie').value,ngPlus:tri('context-ng'),flags:{...old.flags,marieSearch:tri('context-marieSearch'),hollowForest:tri('context-hollowForest'),decemberDungeon:tri('context-decemberDungeon')}};ensurePlayContext(profile());render(true);toast(i18n.t('Situazione aggiornata nel diario.'));}
 i18n.observe(document.body);
 render();

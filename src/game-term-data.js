@@ -71,6 +71,9 @@ export const questTitles = [
   ["Gli studenti devono studiare","A Student Should Study","Uno studente deve studiare","A Student Should Study"]
 ];
 export const termPairs = [
+  ["Gentleman's Tux","Smoking elegante"],
+  ["Vidar's Boots","Stivali di Vidar"],
+  ["Fashionable Dish","Piatto alla moda"],
   ["Absorb Elec","Assorbe elettricità"],
   ["Absorb Fire","Assorbe fuoco"],
   ["Absorb Ice","Assorbe ghiaccio"],

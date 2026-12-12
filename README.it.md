@@ -4,9 +4,17 @@
 
 Un’app Windows offline per **Persona 4 Golden**: segui i percorsi dei finali, registra le quest e prepara le richieste di fusione di Margaret. Scegli gli obiettivi prima di giocare e tieni accanto al gioco una piccola lista sempre in primo piano. L’interfaccia e le guide testuali sono disponibili in italiano e inglese.
 
-**Spoiler integrali della storia.** È un progetto indipendente realizzato da fan, senza affiliazione o approvazione di ATLUS o SEGA. Versione **1.7.0**.
+**Spoiler integrali della storia.** È un progetto indipendente realizzato da fan, senza affiliazione o approvazione di ATLUS o SEGA. Versione **1.8.0**.
 
-![Stato della partita e promemoria del 29 maggio](docs/screenshots/run-it.png)
+![La tua Inaba con il bento del 24 maggio](docs/screenshots/day-it.png)
+
+## Novità della 1.8
+
+- **Guarda i prossimi giorni.** Da **La tua Inaba** sfoglia la settimana e apri le nuove quest. Solo **Usa questa data** cambia la data del diario durante l’anteprima. Ogni ramo conserva i suoi progressi.
+- **Porta le risposte accanto al gioco.** In **Risposte** scegli **Mostra risposte in overlay** per le sequenze disponibili. Il numero giallo indica la posizione della scelta nel menu. Puoi usarlo anche negli 11 quiz delle quest e tornare alla lista della sessione senza perdere le spunte. [Anteprima in inglese](docs/screenshots/overlay-answers-en.png)
+- **Pianifica un giro nella TV.** In [Piani dei dungeon](docs/screenshots/floors-it.png) scegli un’area, un piano e lo stato delle quest. Verifica prima se devi accettare la richiesta. Apri la scheda del materiale e torna allo stesso filtro.
+- **Cucina per gli amici.** In [Ricette dei bento](docs/screenshots/lunches-it.png) trovi 23 serate, la scelta esatta, il nome del risultato perfetto e chi lo apprezza. Registra i risultati per tenere il conto dei cinque bento perfetti. [Fonti e condizioni](content/sources/calendar-additions.md)
+- **Cerca anche nell’altra lingua.** Premi **Ctrl + F**, digita una data come `03/12`, un codice come `Q04`, un oggetto o una frase del gioco e premi Invio. Seleziona un risultato per aprire il punto della guida che ti interessa.
 
 ## Novità della 1.7
 
@@ -44,7 +52,7 @@ Corretto anche il livello di primo piano dell’overlay su Windows.
 
 ## Scaricare e avviare
 
-1. Scarica [P4G Companion 1.7.0 per Windows](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v1.7.0/P4G_Companion_1.7.0_Windows.zip).
+1. Scarica [P4G Companion 1.8.0 per Windows](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v1.8.0/P4G_Companion_1.8.0_Windows.zip).
 2. In Windows scegli **Estrai tutto**. Conserva la cartella completa **P4G_Companion_Windows**, con tutti i suoi file e sottocartelle.
 3. Apri la cartella estratta e avvia **P4G Companion.exe**. Lascia l’eseguibile nella cartella: avviarlo direttamente dallo ZIP o spostare soltanto l’EXE lascia indietro i file necessari. È l’app desktop; non servono browser, Node.js o Python.
 4. Scegli la lingua con **IT / EN** nell’intestazione. Apri **Piano / Overlay** per preparare la sessione oppure scegli un finale, il catalogo quest o la guida di Margaret.

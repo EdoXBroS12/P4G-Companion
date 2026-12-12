@@ -1,0 +1,190 @@
+/* The route column depends on the available content width, including the sidebar. */
+.expedition {
+  container: expedition / inline-size;
+  min-width: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.ex-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 146px;
+  padding: 24px clamp(20px, 3cqw, 38px);
+  background: var(--yellow);
+  color: #141518;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.ex-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 51%;
+  background: radial-gradient(circle, #1819213d 1.6px, transparent 1.8px) 0 0 / 8px 8px;
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+.ex-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -12% 0 83%;
+  transform: skewX(-22deg);
+  background: repeating-linear-gradient(90deg, #1d2027 0 5px, transparent 5px 11px, #1d2027 11px 100%);
+}
+.ex-hero > div { max-width: 74%; }
+.ex-hero h1 {
+  font-size: clamp(1.55em, 3.5cqw, 2.4em);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -.042em;
+}
+.ex-hero p { margin: 10px 0 0; font-size: .92em; font-weight: 550; line-height: 1.45; }
+.ex-hero img {
+  position: absolute;
+  height: 118%;
+  width: 23%;
+  right: 3%;
+  top: 5%;
+  object-fit: contain;
+  object-position: center top;
+  filter: drop-shadow(4px 5px 0 #11151e4a);
+}
+.ex-tools, .ex-tabs, .ex-links, .ex-heading, .ex-levels, .ex-target header, .ex-target footer, .ex-target footer > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ex-tools, .ex-heading, .ex-target footer { justify-content: space-between; }
+.ex-tools {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 22px;
+}
+.ex-tabs button, .ex-zones button, .ex-levels button {
+  padding: .56em .85em;
+  font-size: max(14px, .86em);
+  font-weight: 600;
+  line-height: 1.35;
+  border-radius: 8px;
+  background: transparent;
+  color: #cbd1de;
+}
+.expedition button:hover:not(:disabled) { background: #343942; color: white; }
+.ex-tabs button[aria-pressed="true"], .ex-tabs button[aria-pressed="true"]:hover {
+  background: #3a3420;
+  color: #ffe978;
+  box-shadow: inset 0 -2px 0 var(--yellow);
+}
+.ex-layout {
+  display: grid;
+  grid-template-columns: minmax(195px, 23%) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 2.5cqw, 32px);
+}
+.ex-zones { display: grid; gap: 4px; }
+.ex-zones button, .ex-levels button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.ex-zones button { min-height: 47px; padding: 12px 14px; }
+.ex-zones button > span {
+  border-inline-start: 4px solid var(--zone);
+  padding-inline-start: 12px;
+}
+.ex-zones b, .ex-levels b { color: #acb6ca; font-size: .9em; font-weight: 500; }
+.ex-zones button[aria-pressed="true"] { color: white; background: #2b303c; font-weight: 750; }
+.ex-zones button[aria-pressed="true"] b { color: white; }
+.ex-detail { min-width: 0; }
+.ex-heading { margin: 8px 0 14px; }
+.ex-heading h2 { font-size: 1.44em; color: var(--zone); }
+.ex-heading > span { color: #c1ccdf; font-size: .9em; }
+.ex-levels { margin-bottom: 18px; }
+.ex-levels button { border: 1px solid #3b424d; background: var(--surface); }
+.ex-levels b { padding-left: 9px; border-left: 1px solid #80838e66; }
+.ex-levels button[aria-pressed="true"] {
+  color: #101113;
+  border-color: var(--yellow);
+  background: var(--yellow);
+}
+.ex-levels button[aria-pressed="true"] b { color: inherit; }
+.ex-warning, .ex-empty {
+  margin-bottom: 16px;
+  padding: 16px 20px;
+  font-size: .91em;
+  line-height: 1.55;
+  border-radius: 8px;
+  background: #1d212a;
+}
+.ex-warning { border-left: 4px solid #ffbd5b; background: #2b251c; color: #ffda95; }
+.ex-warning p { margin: 4px 0 0; line-height: inherit; color: #f2e7d2; }
+.ex-empty button + button { margin: 6px 0 0 6px; }
+.ex-target {
+  padding: 17px 20px;
+  margin-bottom: 14px;
+  border: 1px solid #393e49;
+  border-radius: 12px;
+  background: var(--surface);
+}
+.ex-target header { gap: 10px; }
+.ex-target h3 {
+  flex: 1 1 190px;
+  font-weight: 600;
+  line-height: 1.4;
+  font-size: .98em;
+  text-wrap: pretty;
+}
+.ex-target header > span:first-child {
+  padding: .16em .5em;
+  background: #303541;
+  border-radius: 5px;
+  color: #ebedf4;
+  font-size: .78em;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.ex-state { font-size: .8em; font-weight: 600; color: #ffd48b; }
+.ex-state.ex-active { color: #85d9ff; }
+.ex-state.ex-done { color: #8fe6ab; }
+.ex-target dl {
+  display: grid;
+  grid-template-columns: 1.17fr 1fr 1fr;
+  gap: 14px;
+  margin: 15px 0;
+  padding: 13px 0;
+  border-block: 1px solid var(--line);
+}
+.ex-target dt { margin-bottom: 5px; font-size: max(.75em, 13px); color: #abb6ca; }
+.ex-target dd { margin: 0; font-size: .9em; line-height: 1.5; color: #edf2fb; }
+.ex-target dl > div:first-child dd { font-weight: 700; color: #ffe57d; }
+.ex-target footer > span { flex: 1 1 180px; font-size: .8em; color: #d3dded; line-height: 1.45; }
+.ex-target footer > span:empty { flex-basis: 0; }
+.ex-target .btn, .ex-tools .btn { font-size: max(14px, .8em); min-height: 36px; }
+.ex-target .ex-pin:not(:disabled) { background: #ffe157; border-color: #ffe157; color: #191812; }
+.ex-target .ex-pin:disabled { opacity: 1; background: transparent; color: #aab4c3; }
+@container expedition (max-width: 800px) {
+  .ex-layout { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .ex-zones { grid-template-columns: repeat(auto-fit,minmax(min(190px,100%),1fr)); gap: 4px; }
+  .ex-zones button { min-height: 40px; padding: 8px 10px; }
+  .ex-tools { margin-bottom: 14px; }
+}
+@container expedition (max-width: 560px) {
+  .ex-hero { padding: 18px; min-height: 125px; }
+  .ex-hero h1 { font-size: 1.35em; }
+  .ex-hero p { font-size: .83em; }
+  .ex-hero img { top: 12%; }
+  .ex-zones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ex-zones button { font-size: 14px; }
+  .ex-zones button > span { padding-inline-start: 6px; }
+  .ex-target { padding: 14px; }
+  .ex-target dl { grid-template-columns: 1fr; gap: 10px; }
+  .ex-target dt { margin-bottom: 1px; }
+  .ex-tabs, .ex-levels { gap: 6px; }
+  .ex-tabs button, .ex-levels button { padding: 8px 9px; }
+}

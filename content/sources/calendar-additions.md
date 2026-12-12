@@ -1,0 +1,34 @@
+# Agenda e ricettario · Calendar and boxed lunches
+
+## Italiano
+
+L’agenda di Persona 4 Golden conserva i 25 promemoria originali e ne aggiunge 28. I nuovi avvisi coprono le 23 serate dei bento, gli incontri con Adachi, lo sblocco del rango 5 di Marie, lo scooter e due tappe facoltative per Margaret in NG+. Il periodo di visualizzazione di un avviso è una scelta della guida. Per esempio, il 9 giugno ricevi lo scooter e puoi programmare i giri nei pomeriggi liberi successivi.
+
+### Cucina sopraffina
+
+Prepara **cinque bento perfetti nella stessa partita**. Spunta la ricetta quando il gioco mostra il risultato perfetto. Condividere il pranzo il giorno successivo serve per l’affinità. Il registro del Companion segue il ramo del diario che hai selezionato. Se ricarichi una partita precedente, controlla quali risultati avevi già ottenuto in quel salvataggio. [Obiettivi Steam](https://steamcommunity.com/achievements/1113000) · [Titolo italiano](https://www.exophase.com/game/persona-4-golden-steam/achievements/it/) · [TrueTrophies](https://www.truetrophies.com/t52747/cooking-with-gas-trophy) · [GameFAQs](https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box)
+
+Le date indicano la **sera di preparazione**. Controlla il frigorifero a casa Dojima. Cucinare occupa la serata. Se la persona al centro dell’indagine è ancora in pericolo, la ricetta di quella sera potrebbe mancare. Il 1° febbraio è l’ultima occasione documentata. Se a gennaio sei ancora a zero, le cinque sere rimaste sono 11, 16, 23 e 26 gennaio e 1° febbraio. [Gameludens](https://www.gameludens.com/p4g/6304/) · [GameFAQs](https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box)
+
+### Come sono state controllate le ricette
+
+Le date, il metodo corretto e i compagni sono stati confrontati fra [GameFAQs, tabella dei bento](https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box) (BENTO1) e [Gameludens, tabella giapponese](https://www.gameludens.com/p4g/6304/) (BENTO2). [RPG Site](https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement) (BENTO3) documenta anche il tempo impiegato e l’effetto dell’invito. Le preferenze riportate sono esempi concordi, subordinati alla disponibilità dell’amico e del relativo legame. Per il tonkatsu del 29 settembre l’elenco conservativo riporta Chie e Daisuke. Solo una delle due tabelle aggiunge Kanji.
+
+La fonte per le parole da selezionare è la risorsa locale `event/e860/E860_032.PM1` delle due edizioni Steam indicate nel [registro linguistico](game-language.md). In `calendar_advice.json`, `menu` identifica la schermata, `option` la posizione a partire da uno, `answer_it` e `answer_en` il comando, `result_it` e `result_en` il nome del piatto perfetto. L’indice del metodo è stato controllato anche contro il messaggio di riuscita in ciascuna lingua. La posizione 1 di `SEL_152` il 1° novembre indica di mescolare e **raffreddare** il riso. La grafia «cook» riportata in una guida inglese è un refuso. L’archivio contiene anche un menu per il curry, ma le due tabelle non gli assegnano una serata in Golden. Per questo il ricettario contiene 23 voci.
+
+### Altre verifiche
+
+| Promemoria | Criterio e fonti |
+|---|---|
+| Adachi | Le 34 finestre fino al 26 ottobre e l’avviso del 1° novembre coprono le 35 date registrate in `preparation.json`. Il 15 giugno, 23 agosto, 1° settembre e 6 ottobre è possibile solo l’incontro serale per passare ai ranghi 3, 4 o 5. Ogni data è un’occasione da controllare. [RPG Site](https://www.rpgsite.net/feature/9830-persona-4-golden-adachi-social-link-choices-unlock-guide) · [Megami Tensei Wiki](https://megatenwiki.com/wiki/Gameplay:Tohru_Adachi) |
+| Marie | Dal 24 luglio con Rise in squadra puoi passare dal rango 4 al 5. [RPG Site](https://www.rpgsite.net/feature/9849-persona-4-golden-marie-aeon-social-link-choices-unlock-guide) · [GameFAQs](https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/social-links) |
+| Scooter | Ricevi lo scooter il 9 giugno. Servono tre giri brevi per Okina e tre lunghi per la spiaggia. Per i giri lunghi occorre Coraggio al rango 3. [hXcHector](https://www.hxchector.com/persona-4-golden-walkthrough/finding-rise/) · [Megami Tensei Wiki](https://megatenwiki.com/wiki/Scooters) · [Neoseeker](https://www.neoseeker.com/p4golden/June) |
+| Margaret | In NG+ prepara Imperatrice al rango 10 e i sei boss di ritorno. Il 22 dicembre è un margine operativo. GameFAQs indica il 24 dicembre per i boss, Neoseeker ammette una finestra più ampia. Il 20 marzo rientra da Margaret dopo Igor, prima del benzinaio, poi raggiungi il 10° piano del Paradiso. [GameFAQs](https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/dungeons) · [Neoseeker](https://www.neoseeker.com/p4golden/Margaret) · [Steam Community](https://steamcommunity.com/sharedfiles/filedetails/?id=3456168519) |
+
+## English
+
+The calendar adds 28 reminders to the original 25. Cooking dates refer to the evening at the Dojima residence. Check the fridge and set aside that evening. A rescue still in progress can prevent a meal from appearing. **Cooking With Gas** requires five perfect lunches in one playthrough. Tick a recipe when the game confirms the perfect result. Inviting an available friend to eat the next day increases affinity. The final five documented cooking nights are January 11, 16, 23 and 26 and February 1. [Steam achievements](https://steamcommunity.com/achievements/1113000) · [TrueTrophies](https://www.truetrophies.com/t52747/cooking-with-gas-trophy) · [GameFAQs](https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box)
+
+The recipe entries pair each English and Italian menu option with its one-based position and successful dish name from the installed game. The two dated schedules linked above agree on 23 recipes. The suggested guests are the friends listed in both schedules. The November 1 rice option reads “Mix and cool simultaneously” in the game. The calendar deliberately leaves the undated curry menu out. [Gameludens](https://www.gameludens.com/p4g/6304/) · [RPG Site](https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement)
+
+The other reminders follow Adachi’s schedule, Marie’s rank 5 story gate, the scooter destinations and Margaret’s NG+ preparations. December 22 is a conservative target because the sources disagree on the last day for the optional bosses. On March 20, re-enter the Velvet Room after receiving the Orb of Sight and before speaking to the attendant. The table above links the references for each reminder. [GameFAQs](https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/dungeons) · [Neoseeker](https://www.neoseeker.com/p4golden/Margaret)

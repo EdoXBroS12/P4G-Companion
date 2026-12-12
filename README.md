@@ -4,9 +4,17 @@
 
 An offline Windows companion for **Persona 4 Golden**: follow ending routes, track side quests and prepare Margaret’s fusion requests. Choose your goals before playing, then keep a small, always-on-top checklist beside the game. The interface and textual guides are available in Italian and English.
 
-**Full story spoilers.** This is an independent fan project, with no affiliation with or endorsement by ATLUS or SEGA. Version **1.7.0**.
+**Full story spoilers.** This is an independent fan project, with no affiliation with or endorsement by ATLUS or SEGA. Version **1.8.0**.
 
-![Playthrough status with the May 29 book reminder](docs/screenshots/run-en.png)
+![Your Inaba with the 24 May boxed lunch](docs/screenshots/day-en.png)
+
+## New in 1.8
+
+- **Look ahead.** Open **Your Inaba** to preview a week of events and new quests. While browsing, only **Set as game date** changes the date in your journal. Each branch has its own progress.
+- **Keep choices beside the game.** On the Answers tab, choose [Show answers in overlay](docs/screenshots/overlay-answers-en.png) for supported sequences or use it in the 11 quest quizzes. Yellow numbers show menu positions. Return to your play session without losing your checks.
+- **Plan a trip through the TV.** In [Dungeon floors](docs/screenshots/floors-en.png), pick an area, floor and quest status. Check which requests to accept before collecting materials. Open a quest and return to the same filters.
+- **Pack lunch for a friend.** Open **Boxed lunches** to find 23 cooking nights, the menu choices, perfect dish names and friends who like each dish. Track your five perfect lunches. [Sources and conditions](content/sources/calendar-additions.md)
+- **Search in either language.** Press **Ctrl + F**, enter a date such as `03/12` (day/month), an ID like `Q04`, an item or a line of dialogue and press Enter. [Select a match](docs/screenshots/search-en.png) to jump to the relevant passage.
 
 ## New in 1.7
 
@@ -44,7 +52,7 @@ The Windows overlay also uses a verified always-on-top level.
 
 ## Download and start
 
-1. Download [P4G Companion 1.7.0 for Windows](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v1.7.0/P4G_Companion_1.7.0_Windows.zip).
+1. Download [P4G Companion 1.8.0 for Windows](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v1.8.0/P4G_Companion_1.8.0_Windows.zip).
 2. In Windows, choose **Extract All**. Keep the complete **P4G_Companion_Windows** folder with all of its files and subfolders.
 3. Open the extracted folder and run **P4G Companion.exe**. Keep the executable inside that folder; running it directly from the ZIP or moving only the EXE will leave required files behind. This is the desktop app; no browser, Node.js or Python installation is needed.
 4. Use **IT / EN** in the header to choose a language. Open **Plan / Overlay** to prepare your session, or select an ending, the quest catalogue or Margaret’s guide.

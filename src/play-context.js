@@ -41,13 +41,17 @@ export function relevantAdvice(rows,context,states={},lookahead=14){
  for (const row of rows) {
   const from = gameDay(row.from), to = gameDay(row.to);
   if (from === null || to === null || to < today || from > today + lookahead || !matchesConditions(row, context, states)) continue;
-  const dates = [row.eventDate || row.from, ...(row.followUpDates || [])];
+  const dayOnly = row.nightOnlyDates && [0,1,5].includes(context.adachiRank);
+  const dates = [row.eventDate || row.from, ...(row.followUpDates || [])]
+    .filter(date => !dayOnly || !row.nightOnlyDates.includes(date));
+  if (!dates.length) continue;
   const focusDate = dates.find(date => daysUntil(context.date, date) >= 0) || dates.at(-1);
   const eventIn = daysUntil(context.date, focusDate);
   const agendaGroup = eventIn < 0 ? 'ongoing' : eventIn <= lookahead ? 'upcoming' : 'planning';
   result.push({...row, focusDate, eventIn, agendaGroup, startsIn: Math.max(0, from - today)});
  }
  return result.sort((a,b) => groupOrder[a.agendaGroup] - groupOrder[b.agendaGroup]
+  || Number(a.category === 'lunch' && a.eventIn > 0) - Number(b.category === 'lunch' && b.eventIn > 0)
   || Math.abs(a.eventIn) - Math.abs(b.eventIn)
   || (severity[a.severity] ?? 2) - (severity[b.severity] ?? 2)
   || a.id.localeCompare(b.id));

@@ -1,8 +1,7 @@
-import { ENDING_CARDS, QUEST_PERIOD_GROUPS, ROUTE_ORDER } from './content-map.js';
-import { ensurePlayContext, formatGameDate, relevantAdvice } from './play-context.js';
+import { QUEST_PERIOD_GROUPS } from './content-map.js';
 
 import { normalizeCollection, searchCollection, questLinks } from './collection-model.js';
-import { calendarPinControl, overlayOpacityControl } from './overlay-plan.js';
+import { overlayOpacityControl } from './overlay-plan.js';
 
 export const QUEST_PAGE_SIZE = 12;
 export function questPage(rows, index = 0) {
@@ -13,69 +12,10 @@ export function questPage(rows, index = 0) {
 }
 
 export function createWorkspaceViews(c) {
-  const { D, ui, e, rawEsc, btn, hero, profile, notes, i18n, extras } = c;
+  const { D, ui, e, rawEsc, btn, hero, profile, notes, i18n } = c;
   const action = (text, name, extra = '', cls = '') => btn(e(text), name, extra, cls);
   const field = (label, body, id) => `<label class="desk-field" ${id ? `for="${id}"` : ''}><span>${e(label)}</span>${body}</label>`;
   const statusOptions = selected => [['todo','Da accettare / verificare'],['active','In corso'],['done','Completata']].map(([id,text]) => `<option value="${id}" ${selected===id?'selected':''}>${e(text)}</option>`).join('');
-  function homeRunStatus(context) {
-    const journal = profile();
-    const lang = i18n.getLanguage();
-    const rank = value => value === null ? e('Da verificare') : e('Rango') + ' ' + value;
-    const heading = `<div class="home-run-heading"><div><p class="eyebrow">${e('PARTITA CORRENTE · RAMO DEL DIARIO')}</p><h2>${e('Stato della tua partita')}</h2></div><span class="home-run-branch" data-no-translate>${rawEsc(c.profileLabel?.() ?? journal.name)}</span></div>`;
-    if (!context.date) {
-      return `<article class="panel home-run-card desk-run-status">${heading}<div class="home-run-empty">
-        <h3>${e('Data della partita non impostata')}</h3>
-        <p>${e('Inserisci la data che vedi nel gioco per sapere cosa fare nei prossimi giorni.')}</p>
-        ${action('Imposta la data della partita','home-context','','primary')}
-      </div></article>`;
-    }
-    const route = ENDING_CARDS.find(card => card.id === context.route);
-    const stats = [
-      ['Percorso obiettivo', e(route?.title || 'Da scegliere')],
-      ['Adachi · rango', rank(context.adachiRank)],
-      ['Marie · rango', rank(context.marieRank)],
-      ['New Game+', e(context.ngPlus === null ? 'Da verificare' : context.ngPlus ? 'Sì' : 'No')],
-    ];
-    const [advice] = relevantAdvice(extras.calendar, context, journal.quests);
-    let reminder = `<p class="home-run-note">${e('Nessun promemoria prioritario per questa data e questo percorso.')}</p>`;
-    if (advice) {
-      const kind = advice.agendaGroup === 'planning' ? 'Da preparare in anticipo' : ({
-        hard_deadline: 'Scadenza verificata', recommended: 'Anticipo consigliato', event: 'Evento', availability: 'Disponibilità',
-      })[advice.dateKind] || 'Promemoria';
-      const date = formatGameDate(advice.focusDate || advice.eventDate, lang);
-      reminder = `<div class="home-run-reminder">
-        <span>${e(kind)}${date ? ' · ' + rawEsc(date) : ''}</span>
-        <strong>${rawEsc(advice['title_' + lang])}</strong>
-        <div class="desk-actions">${action('Cosa fare','calendar-detail',`data-id="${rawEsc(advice.id)}"`,'small')}${calendarPinControl(advice, journal.overlayPlan?.items || [], action)}</div>
-      </div>`;
-    }
-    return `<article class="panel home-run-card desk-run-status">${heading}
-      <div class="home-run-date"><span>${e('Data nel gioco')}</span><strong>${rawEsc(formatGameDate(context.date,lang))}</strong></div>
-      <dl class="home-run-stats">${stats.map(([label,value]) => `<div><dt>${e(label)}</dt><dd>${value}</dd></div>`).join('')}</dl>
-      ${reminder}
-      <div class="desk-actions">${action('Aggiorna data e ranghi','home-context','','primary')}${action('Apri agenda','mastery-tab','data-value="today"','small')}</div>
-    </article>`;
-  }
-  function home() {
-    const seen = c.state.endings;
-    const order = c.state.settings.personalContext ? [...ROUTE_ORDER,'bad1','bad2'] : ['bad1','bad2',...ROUTE_ORDER];
-    const next = order.map(id=>ENDING_CARDS.find(r=>r.id===id)).find(r=>!seen[r.id]);
-    const reading = ENDING_CARDS.find(r=>r.id===profile().position?.routeId);
-    const context = ensurePlayContext(profile());
-    const selected = ENDING_CARDS.find(card => card.id === context.route);
-    const target = selected || reading || next;
-    const resume = reading && reading.id === target?.id;
-    const items = profile().overlayPlan?.items || [];
-    return hero('La tua seconda run,\nun passo alla volta.','Scegli una guida da seguire oppure prepara gli obiettivi da tenere accanto al gioco.','team.png','PERSONA 4 GOLDEN') + `
-      <section class="desk-home-actions">
-        <article class="desk-feature desk-feature-route" style="--channel:${target?.color || '#ffdf09'}"><span class="desk-kicker">01 · ${e('SEGUI UNA GUIDA')}</span><h2>${e(resume?'Riprendi la lettura':selected?'Il percorso scelto nel diario':'Scegli il tuo prossimo finale')}</h2><h3>${e(target?.title || 'Tutti i finali segnati come visti')}</h3><p>${e('Istruzioni in ordine, risposte da riconoscere e salvataggi da conservare.')}</p><div class="desk-actions">${target?action(resume?'Riprendi il percorso':'Apri il percorso guidato','go',`data-view="ending:${target.id}"`,'primary'):''}${action('Vedi tutti i finali','go','data-view="roadmap"')}</div></article>
-        <article class="desk-feature desk-feature-plan"><span class="desk-kicker">02 · ${e('PREPARA LA SESSIONE')}</span><h2>${e('Che cosa vuoi fare oggi?')}</h2><p>${e('Aggiungi quest, tappe della guida o promemoria. Nell’overlay vedrai soltanto la lista che scegli.')}</p><div class="desk-inline-stat"><strong>${items.filter(v=>!v.done).length}</strong><span>${e('obiettivi ancora da spuntare')}</span></div><div class="desk-actions">${action('Prepara la sessione','go','data-view="plan"','primary')}</div></article>
-      </section>
-      ${homeRunStatus(context)}
-      <section class="desk-progress"><h2>${e('Il tuo diario')}</h2><p><strong>${Object.values(seen).filter(Boolean).length}/7</strong> ${e('finali visti')} <span aria-hidden="true">·</span> <strong>${Object.values(profile().quests).filter(s=>s==='done').length}/69</strong> ${e('quest completate nel diario')}</p><p class="small">${e('Selezionato:')} <strong data-no-translate>${rawEsc(c.profileLabel?.() ?? profile().name)}</strong> · ${e('Aggiorni tu le spunte dopo aver controllato il gioco.')}</p></section>
-      <section class="desk-directory" aria-label="${e('Altri strumenti')}">${[['quests','▦','Quest secondarie','NPC, materiali, scadenze e catene.'],['margaret','✦','Fusioni di Margaret','Richieste per rango e calcolatore.'],['saves','▣','Salvataggi','Quando salvare e quale slot ricaricare.']].map(([view,icon,title,text])=>`<button data-nav="${view}"><span class="desk-channel-icon" aria-hidden="true">${icon}</span><span><strong>${e(title)}</strong><small>${e(text)}</small></span><span aria-hidden="true">→</span></button>`).join('')}</section>
-      `;
-  }
   function quests() {
     const pool = D.quests.quests.filter(q => (ui.questPeriod === 'all' || q.period === ui.questPeriod) && (ui.questStatus === 'all' || (profile().quests[q.id] || 'todo') === ui.questStatus));
     const rows = ui.questSearch.trim() ? searchCollection(normalizeCollection(pool, { t: i18n.t }), ui.questSearch) : pool;
@@ -120,5 +60,5 @@ export function createWorkspaceViews(c) {
       ${after.length ? `<details><summary>${e('Richieste successive')} (${after.length})</summary>${list(after)}</details>` : ''}
     </section>`;
   }
-  return {home,quests,saves,settings,questChain};
+  return {quests,saves,settings,questChain};
 }

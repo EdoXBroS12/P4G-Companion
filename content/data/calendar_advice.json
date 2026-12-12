@@ -799,5 +799,1131 @@
       "https://omoteura.com/persona4/p4g/chart_clear.html",
       "https://www.neoseeker.com/p4golden/Margaret"
     ]
+  },
+  {
+    "id": "lunch-04-25",
+    "category": "lunch",
+    "from": "04-25",
+    "to": "04-25",
+    "eventDate": "04-25",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "25 apr · Maiale allo zenzero · 2. La incidi col coltello",
+    "title_en": "25 Apr · Ginger pork · 2. Score it with a knife",
+    "body_it": "Se Yukiko è ancora in pericolo, la ricetta potrebbe mancare. La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Maiale allo zenzero aromatico». Il giorno dopo puoi invitare chi apprezza il piatto (Chie, Daisuke, Yosuke), se disponibile.",
+    "body_en": "If Yukiko is still in danger, the recipe may be unavailable. Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Aromatic Ginger Pork” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Chie, Daisuke, Yosuke).",
+    "dish_it": "Maiale allo zenzero",
+    "dish_en": "Ginger pork",
+    "option": 2,
+    "menu": "SEL_172",
+    "answer_en": "Score it with a knife",
+    "result_en": "Aromatic Ginger Pork",
+    "answer_it": "La incidi col coltello",
+    "result_it": "Maiale allo zenzero aromatico",
+    "guests": [
+      "Chie",
+      "Daisuke",
+      "Yosuke"
+    ],
+    "rescue": "Yukiko",
+    "conditions": {
+      "optional": true
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-05-12",
+    "category": "lunch",
+    "from": "05-12",
+    "to": "05-12",
+    "eventDate": "05-12",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "12 mag · Stufato · 3. Con coperchio a pressione",
+    "title_en": "12 May · Meat stew · 3. Simmer with a drop lid",
+    "body_it": "La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Stufato invitante». Il giorno dopo puoi invitare chi apprezza il piatto (Chie, Kou, Yosuke), se disponibile.",
+    "body_en": "Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Long-Simmered Meat Stew” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Chie, Kou, Yosuke).",
+    "dish_it": "Stufato",
+    "dish_en": "Meat stew",
+    "option": 3,
+    "menu": "SEL_002",
+    "answer_en": "Simmer with a drop lid",
+    "result_en": "Long-Simmered Meat Stew",
+    "answer_it": "Con coperchio a pressione",
+    "result_it": "Stufato invitante",
+    "guests": [
+      "Chie",
+      "Kou",
+      "Yosuke"
+    ],
+    "conditions": {
+      "optional": true
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-05-24",
+    "category": "lunch",
+    "from": "05-24",
+    "to": "05-24",
+    "eventDate": "05-24",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "24 mag · Maiale in agrodolce · 1. Usa l'amido di patate",
+    "title_en": "24 May · Sweet and sour pork · 1. Use potato starch",
+    "body_it": "Se Kanji è ancora in pericolo, la ricetta potrebbe mancare. La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Maiale in agrodolce vellutato». Il giorno dopo puoi invitare chi apprezza il piatto (Chie, Daisuke), se disponibile.",
+    "body_en": "If Kanji is still in danger, the recipe may be unavailable. Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Milky Sweet and Sour Pork” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Chie, Daisuke).",
+    "dish_it": "Maiale in agrodolce",
+    "dish_en": "Sweet and sour pork",
+    "option": 1,
+    "menu": "SEL_022",
+    "answer_en": "Use potato starch",
+    "result_en": "Milky Sweet and Sour Pork",
+    "answer_it": "Usa l'amido di patate",
+    "result_it": "Maiale in agrodolce vellutato",
+    "guests": [
+      "Chie",
+      "Daisuke"
+    ],
+    "rescue": "Kanji",
+    "conditions": {
+      "optional": true
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-05-31",
+    "category": "lunch",
+    "from": "05-31",
+    "to": "05-31",
+    "eventDate": "05-31",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "31 mag · Bento con yakiniku · 2. Lo sostituisci con la salsa di soia",
+    "title_en": "31 May · Yakiniku bento · 2. Use soy sauce instead",
+    "body_it": "Se Kanji è ancora in pericolo, la ricetta potrebbe mancare. La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Bento con yakiniku alla soia». Il giorno dopo puoi invitare chi apprezza il piatto (Chie, Daisuke), se disponibile.",
+    "body_en": "If Kanji is still in danger, the recipe may be unavailable. Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Soy Sauce-Based Yakiniku Bento” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Chie, Daisuke).",
+    "dish_it": "Bento con yakiniku",
+    "dish_en": "Yakiniku bento",
+    "option": 2,
+    "menu": "SEL_032",
+    "answer_en": "Use soy sauce instead",
+    "result_en": "Soy Sauce-Based Yakiniku Bento",
+    "answer_it": "Lo sostituisci con la salsa di soia",
+    "result_it": "Bento con yakiniku alla soia",
+    "guests": [
+      "Chie",
+      "Daisuke"
+    ],
+    "rescue": "Kanji",
+    "conditions": {
+      "optional": true
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-06-12",
+    "category": "lunch",
+    "from": "06-12",
+    "to": "06-12",
+    "eventDate": "06-12",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "12 giu · Insalata di patate · 3. Le schiacci mentre sono calde",
+    "title_en": "12 Jun · Potato salad · 3. Smash them while still hot",
+    "body_it": "La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Insalata di patate morbida». Il giorno dopo puoi invitare chi apprezza il piatto (Ai, Ayane, Yukiko, Yumi), se disponibile.",
+    "body_en": "Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Mushy Potato Salad” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Ai, Ayane, Yukiko, Yumi).",
+    "dish_it": "Insalata di patate",
+    "dish_en": "Potato salad",
+    "option": 3,
+    "menu": "SEL_162",
+    "answer_en": "Smash them while still hot",
+    "result_en": "Mushy Potato Salad",
+    "answer_it": "Le schiacci mentre sono calde",
+    "result_it": "Insalata di patate morbida",
+    "guests": [
+      "Ai",
+      "Ayane",
+      "Yukiko",
+      "Yumi"
+    ],
+    "conditions": {
+      "optional": true
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-06-29",
+    "category": "lunch",
+    "from": "06-29",
+    "to": "06-29",
+    "eventDate": "06-29",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "29 giu · Hamburger · 3. Fai un buco e guarda il sugo",
+    "title_en": "29 Jun · Hamburgers · 3. Cut a hole and look for juice",
+    "body_it": "Se Rise è ancora in pericolo, la ricetta potrebbe mancare. La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Hamburger succulenti». Il giorno dopo puoi invitare chi apprezza il piatto (Chie, Daisuke, Naoki), se disponibile.",
+    "body_en": "If Rise is still in danger, the recipe may be unavailable. Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Juicy Hamburgers” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Chie, Daisuke, Naoki).",
+    "dish_it": "Hamburger",
+    "dish_en": "Hamburgers",
+    "option": 3,
+    "menu": "SEL_052",
+    "answer_en": "Cut a hole and look for juice",
+    "result_en": "Juicy Hamburgers",
+    "answer_it": "Fai un buco e guarda il sugo",
+    "result_it": "Hamburger succulenti",
+    "guests": [
+      "Chie",
+      "Daisuke",
+      "Naoki"
+    ],
+    "rescue": "Rise",
+    "conditions": {
+      "optional": true
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-07-06",
+    "category": "lunch",
+    "from": "07-06",
+    "to": "07-06",
+    "eventDate": "07-06",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "6 lug · Daigaku-imo · 2. Le friggi",
+    "title_en": "6 Jul · Daigaku-imo · 2. Deep fry them",
+    "body_it": "Se Rise è ancora in pericolo, la ricetta potrebbe mancare. La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Daigaku-imo croccanti». Il giorno dopo puoi invitare chi apprezza il piatto (Kou, Yukiko, Yumi), se disponibile.",
+    "body_en": "If Rise is still in danger, the recipe may be unavailable. Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Crunchy Daigaku-imo” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Kou, Yukiko, Yumi).",
+    "dish_it": "Daigaku-imo",
+    "dish_en": "Daigaku-imo",
+    "option": 2,
+    "menu": "SEL_062",
+    "answer_en": "Deep fry them",
+    "result_en": "Crunchy Daigaku-imo",
+    "answer_it": "Le friggi",
+    "result_it": "Daigaku-imo croccanti",
+    "guests": [
+      "Kou",
+      "Yukiko",
+      "Yumi"
+    ],
+    "rescue": "Rise",
+    "conditions": {
+      "optional": true
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-07-12",
+    "category": "lunch",
+    "from": "07-12",
+    "to": "07-12",
+    "eventDate": "07-12",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "12 lug · Budino · 3. Estratto di vaniglia",
+    "title_en": "12 Jul · Pudding · 3. Vanilla extract",
+    "body_it": "La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Budino vellutato». Il giorno dopo puoi invitare chi apprezza il piatto (Ai, Ayane, Kanji, Yumi), se disponibile.",
+    "body_en": "Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Smooth Pudding” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Ai, Ayane, Kanji, Yumi).",
+    "dish_it": "Budino",
+    "dish_en": "Pudding",
+    "option": 3,
+    "menu": "SEL_082",
+    "answer_en": "Vanilla extract",
+    "result_en": "Smooth Pudding",
+    "answer_it": "Estratto di vaniglia",
+    "result_it": "Budino vellutato",
+    "guests": [
+      "Ai",
+      "Ayane",
+      "Kanji",
+      "Yumi"
+    ],
+    "conditions": {
+      "optional": true
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-07-14",
+    "category": "lunch",
+    "from": "07-14",
+    "to": "07-14",
+    "eventDate": "07-14",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "14 lug · Pollo fritto · 3. Amido di patate",
+    "title_en": "14 Jul · Fried chicken · 3. Potato starch",
+    "body_it": "La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Pollo fritto croccante». Il giorno dopo puoi invitare chi apprezza il piatto (Chie, Kou, Yosuke, Yukiko), se disponibile.",
+    "body_en": "Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Crispy Fried Chicken” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Chie, Kou, Yosuke, Yukiko).",
+    "dish_it": "Pollo fritto",
+    "dish_en": "Fried chicken",
+    "option": 3,
+    "menu": "SEL_072",
+    "answer_en": "Potato starch",
+    "result_en": "Crispy Fried Chicken",
+    "answer_it": "Amido di patate",
+    "result_it": "Pollo fritto croccante",
+    "guests": [
+      "Chie",
+      "Kou",
+      "Yosuke",
+      "Yukiko"
+    ],
+    "conditions": {
+      "optional": true
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-09-04",
+    "category": "lunch",
+    "from": "09-04",
+    "to": "09-04",
+    "eventDate": "09-04",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "4 set · Kinpira con carote e bardana · 3. Aggiungi salsa di soia e mirin",
+    "title_en": "4 Sept · Kinpira · 3. Add soy sauce and mirin",
+    "body_it": "La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Kinpira saporito». Il giorno dopo puoi invitare chi apprezza il piatto (Yukiko, Yumi), se disponibile.",
+    "body_en": "Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Tasty Kinpira” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Yukiko, Yumi).",
+    "dish_it": "Kinpira con carote e bardana",
+    "dish_en": "Kinpira",
+    "option": 3,
+    "menu": "SEL_092",
+    "answer_en": "Add soy sauce and mirin",
+    "result_en": "Tasty Kinpira",
+    "answer_it": "Aggiungi salsa di soia e mirin",
+    "result_it": "Kinpira saporito",
+    "guests": [
+      "Yukiko",
+      "Yumi"
+    ],
+    "conditions": {
+      "optional": true
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-09-11",
+    "category": "lunch",
+    "from": "09-11",
+    "to": "09-11",
+    "eventDate": "09-11",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "11 set · Chakin sushi · 2. Frittata",
+    "title_en": "11 Sept · Chakin sushi · 2. Thinned eggs",
+    "body_it": "La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Chakin sushi dorato». Il giorno dopo puoi invitare chi apprezza il piatto (Ayane, Rise, Yukiko, Yumi), se disponibile.",
+    "body_en": "Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Golden Chakin Sushi” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Ayane, Rise, Yukiko, Yumi).",
+    "dish_it": "Chakin sushi",
+    "dish_en": "Chakin sushi",
+    "option": 2,
+    "menu": "SEL_102",
+    "answer_en": "Thinned eggs",
+    "result_en": "Golden Chakin Sushi",
+    "answer_it": "Frittata",
+    "result_it": "Chakin sushi dorato",
+    "guests": [
+      "Ayane",
+      "Rise",
+      "Yukiko",
+      "Yumi"
+    ],
+    "conditions": {
+      "optional": true
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-09-21",
+    "category": "lunch",
+    "from": "09-21",
+    "to": "09-21",
+    "eventDate": "09-21",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "21 set · Vichyssoise · 2. Tanto latte",
+    "title_en": "21 Sept · Vichyssoise · 2. Lots of milk",
+    "body_it": "La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Vichyssoise saporita». Il giorno dopo puoi invitare chi apprezza il piatto (Ai, Rise, Yosuke), se disponibile.",
+    "body_en": "Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Savory Vichyssoise” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Ai, Rise, Yosuke).",
+    "dish_it": "Vichyssoise",
+    "dish_en": "Vichyssoise",
+    "option": 2,
+    "menu": "SEL_112",
+    "answer_en": "Lots of milk",
+    "result_en": "Savory Vichyssoise",
+    "answer_it": "Tanto latte",
+    "result_it": "Vichyssoise saporita",
+    "guests": [
+      "Ai",
+      "Rise",
+      "Yosuke"
+    ],
+    "conditions": {
+      "optional": true
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-09-26",
+    "category": "lunch",
+    "from": "09-26",
+    "to": "09-26",
+    "eventDate": "09-26",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "26 set · Spinaci marinati · 1. Li scoli",
+    "title_en": "26 Sept · Marinated spinach · 1. Strain it",
+    "body_it": "Se Naoto è ancora in pericolo, la ricetta potrebbe mancare. La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Spinaci marinati freschi». Il giorno dopo puoi invitare chi apprezza il piatto (Kou, Yukiko), se disponibile.",
+    "body_en": "If Naoto is still in danger, the recipe may be unavailable. Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Fresh Marinated Spinach” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Kou, Yukiko).",
+    "dish_it": "Spinaci marinati",
+    "dish_en": "Marinated spinach",
+    "option": 1,
+    "menu": "SEL_122",
+    "answer_en": "Strain it",
+    "result_en": "Fresh Marinated Spinach",
+    "answer_it": "Li scoli",
+    "result_it": "Spinaci marinati freschi",
+    "guests": [
+      "Kou",
+      "Yukiko"
+    ],
+    "rescue": "Naoto",
+    "conditions": {
+      "optional": true
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-09-29",
+    "category": "lunch",
+    "from": "09-29",
+    "to": "09-29",
+    "eventDate": "09-29",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "29 set · Tonkatsu · 3. Farina, uova, panko",
+    "title_en": "29 Sept · Tonkatsu · 3. Flour, egg, then panko",
+    "body_it": "Se Naoto è ancora in pericolo, la ricetta potrebbe mancare. La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Tonkatsu croccante». Il giorno dopo puoi invitare chi apprezza il piatto (Chie, Daisuke), se disponibile.",
+    "body_en": "If Naoto is still in danger, the recipe may be unavailable. Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Crunchy-Soft Tonkatsu” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Chie, Daisuke).",
+    "dish_it": "Tonkatsu",
+    "dish_en": "Tonkatsu",
+    "option": 3,
+    "menu": "SEL_012",
+    "answer_en": "Flour, egg, then panko",
+    "result_en": "Crunchy-Soft Tonkatsu",
+    "answer_it": "Farina, uova, panko",
+    "result_it": "Tonkatsu croccante",
+    "guests": [
+      "Chie",
+      "Daisuke"
+    ],
+    "rescue": "Naoto",
+    "conditions": {
+      "optional": true
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-10-02",
+    "category": "lunch",
+    "from": "10-02",
+    "to": "10-02",
+    "eventDate": "10-02",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "2 ott · Kakuni · 1. Mirin, zucchero, sakè",
+    "title_en": "2 Oct · Kakuni · 1. Mirin, sugar, sake",
+    "body_it": "Se Naoto è ancora in pericolo, la ricetta potrebbe mancare. La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Kakuni tenero». Il giorno dopo puoi invitare chi apprezza il piatto (Chie, Daisuke, Kanji), se disponibile.",
+    "body_en": "If Naoto is still in danger, the recipe may be unavailable. Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Tender Kakuni” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Chie, Daisuke, Kanji).",
+    "dish_it": "Kakuni",
+    "dish_en": "Kakuni",
+    "option": 1,
+    "menu": "SEL_182",
+    "answer_en": "Mirin, sugar, sake",
+    "result_en": "Tender Kakuni",
+    "answer_it": "Mirin, zucchero, sakè",
+    "result_it": "Kakuni tenero",
+    "guests": [
+      "Chie",
+      "Daisuke",
+      "Kanji"
+    ],
+    "rescue": "Naoto",
+    "conditions": {
+      "optional": true
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-10-12",
+    "category": "lunch",
+    "from": "10-12",
+    "to": "10-12",
+    "eventDate": "10-12",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "12 ott · Crocchette · 3. Alta",
+    "title_en": "12 Oct · Croquettes · 3. High",
+    "body_it": "La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Crocchette croccanti». Il giorno dopo puoi invitare chi apprezza il piatto (Ayane, Chie, Naoki, Rise, Yosuke), se disponibile.",
+    "body_en": "Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Crunchy Croquette” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Ayane, Chie, Naoki, Rise, Yosuke).",
+    "dish_it": "Crocchette",
+    "dish_en": "Croquettes",
+    "option": 3,
+    "menu": "SEL_132",
+    "answer_en": "High",
+    "result_en": "Crunchy Croquette",
+    "answer_it": "Alta",
+    "result_it": "Crocchette croccanti",
+    "guests": [
+      "Ayane",
+      "Chie",
+      "Naoki",
+      "Rise",
+      "Yosuke"
+    ],
+    "conditions": {
+      "optional": true
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-10-25",
+    "category": "lunch",
+    "from": "10-25",
+    "to": "10-25",
+    "eventDate": "10-25",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "25 ott · Pesce grigliato · 1. Lontano, con la fiamma alta",
+    "title_en": "25 Oct · Grilled fish · 1. Strong heat but from far away",
+    "body_it": "La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Pesce grigliato abbrustolito». Il giorno dopo puoi invitare chi apprezza il piatto (Kou, Yosuke, Yukiko, Yumi), se disponibile.",
+    "body_en": "Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Toasty Grilled Fish” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Kou, Yosuke, Yukiko, Yumi).",
+    "dish_it": "Pesce grigliato",
+    "dish_en": "Grilled fish",
+    "option": 1,
+    "menu": "SEL_142",
+    "answer_en": "Strong heat but from far away",
+    "result_en": "Toasty Grilled Fish",
+    "answer_it": "Lontano, con la fiamma alta",
+    "result_it": "Pesce grigliato abbrustolito",
+    "guests": [
+      "Kou",
+      "Yosuke",
+      "Yukiko",
+      "Yumi"
+    ],
+    "conditions": {
+      "optional": true
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-11-01",
+    "category": "lunch",
+    "from": "11-01",
+    "to": "11-01",
+    "eventDate": "11-01",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "1 nov · California roll · 1. Mescolare e raffreddare insieme",
+    "title_en": "1 Nov · California rolls · 1. Mix and cool simultaneously",
+    "body_it": "La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Bento con California roll regale». Il giorno dopo puoi invitare chi apprezza il piatto (Ai, Kanji, Naoto), se disponibile.",
+    "body_en": "Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Noble California Roll Bento” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Ai, Kanji, Naoto).",
+    "dish_it": "California roll",
+    "dish_en": "California rolls",
+    "option": 1,
+    "menu": "SEL_152",
+    "answer_en": "Mix and cool simultaneously",
+    "result_en": "Noble California Roll Bento",
+    "answer_it": "Mescolare e raffreddare insieme",
+    "result_it": "Bento con California roll regale",
+    "guests": [
+      "Ai",
+      "Kanji",
+      "Naoto"
+    ],
+    "conditions": {
+      "optional": true
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-01-11",
+    "category": "lunch",
+    "from": "01-11",
+    "to": "01-11",
+    "eventDate": "01-11",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "11 gen · Gyoza · 3. Olio d'oliva",
+    "title_en": "11 Jan · Gyoza · 3. Olive oil",
+    "body_it": "La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Gyoza all'italiana». Il giorno dopo puoi invitare chi apprezza il piatto (Chie, Kou, Naoki), se disponibile.",
+    "body_en": "Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Italian Gyoza” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Chie, Kou, Naoki).",
+    "dish_it": "Gyoza",
+    "dish_en": "Gyoza",
+    "option": 3,
+    "menu": "SEL_192",
+    "answer_en": "Olive oil",
+    "result_en": "Italian Gyoza",
+    "answer_it": "Olio d'oliva",
+    "result_it": "Gyoza all'italiana",
+    "guests": [
+      "Chie",
+      "Kou",
+      "Naoki"
+    ],
+    "conditions": {
+      "optional": true,
+      "routesAny": [
+        "normal",
+        "true",
+        "golden"
+      ]
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-01-16",
+    "category": "lunch",
+    "from": "01-16",
+    "to": "01-16",
+    "eventDate": "01-16",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "16 gen · Pasta al mentaiko · 1. Maionese",
+    "title_en": "16 Jan · Mentaiko pasta · 1. Mayonnaise",
+    "body_it": "La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Pasta al mentaiko cremosa». Il giorno dopo puoi invitare chi apprezza il piatto (Naoto, Yumi), se disponibile.",
+    "body_en": "Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Creamy Mentaiko Pasta” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Naoto, Yumi).",
+    "dish_it": "Pasta al mentaiko",
+    "dish_en": "Mentaiko pasta",
+    "option": 1,
+    "menu": "SEL_202",
+    "answer_en": "Mayonnaise",
+    "result_en": "Creamy Mentaiko Pasta",
+    "answer_it": "Maionese",
+    "result_it": "Pasta al mentaiko cremosa",
+    "guests": [
+      "Naoto",
+      "Yumi"
+    ],
+    "conditions": {
+      "optional": true,
+      "routesAny": [
+        "normal",
+        "true",
+        "golden"
+      ]
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-01-23",
+    "category": "lunch",
+    "from": "01-23",
+    "to": "01-23",
+    "eventDate": "01-23",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "23 gen · Oden · 3. A fiamma bassa, senza bollitura",
+    "title_en": "23 Jan · Oden · 3. Keep on a low flame and don't boil",
+    "body_it": "La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Oden cristallino». Il giorno dopo puoi invitare chi apprezza il piatto (Daisuke, Kanji, Yosuke), se disponibile.",
+    "body_en": "Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Clear Soup Oden” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Daisuke, Kanji, Yosuke).",
+    "dish_it": "Oden",
+    "dish_en": "Oden",
+    "option": 3,
+    "menu": "SEL_212",
+    "answer_en": "Keep on a low flame and don't boil",
+    "result_en": "Clear Soup Oden",
+    "answer_it": "A fiamma bassa, senza bollitura",
+    "result_it": "Oden cristallino",
+    "guests": [
+      "Daisuke",
+      "Kanji",
+      "Yosuke"
+    ],
+    "conditions": {
+      "optional": true,
+      "routesAny": [
+        "normal",
+        "true",
+        "golden"
+      ]
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-01-26",
+    "category": "lunch",
+    "from": "01-26",
+    "to": "01-26",
+    "eventDate": "01-26",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "26 gen · Stufato cremoso · 2. Lo versi tutto insieme freddo",
+    "title_en": "26 Jan · Cream stew · 2. Dump in all the cold milk",
+    "body_it": "La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Stufato cremoso vellutato». Il giorno dopo puoi invitare chi apprezza il piatto (Ai, Rise), se disponibile.",
+    "body_en": "Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Creamy Cream Stew” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Ai, Rise).",
+    "dish_it": "Stufato cremoso",
+    "dish_en": "Cream stew",
+    "option": 2,
+    "menu": "SEL_222",
+    "answer_en": "Dump in all the cold milk",
+    "result_en": "Creamy Cream Stew",
+    "answer_it": "Lo versi tutto insieme freddo",
+    "result_it": "Stufato cremoso vellutato",
+    "guests": [
+      "Ai",
+      "Rise"
+    ],
+    "conditions": {
+      "optional": true,
+      "routesAny": [
+        "normal",
+        "true",
+        "golden"
+      ]
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "lunch-02-01",
+    "category": "lunch",
+    "from": "02-01",
+    "to": "02-01",
+    "eventDate": "02-01",
+    "severity": "tip",
+    "dateKind": "event",
+    "title_it": "1 feb · Pesce al cartoccio · 3. Li avvolgi stretti",
+    "title_en": "1 Feb · Broiled fish · 3. Wrap it tightly",
+    "body_it": "La sera controlla il frigo a casa Dojima. Cucinare occupa la serata. Per confermare il risultato perfetto, cerca «Pesce al cartoccio succulento». Il giorno dopo puoi invitare chi apprezza il piatto (Ayane, Yukiko), se disponibile.",
+    "body_en": "Check the fridge at the Dojima residence. Cooking takes the evening. Look for “Juicy Broiled Fish” to confirm a perfect result. The next day, invite an available friend who likes this lunch (Ayane, Yukiko).",
+    "dish_it": "Pesce al cartoccio",
+    "dish_en": "Broiled fish",
+    "option": 3,
+    "menu": "SEL_232",
+    "answer_en": "Wrap it tightly",
+    "result_en": "Juicy Broiled Fish",
+    "answer_it": "Li avvolgi stretti",
+    "result_it": "Pesce al cartoccio succulento",
+    "guests": [
+      "Ayane",
+      "Yukiko"
+    ],
+    "conditions": {
+      "optional": true,
+      "routesAny": [
+        "normal",
+        "true",
+        "golden"
+      ]
+    },
+    "sourceIds": [
+      "BENTO1",
+      "BENTO2",
+      "BENTO3"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/boxed-lunches-bento-box",
+      "https://www.gameludens.com/p4g/6304/",
+      "https://www.rpgsite.net/feature/9852-persona-4-golden-boxed-lunches-how-to-make-every-perfect-lunch-for-the-cooking-with-gas-achievement"
+    ]
+  },
+  {
+    "id": "adachi-meetings",
+    "category": "social",
+    "from": "05-13",
+    "to": "10-26",
+    "eventDate": "05-13",
+    "followUpDates": [
+      "05-20",
+      "05-23",
+      "05-25",
+      "05-27",
+      "05-30",
+      "06-05",
+      "06-10",
+      "06-11",
+      "06-15",
+      "06-26",
+      "06-28",
+      "07-02",
+      "07-04",
+      "07-05",
+      "07-12",
+      "07-14",
+      "07-24",
+      "07-25",
+      "08-23",
+      "08-25",
+      "09-01",
+      "09-19",
+      "09-20",
+      "09-21",
+      "09-23",
+      "09-24",
+      "09-27",
+      "09-30",
+      "10-06",
+      "10-12",
+      "10-21",
+      "10-24",
+      "10-26"
+    ],
+    "nightOnlyDates": [
+      "06-15",
+      "08-23",
+      "09-01",
+      "10-06"
+    ],
+    "severity": "tip",
+    "dateKind": "availability",
+    "title_it": "Adachi · controlla il luogo per il prossimo rango",
+    "title_en": "Adachi · check where to meet for your next rank",
+    "body_it": "Per ottenere i ranghi 1, 2 o 6 vai di giorno all’ingresso di Junes. Per il 3, 4 o 5 incontralo la sera vicino al distributore nell’Area commerciale, zona sud. Il 15 giugno, 23 agosto, 1 settembre e 6 ottobre è disponibile solo la sera. Un’indagine in corso o poca affinità possono impedire l’avanzamento. Ultima occasione il 1° novembre.",
+    "body_en": "For ranks 1, 2 or 6, visit the Junes entrance during the day. For ranks 3, 4 or 5, meet him at night by the gas station in Shopping District, South. June 15, August 23, September 1 and October 6 are evening only. An ongoing investigation or insufficient affinity may prevent a rank-up. The last chance is November 1.",
+    "conditions": {
+      "routesAny": [
+        "complice"
+      ],
+      "ranksBelow": {
+        "adachi": 6
+      }
+    },
+    "sectionId": "adachi",
+    "sourceIds": [
+      "SL1",
+      "SL2",
+      "SL3"
+    ],
+    "urls": [
+      "https://www.rpgsite.net/feature/9830-persona-4-golden-adachi-social-link-choices-unlock-guide",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/social-links",
+      "https://megatenwiki.com/wiki/Gameplay:Tohru_Adachi"
+    ]
+  },
+  {
+    "id": "scooter-destinations",
+    "category": "activity",
+    "from": "06-09",
+    "to": "06-16",
+    "eventDate": "06-09",
+    "dateKind": "availability",
+    "severity": "tip",
+    "title_it": "Scooter · tre giri brevi per Okina, tre lunghi per la spiaggia",
+    "title_en": "Scooter · three short rides for Okina, three long rides for the beach",
+    "body_it": "Ricevi lo scooter il 9 giugno. Dal primo pomeriggio libero usalo davanti a casa Dojima. Fai tre giri nei dintorni per Okina e tre uscite lontano per la spiaggia di Shichiri. Per le uscite lunghe serve Coraggio al rango 3. Ogni giro occupa il pomeriggio. Sblocca la spiaggia per preparare la pesca della Q15.",
+    "body_en": "You receive the scooter on June 9. On your next free afternoon, use it outside the Dojima residence. Take three rides around the neighbourhood for Okina, then three long rides for Shichiri Beach. Long rides require Courage rank 3. Each ride takes an afternoon. Unlock the beach to prepare for Q15 fishing.",
+    "conditions": {
+      "optional": true
+    },
+    "sectionId": "fishing_guardians",
+    "sourceIds": [
+      "BIKE1",
+      "BIKE2",
+      "BIKE3"
+    ],
+    "urls": [
+      "https://www.hxchector.com/persona-4-golden-walkthrough/finding-rise/",
+      "https://megatenwiki.com/wiki/Scooters",
+      "https://www.neoseeker.com/p4golden/June"
+    ]
+  },
+  {
+    "id": "marie-rise-unlock",
+    "category": "social",
+    "from": "07-24",
+    "to": "07-31",
+    "eventDate": "07-24",
+    "dateKind": "availability",
+    "severity": "tip",
+    "title_it": "Marie · con Rise in squadra ora puoi passare al rango 5",
+    "title_en": "Marie · with Rise on the team you can now reach rank 5",
+    "body_it": "Dal 24 luglio, con Rise in squadra, torna da Marie vicino alla Stanza di Velluto se sei al rango 4. In caso di pioggia riprova un altro giorno utile. Porta una Persona dell’Arcano Eone per guadagnare più affinità. Per il finale Golden punta al rango 10 prima di concludere il dungeon di dicembre.",
+    "body_en": "From July 24, once Rise has joined, look for Marie near the Velvet Room if you are at rank 4. Try another available day if it is raining. Bring an Aeon Persona for extra affinity. For the Golden Ending, aim for rank 10 before clearing the December dungeon.",
+    "conditions": {
+      "routesAny": [
+        "golden"
+      ],
+      "ranksBelow": {
+        "marie": 5
+      }
+    },
+    "sectionId": "marie",
+    "sourceIds": [
+      "SL4",
+      "SL2"
+    ],
+    "urls": [
+      "https://www.rpgsite.net/feature/9849-persona-4-golden-marie-aeon-social-link-choices-unlock-guide",
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/social-links"
+    ]
+  },
+  {
+    "id": "ngplus-margaret-prep",
+    "category": "ngplus",
+    "from": "12-08",
+    "to": "12-24",
+    "eventDate": "12-22",
+    "severity": "missable",
+    "dateKind": "recommended",
+    "title_it": "NG+ · prepara la sfida facoltativa di Margaret",
+    "title_en": "NG+ · prepare for Margaret’s optional battle",
+    "body_it": "Prima di terminare Magatsu Inaba, punta al rango 10 dell’Imperatrice e sconfiggi in questa partita i sei boss che compaiono tornando nei dungeon dal Castello di Yukiko al Paradiso. In «Da completista» trovi l’elenco. Il 22 dicembre è un margine prudente. Le guide divergono sull’ultima data utile. La sfida è facoltativa per tutti i finali.",
+    "body_en": "Before clearing Magatsu Inaba, aim for Empress rank 10 and defeat the six return bosses from Yukiko’s Castle through Heaven in this run. Check the completionist guide for the list. December 22 is a planning target. Sources differ on the actual cutoff. The battle is optional for every ending.",
+    "conditions": {
+      "ngPlus": true,
+      "optional": true,
+      "routesAny": [
+        "true",
+        "golden"
+      ],
+      "flagsNotTrue": [
+        "decemberDungeon"
+      ]
+    },
+    "sectionId": "ngplus",
+    "sourceIds": [
+      "NG-DUN",
+      "NG-NEO",
+      "NG-STEAM"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/dungeons",
+      "https://www.neoseeker.com/p4golden/Margaret",
+      "https://steamcommunity.com/sharedfiles/filedetails/?id=3456168519"
+    ]
+  },
+  {
+    "id": "ngplus-margaret-invitation",
+    "category": "ngplus",
+    "from": "03-20",
+    "to": "03-20",
+    "eventDate": "03-20",
+    "severity": "missable",
+    "dateKind": "event",
+    "title_it": "NG+ · rientra da Margaret prima del benzinaio",
+    "title_en": "NG+ · revisit Margaret before talking to the gas station attendant",
+    "body_it": "Durante l’indagine per il Vero finale o Golden, dopo la Sfera della vista di Igor esci e rientra subito nella Stanza di Velluto. Se hai preparato la sfida, Margaret sarà sola e ti darà l’Invito blu oltrem. Parla poi al benzinaio e completa l’indagine. Salva nel Mondo della TV e raggiungi il 10° piano del Paradiso prima del boss finale.",
+    "body_en": "During the True or Golden investigation, leave the Velvet Room after Igor gives you the Orb of Sight and immediately go back inside. If you met the requirements, Margaret will be alone and give you the Aqua Invitation. Then question the attendant and finish the investigation. Save in the TV world and go to Heaven 10F before the final boss.",
+    "conditions": {
+      "ngPlus": true,
+      "optional": true,
+      "routesAny": [
+        "true",
+        "golden"
+      ]
+    },
+    "sectionId": "ngplus",
+    "sourceIds": [
+      "NG-DUN",
+      "NG-NEO",
+      "NG-STEAM"
+    ],
+    "urls": [
+      "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/dungeons",
+      "https://www.neoseeker.com/p4golden/Margaret",
+      "https://steamcommunity.com/sharedfiles/filedetails/?id=3456168519"
+    ]
   }
 ]

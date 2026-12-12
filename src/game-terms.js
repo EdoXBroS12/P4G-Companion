@@ -12,6 +12,7 @@ for (const row of questTitles) {
 // an unofficial alias. They are editorial prose, separate from game labels.
 const terms = new Map([
   ...termPairs,
+  ['Fashionable Dishes','Piatti alla moda'],
   ['Twisted Shopping District','area commerciale nel Mondo della TV'],
   ['Junes Department Store','Junes'],
   ['Classroom Building 3F','terzo piano dell’Edificio principale'],

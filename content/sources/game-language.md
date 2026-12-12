@@ -8,7 +8,7 @@ Il registro in `src/game-dialogue-data.js` identifica 56 voci distribuite in 18 
 
 ## Quest e terminologia
 
-I titoli delle 69 quest provengono dalle stesse righe di `cmpQuestItem.ctd`. Per nomi di Personae, Arcani, abilità, nemici e oggetti, il confronto di `battle/MSG.TBL` e `init/itemtbl.bin` ha individuato 567 coppie con traduzione univoca usate dalla guida. Luoghi e interlocutori hanno un [registro dedicato](places-verification.md).
+I titoli delle 69 quest provengono dalle stesse righe di `cmpQuestItem.ctd`. Per nomi di Personae, Arcani, abilità, nemici e oggetti, il confronto di `battle/MSG.TBL` e `init/itemtbl.bin` ha individuato 570 coppie con traduzione univoca usate dalla guida. Luoghi e interlocutori hanno un [registro dedicato](places-verification.md).
 
 Per 11 quest con scelte è stato controllato anche il ramo dello script. Le 29 risposte di Q01, Q07, Q09, Q12, Q42, Q45, Q55, Q64, Q65, Q68 e Q69 sono registrate in `src/quest-answer-data.js` con l’indice a partire da uno. I dati provengono dai file di campo `n006_003.bf`, `comu104.bf`, `n008_002.bf` (NPC_07) e `n006_001.bf`. Alcuni enigmi cambiano secondo la lingua. La seconda opzione di Q64 è *Francia* in italiano e *Uruguay* in inglese. L’ultima risposta di Q55 è *«Pizza.»* in italiano e *“Need.”* in inglese.
 
@@ -18,7 +18,7 @@ Ending menu choices and the seven answers for Adachi’s Social Link were checke
 
 The register in `src/game-dialogue-data.js` identifies 56 entries across 18 game resources. It includes both consecutive answers in the Adachi interview, the distinct punctuation of the hospital options, the maths answer for the July book and Marie’s rank 9 friendship choice. Instructions, Companion headings and checkpoint notes are guide text. See the ending research dossier for the documented effects of the decisions.
 
-The 69 quest titles use corresponding rows in `cmpQuestItem.ctd`. The two editions of `battle/MSG.TBL` and `init/itemtbl.bin` supply 567 distinct name pairs used in the Companion. [Field labels](places-verification.md) have a separate register. The 29 choices for the 11 quests listed above were matched by menu and script branch, including puzzles with different answers in each language. The data in `src/quest-answer-data.js` includes the one-based menu position.
+The 69 quest titles use corresponding rows in `cmpQuestItem.ctd`. The two editions of `battle/MSG.TBL` and `init/itemtbl.bin` supply 570 distinct name pairs used in the Companion. [Field labels](places-verification.md) have a separate register. The 29 choices for the 11 quests listed above were matched by menu and script branch, including puzzles with different answers in each language. The data in `src/quest-answer-data.js` includes the one-based menu position.
 
 | Steam resource | SHA-256 |
 |---|---|

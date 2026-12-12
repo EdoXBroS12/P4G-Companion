@@ -2,6 +2,7 @@ import { createI18n } from './i18n.js';
 import { createPublication } from './publication.js';
 import { localizeGuideText } from './game-terms.js';
 import { pageGroups } from './page-groups.js';
+import { lunchAppendix } from './lunches.js';
 
 function balancePages(section) {
   const header = section.querySelector('.pub-head'), blocks = section.querySelector('.pub-blocks');
@@ -22,12 +23,18 @@ window.editionReady = (async () => {
   const query = new URLSearchParams(location.search);
   const language = query.get('language'), book = query.get('book');
   if (!['it','en'].includes(language) || !['guide','margaret'].includes(book)) throw Error('Invalid edition');
-  const [data, dictionary] = await Promise.all([window.p4g.getData(),window.p4g.getTranslations()]);
+  const [data, dictionary, extras] = await Promise.all([window.p4g.getData(),window.p4g.getTranslations(),window.p4g.getExtras()]);
   const i18n = createI18n(localizeGuideText);
   i18n.setDictionary(dictionary);
   i18n.setLanguage(language);
   const edition = createPublication({language,translate:i18n.t,guide:data.guide,margaret:data.margaret});
-  document.querySelector('main').innerHTML = edition.volume(book);
+  const escape = value => {
+    const node = document.createElement('span');
+    node.textContent = value;
+    return node.innerHTML;
+  };
+  const appendix = book === 'guide' ? lunchAppendix(extras.calendar,language,escape) : '';
+  document.querySelector('main').innerHTML = edition.volume(book) + appendix;
   await Promise.all(Array.from(document.images, image => image.decode()));
   await document.fonts.ready;
   const sections=[...document.querySelectorAll('.pub-sheet')];

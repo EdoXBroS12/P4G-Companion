@@ -211,15 +211,17 @@ export function createOverlayPlan(c) {
     </section>`;
   }
 
-  function compactView() {
+  function compactView(strip = '') {
     const items = ensurePlan(profile()).items;
     const complete = items.length > 0 && items.every(item => item.done);
     const passive = c.windowMode?.mousePassthrough === true;
     return `<section class="overlay-widget plan-widget ${passive ? 'is-passive' : ''}" aria-label="${e('Lista della sessione')}">
-      <header class="plan-widget-header"><img src="${asset('teddie.png')}" alt="Teddie"><div><p class="plan-kicker">P4G COMPANION</p><h1>${e('La tua sessione')}</h1></div><div class="plan-widget-controls">${action('compact', 'Torna all’app', '', '↗')}${action('overlay-lock', passive ? 'Riattiva i clic sull’overlay' : 'Passa i clic al gioco', `aria-pressed="${passive}"`, passive ? '◈' : '◇')}${action('overlay-hide', 'Nascondi overlay', '', '—')}</div></header>
+      <header class="plan-widget-header"><img src="${asset('teddie.png')}" alt="Teddie"><div><p class="plan-kicker">P4G COMPANION</p><h1>${e(strip?'Risposte':'La tua sessione')}</h1></div><div class="plan-widget-controls">${action('compact', 'Torna all’app', '', '↗')}${action('overlay-lock', passive ? 'Riattiva i clic sull’overlay' : 'Passa i clic al gioco', `aria-pressed="${passive}"`, passive ? '◈' : '◇')}${action('overlay-hide', 'Nascondi overlay', '', '—')}</div></header>
+      ${strip?`<div class="plan-widget-body">${strip}</div>`:`
       <div class="plan-widget-progress">${count(items)}<span class="plan-widget-branch" data-no-translate title="${rawEsc(c.profileLabel?.() ?? profile().name)}">${rawEsc(c.profileLabel?.() ?? profile().name)}</span></div>${progress(items)}
       <div class="plan-widget-body">${items.length ? `<ol class="plan-list">${items.map((item, index) => row(item, index, items.length, true)).join('')}</ol>` : `<div class="plan-empty"><h2>${e('Scegli gli obiettivi prima di partire.')}</h2><p>${e('Prepara la lista nella guida, poi torna qui mentre giochi.')}</p>${action('plan-main', 'Prepara la sessione')}</div>`}${complete ? `<p class="plan-all-done"><span aria-hidden="true">✓</span> ${e('Tutti gli obiettivi della lista sono spuntati.')}</p>` : ''}</div>
-      <footer class="plan-widget-footer">${passive ? '' : overlayOpacityControl(e, c.windowMode?.opacity, true)}<div class="plan-footer-actions"><div class="plan-shortcuts"><span><kbd>${e('Ctrl + Shift + Spazio')}</kbd> ${e('mostra / nascondi')}</span>${passive ? `<strong>${e('Passivo · clic al gioco')}</strong><span><kbd>Ctrl + Shift + I</kbd> ${e('riattiva i clic')}</span>` : `<span>${e('Lista del diario · spunte manuali')}</span>`}</div>${action('plan-main', 'Modifica lista')}</div></footer>
+      `}
+      <footer class="plan-widget-footer">${passive ? '' : overlayOpacityControl(e, c.windowMode?.opacity, true)}<div class="plan-footer-actions"><div class="plan-shortcuts"><span><kbd>${e('Ctrl + Shift + Spazio')}</kbd> ${e('mostra / nascondi')}</span>${passive ? `<strong>${e('Passivo · clic al gioco')}</strong><span><kbd>Ctrl + Shift + I</kbd> ${e('riattiva i clic')}</span>` : strip?'':`<span>${e('Lista del diario · spunte manuali')}</span>`}</div>${strip?action('strip-list','La tua sessione'):action('plan-main', 'Modifica lista')}</div></footer>
     </section>`;
   }
 
