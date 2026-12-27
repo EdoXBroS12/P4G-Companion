@@ -4,11 +4,14 @@ import {createMasteryViews} from './mastery-views.js';
 import {optionInGame} from './game-option-view.js';
 import {daybook, previewDate} from './daybook.js';
 import {lunchesView} from './lunches.js';
-import {expeditionView, expeditionForQuest} from './expedition.js';
+import {expeditionView, expeditionForQuest, selectedTrip, refreshTrip} from './expedition.js';
 import {createGuideSearch} from './guide-search.js';
 import {highlightQuestAnswers} from './quest-answers.js';
 import {ensurePlayContext,gameDay,setCalendarCompletion} from './play-context.js';
-import {makeCollectionGoal,normalizeQuest} from './collection-model.js';
+import {collectionGoal,addTrip} from './run-plan.js';
+import {haulView,changeHaul} from './haul.js';
+import {deadlineView,deadlineHint} from './deadline-view.js';
+import {reviewDates,dateReviewBody} from './date-review.js';
 import {createWorkspaceViews} from './workspace-ui.js';
 import {createPlanLabels,journalName} from './plan-language.js';
 import {localizedTerm,gameQuestTitle,localizeGuideText} from './game-terms.js';
@@ -37,7 +40,7 @@ const goalLabel=createPlanLabels({quests:D.quests.quests,calendar:EXTRA.calendar
 function syncFusionLevels(){const levels=profile().fusionLevels||(profile().fusionLevels={...state.fusionLevels});for(const n of engine.names)engine.levels[n]=Math.max(engine.dem[n].lvl,Math.min(99,+levels[n]||engine.dem[n].lvl));fusionKey='';}
 syncFusionLevels();
 const clarity=createClarityViews({D,ui,engine,e,btn,hero,tabbar,asset,blocks,notes,gallery,saveCardById,byId,profile,profileLabel,nav,i18n,rawEsc,get windowMode(){return windowMode;},get state(){return state;}});
-const plan=createOverlayPlan({e,rawEsc,btn,asset,profile,profileLabel,D,byId,displayGoal:item=>goalLabel(item,i18n.getLanguage()),t:i18n.t,readingTitle:pos=>routeGuideSteps[pos.routeId]?.find(s=>s.id===pos.stepId)?.title,get windowMode(){return windowMode;}});
+const plan=createOverlayPlan({e,rawEsc,btn,asset,profile,profileLabel,D,byId,questExtra:(id,compact)=>haulView(id,profile(),i18n.getLanguage(),compact)||deadlineHint(dailyViews,id),displayGoal:item=>goalLabel(item,i18n.getLanguage()),t:i18n.t,readingTitle:pos=>routeGuideSteps[pos.routeId]?.find(s=>s.id===pos.stepId)?.title,get windowMode(){return windowMode;}});
 const desk=createWorkspaceViews({D,ui,e,rawEsc,btn,hero,profile,profileLabel,notes,i18n,extras:EXTRA,get state(){return state;},get windowMode(){return windowMode;}});
 const mastery=createMasteryViews({D,ui,e,rawEsc,btn,hero,profile,i18n,extras:EXTRA});
 let modalReturnFocus;
@@ -66,6 +69,7 @@ function chapters(ids,prefix='guide'){if(!ids.includes(ui.chapter))ui.chapter=id
 function routeCard(r){return `<button class="route-card" data-nav="ending:${r.id}" style="--accent:${r.color}"><img class="route-art" src="${asset(r.artFile)}" alt="${e(r.characters.join(', '))}"><div class="route-body"><span class="route-status ${state.endings[r.id]?'completed':''}">${state.endings[r.id]?'✓ GIÀ VISTO':r.priority?'PERCORSO '+r.priority:'DA VEDERE'}</span><h3 class="route-title">${e(r.title)}</h3><p>${e(r.subtitle)}</p><div class="route-meta">${e(r.decisiveDate)} · SAVE ${e(r.startCheckpoint)}</div></div></button>`;}
 function shell(){return clarity.shell();}
 function render(keepScroll=false){ensurePlan(profile());document.documentElement.style.setProperty('--font-scale',Math.max(.85,Math.min(1.35,state.settings.font/100)));if(windowMode.compact){$('#app').innerHTML=plan.compactView(ui.choiceStrip ? stripView(ui.choiceStrip,i18n.getLanguage(),rawEsc) : '');i18n.translateDOM(document.body);persist();return;}let old=$('#content')?.scrollTop||0;$('#app').innerHTML=shell();document.documentElement.style.setProperty('--font-scale',Math.max(.85,Math.min(1.35,state.settings.font/100)));let r=route(),color=r?.color||({quests:'#a78bfa',margaret:'#a78bfa',saves:'#3db8b0',social:'#f05b65',utility:'#3cb9dd'}[ui.view])||'#ffdc00';document.documentElement.style.setProperty('--accent',color);document.documentElement.style.setProperty('--accent-soft',color+'20');let c=$('#content');if(r)c.innerHTML=routeView(r);else if(ui.view==='home')c.innerHTML=home();else if(ui.view==='plan')c.innerHTML=plan.planView();
+else if(ui.view==='deadlines')c.innerHTML=deadlineView(dailyViews);
 else if(ui.view==='expedition')c.innerHTML=expeditionView(dailyViews);
 else if(ui.view==='lunches')c.innerHTML=lunchesView(dailyViews);
 else if(ui.view==='mastery')c.innerHTML=mastery.view();else if(ui.view==='roadmap')c.innerHTML=roadmap();else if(ui.view==='quests')c.innerHTML=questView();else if(ui.view==='saves')c.innerHTML=saveView();else if(ui.view==='margaret')c.innerHTML=margaret();else if(ui.view==='settings')c.innerHTML=settings();else if(ui.view==='sources')c.innerHTML=sources();else c.innerHTML=library();i18n.translateDOM(document.body);if(keepScroll)c.scrollTop=old;if(ui.view==='margaret'&&ui.tab==='calculator')setTimeout(calculateFusion,0);persist();}
@@ -86,7 +90,7 @@ let questTrail = [];
 function questNavigation(q) {
   const links=[];
   if (ui.questOrigin) {
-    const label=ui.questOrigin.view==='home'?'Torna alla giornata':'Torna al dungeon';
+    const label=ui.questOrigin.view==='home'?'Torna alla giornata':ui.questOrigin.view==='deadlines'?'Torna alle scadenze':'Torna al dungeon';
     links.push(btn('← '+e(label),'quest-origin','','small'));
   }
   if (expeditionForQuest(q.id) && ui.questOrigin?.view!=='expedition') {
@@ -94,7 +98,7 @@ function questNavigation(q) {
   }
   return links.join('');
 }
-function questDetail(q){const previous=questTrail.at(-1);const back=previous?btn('← Q'+String(previous).padStart(2,'0'),'quest-previous','','small'):'';const sec=byId['quest_'+String(q.id).padStart(2,'0')];return `<p class="desk-actions">${back}${questNavigation(q)}${btn(e('← Tutte le quest'),'quest-back')}</p>`+hero('Q'+String(q.id).padStart(2,'0')+' · '+gameQuestTitle(q.id,i18n.getLanguage()),q.location,'team.png','DIARIO / '+q.period,`<span class="pill">Dal ${e(q.available_from||'requisito Hermit')}</span>`)+`<section class="quest-detail-body"><article class="panel"><div class="title-inline"><h2>Stato nel ramo</h2><select data-quest-state="${q.id}">${[['todo','Da accettare / verificare'],['active','In corso'],['done','Completata']].map(([id,t])=>`<option value="${id}" ${(profile().quests[q.id]||'todo')===id?'selected':''}>${t}</option>`).join('')}</select></div><p class="small">Spunta Completata solo quando il registro del gioco lo conferma.</p><div class="desk-actions">${plan.questButton(q.id)}${questShortcut(q.id,i18n.getLanguage())}</div></article>${desk.questChain(q.id)}${blocks(sec)}${notes('quest:'+q.id)}</section>`;}
+function questDetail(q){const previous=questTrail.at(-1);const back=previous?btn('← Q'+String(previous).padStart(2,'0'),'quest-previous','','small'):'';const sec=byId['quest_'+String(q.id).padStart(2,'0')];return `<p class="desk-actions">${back}${questNavigation(q)}${btn(e('← Tutte le quest'),'quest-back')}</p>`+hero('Q'+String(q.id).padStart(2,'0')+' · '+gameQuestTitle(q.id,i18n.getLanguage()),q.location,'team.png','DIARIO / '+q.period,`<span class="pill">Dal ${e(q.available_from||'requisito Hermit')}</span>`)+`<section class="quest-detail-body"><article class="panel"><div class="title-inline"><h2>Stato nel ramo</h2><select data-quest-state="${q.id}">${[['todo','Da accettare / verificare'],['active','In corso'],['done','Completata']].map(([id,t])=>`<option value="${id}" ${(profile().quests[q.id]||'todo')===id?'selected':''}>${t}</option>`).join('')}</select></div><p class="small">Spunta Completata solo quando il registro del gioco lo conferma.</p><div class="desk-actions">${plan.questButton(q.id)}${questShortcut(q.id,i18n.getLanguage())}</div>${haulView(q.id,profile(),i18n.getLanguage())}</article>${desk.questChain(q.id)}${blocks(sec)}${notes('quest:'+q.id)}</section>`;}
 function saveView(){return desk.saves();}
 function margaret(){const tabs=[['guida','Nove richieste'],['calculator','Calcolatore'],['carte','Skill Card e café'],['regole','Regole e NG+'],['schede','Schede illustrate']];let t=tabs.some(([id])=>id===ui.tab)?ui.tab:'guida';let head=hero('La Velvet Room\nè aperta.','Ricette verificate, abilità da trasmettere e tutte le fusioni dirette. Parti dal rango che ti serve.','golden.png','MARGARET / EMPRESS',`<span class="pill">Nove richieste · ranghi 2–10</span><span class="pill">Scegli la richiesta da completare</span>`)+tabbar(tabs,t);if(t==='calculator')return head+fusionView();if(t==='carte')return head+chapters(['carte','caffe'],'margaret');if(t==='regole')return head+chapters(['regole','metodi','indice','chiusura'],'margaret');if(t==='schede')return head+gallery(D.margaret.map(s=>s.id),true);let rank=ui.rank;return head+`<div class="tabbar">${D.fusion.targets.map(t=>`<button class="tab ${rank===t.rank?'active':''}" data-rank="${t.rank}">Rango ${t.rank}</button>`).join('')}</div>${plan.margaretRequest(rank)}${blocks(mById['rango_'+String(rank).padStart(2,'0')],'margaret')}<p>${btn('Apri PDF completo Margaret','document','data-file="Margaret_Fusioni/MARGARET_FUSIONI.pdf"')}</p>`;}
 function fusionView(){return clarity.fusionView();}
@@ -105,7 +109,7 @@ function library(){const group=CONTENT_GROUPS.find(g=>g.id===ui.view)||CONTENT_G
 function settings(){return desk.settings();}
 function sources(){return hero('La verità\nha le sue fonti.','Guide, verifiche e file originali restano disponibili anche nell’app.','golden.png','FONTI / DOCUMENTI')+publication().sources();}
 function navigate(view){questTrail=[];ui.questOrigin=null;ui.previewDate=null;ui.view=view;ui.tab='guida';ui.chapter=null;ui.journeyStep=null;ui.quest=null;render();}
-function closeModal(){const m=$('#modal');if(m.classList.contains('hidden'))return;m.classList.add('hidden');$('#app').inert=false;const target=modalReturnFocus?.isConnected?modalReturnFocus:$('[data-action="new-profile"]');target?.focus();}
+function closeModal(){pendingDate=null;const m=$('#modal');if(m.classList.contains('hidden'))return;m.classList.add('hidden');$('#app').inert=false;const target=modalReturnFocus?.isConnected?modalReturnFocus:$('[data-action="new-profile"]');target?.focus();}
 function modal(title,body,cls=''){if($('#modal').classList.contains('hidden'))modalReturnFocus=document.activeElement;const m=$('#modal');m.classList.remove('hidden');m.innerHTML=`<div class="modal-card ${cls}" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1"><div class="modal-top"><h2 id="dialog-title">${e(title)}</h2>${btn('×','close-modal','aria-label="'+e('Chiudi finestra')+'"','icon')}</div><div class="modal-body">${body}</div></div>`;$('#app').inert=true;i18n.translateDOM(m);queueMicrotask(()=>($('#new-profile-name')||m.querySelector('button')||m.firstElementChild).focus());}
 function createProfile(){const input=$('#new-profile-name');if(!input)return;const name=input.value.trim(),error=$('#branch-name-error');if(!name||name.length>70){input.setAttribute('aria-invalid','true');error.textContent=i18n.t(!name?'Inserisci un nome per il nuovo ramo.':'Il nome può contenere al massimo 70 caratteri.');input.focus();return;}const id='ramo-'+Date.now();state.profiles[id]=JSON.parse(JSON.stringify(profile()));state.profiles[id].name=name;state.activeProfile=id;closeModal();render();$('[data-action="new-profile"]')?.focus();toast(i18n.t('Ramo creato copiando le spunte attuali'));}
 function changeLanguage(language) {
@@ -113,6 +117,7 @@ function changeLanguage(language) {
   const content = $('#content');
   const scroll = content?.scrollTop || 0;
   const groups = Array.from(content?.querySelectorAll('details') || [], item => item.open);
+  const trip=tripDraft();
   const drafts = Array.from(document.querySelectorAll('#plan-text, #global-search, #game-context-form select'), field => [field.id, field.value]);
   state.settings.language = language;
   i18n.setLanguage(language);
@@ -120,6 +125,7 @@ function changeLanguage(language) {
   document.querySelectorAll('#content details').forEach((item, index) => {
     if (index < groups.length) item.open = groups[index];
   });
+  restoreTrip(trip);
   for (const [id, value] of drafts) {
     const field = document.getElementById(id);
     if (field) field.value = value;
@@ -161,10 +167,23 @@ case 'day-shift':browseDay(previewDate(ui.previewDate || profile().playContext.d
 case 'day-preview':browseDay(n.dataset.date);break;
 case 'day-today':browseDay(null);break;
 case 'day-apply':{
-  if (gameDay(ui.previewDate)!==null) ensurePlayContext(profile()).date=ui.previewDate;
-  browseDay(null);
+  if(gameDay(ui.previewDate)!==null) reviewContext({...ensurePlayContext(profile()),date:ui.previewDate},true);
   break;
 }
+case 'date-confirm':{
+  const commit=pendingDate;
+  closeModal();
+  commit?.();
+  break;
+}
+case 'cutoff-show':{
+  ui.deadlineMode=n.dataset.mode;
+  if(ui.view==='deadlines') render(true);
+  else navigate('deadlines');
+  break;
+}
+case 'trip-add':addSelectedTrip(n);break;
+case 'haul-change':updateHaul(n);break;
 case 'expedition-dungeon':ui.expeditionDungeon=n.dataset.value;ui.expeditionFloor='all';render(true);break;
 case 'expedition-floor':ui.expeditionFloor=n.dataset.value;render(true);break;
 case 'expedition-status':ui.expeditionStatus=n.dataset.value;render(true);break;
@@ -176,14 +195,17 @@ case 'expedition-at':{
   document.getElementById('expedition-quest-'+n.dataset.id)?.scrollIntoView({block:'center'});
   break;
 }
+case 'cutoff-quest':
 case 'day-quest':
 case 'expedition-quest':{
-  ui.questOrigin={view:ui.view,scroll:$('#content').scrollTop};
+  ui.questOrigin={view:ui.view,scroll:$('#content').scrollTop,trip:tripDraft(),details:[...document.querySelectorAll('#content .cutoff-done')].map(n=>n.open)};
   questTrail=[];ui.view='quests';ui.quest=Number(n.dataset.id);render();break;
 }
 case 'quest-origin':{
   const origin=ui.questOrigin;
   ui.view=origin.view;ui.questOrigin=null;ui.quest=null;questTrail=[];render();
+  restoreTrip(origin.trip);
+  document.querySelectorAll('#content .cutoff-done').forEach((el,i)=>el.open=origin.details?.[i]||false);
   $('#content').scrollTop=origin.scroll;
   break;
 }
@@ -194,13 +216,14 @@ case 'mastery-chapter':{
   const id=n.dataset.section;
   if(Object.hasOwn(byId,id))modal(byId[id].title,n.hasAttribute('data-search-block')?blocks(byId[id],'guide',null):blocks(byId[id]));
   break;
-}case'home-context':{ui.masteryTab='today';ui.view='mastery';render();const contextDetails=document.querySelector('.master-context');if(contextDetails){contextDetails.open=true;contextDetails.scrollIntoView({block:'start'});}break;}case'mastery-tab':ui.view='mastery';ui.masteryTab=n.dataset.value;render();break;case'quest-from-mastery':questTrail=[];ui.view='quests';ui.quest=Number(n.dataset.id);ui.tab='guida';render();break;case'collection-all':ui.collectionStatus='all';ui.collectionDungeon='all';ui.collectionSearch='';render();break;case'context-clear':ui.previewDate=null;ensurePlayContext(profile()).date=null;render(true);toast(i18n.t('Data rimossa dal diario.'));break;case'collection-pin':{const q=D.quests.quests.find(q=>q.id===Number(n.dataset.id));if(q){const row=normalizeQuest(q,{states:profile().quests,t:i18n.t});const goal=makeCollectionGoal(row,i18n.t);goal.labelMode=row.status==='todo'?'materials-first':'materials';planFeedback(addPlanItem(profile(),goal));}break;}case'calendar-detail':showCalendarDetail(n.dataset.id);break;
+}case'home-context':{ui.masteryTab='today';ui.view='mastery';render();const contextDetails=document.querySelector('.master-context');if(contextDetails){contextDetails.open=true;contextDetails.scrollIntoView({block:'start'});}break;}case'mastery-tab':ui.view='mastery';ui.masteryTab=n.dataset.value;render();break;case'quest-from-mastery':questTrail=[];ui.view='quests';ui.quest=Number(n.dataset.id);ui.tab='guida';render();break;case'collection-all':ui.collectionStatus='all';ui.collectionDungeon='all';ui.collectionSearch='';render();break;case'context-clear':ui.previewDate=null;ensurePlayContext(profile()).date=null;render(true);toast(i18n.t('Data rimossa dal diario.'));break;case'collection-pin':{const q=D.quests.quests.find(q=>q.id===Number(n.dataset.id));if(q){const goal=collectionGoal(q,profile().quests,i18n.t);planFeedback(addPlanItem(profile(),goal));}break;}case'calendar-detail':showCalendarDetail(n.dataset.id);break;
 case'calendar-complete':{
   const row=EXTRA.calendar.find(entry=>entry.id===n.dataset.id);
   if(row){setCalendarCompletion(profile(),row,n.dataset.value==='true');render(true);}
   break;
 }
 case'calendar-pin':{
+  if(n.closest('#modal'))closeModal();
   const row=EXTRA.calendar.find(entry=>entry.id===n.dataset.id);
   if(row)planFeedback(addPlanItem(profile(),{text:row['title_'+i18n.getLanguage()],kind:'calendar',ref:row.id,labelMode:'title'}));
   break;
@@ -220,7 +243,7 @@ case'quest-related':{
 }
 case'quest-previous':ui.quest=questTrail.pop()||null;render();break;
 case'quest-back':ui.questOrigin=null;questTrail=[];ui.quest=null;render();break;case'chapter':{ui.questOrigin=null;ui.journeyStep=null;const id=n.dataset.section;closeModal();if(id.startsWith('margaret::')){const sid=id.split('::')[1];ui.view='margaret';ui.chapter=sid;if(sid.startsWith('rango_')){ui.rank=+sid.slice(6);ui.tab='guida'}else ui.tab=['carte','caffe'].includes(sid)?'carte':'regole';}else if(id.startsWith('quest_')&&/^quest_\d+$/.test(id)){questTrail=[];ui.view='quests';ui.quest=+id.slice(6)}else{let g=CONTENT_GROUPS.find(g=>g.sectionIds.includes(id));if(g)ui.view=g.id;else{const r=ENDING_CARDS.find(r=>r.sectionIds.includes(id));if(r)ui.view='ending:'+r.id;}ui.tab='guida';ui.chapter=id}render();break;}case'new-profile':modal('Crea un ramo del diario',createBranchDialog({e,rawEsc,profileName:profileLabel()}),'branch-modal');break;case'create-profile':ev.preventDefault();createProfile();break;case'export':await window.p4g.saveState(state);if(await window.p4g.exportState())toast('Progressi esportati');break;case'import':{const s=await window.p4g.importState();if(s){state=s;syncFusionLevels();render();toast('Progressi importati')}break;}case'progress-folder':await window.p4g.progressFolder();break;case'document':{if(n.dataset.file==='Margaret_Fusioni/MARGARET_FUSIONI.pdf')await showEdition('margaret');else if(n.dataset.file==='Persona4Golden_Guide.pdf')await showEdition('guide');else{const error=await window.p4g.openDocument(n.dataset.file);if(error)toast(error);}break;}case'source':await window.p4g.openSource(n.dataset.url);break;case'calculate-fusion':ui.fusionPage=0;await calculateFusion();break;case'fusion-prev':ui.fusionPage=Math.max(0,ui.fusionPage-1);filterFusion();break;case'fusion-next':ui.fusionPage++;filterFusion();break;case'reset-levels':for(const name of engine.names)engine.levels[name]=engine.dem[name].lvl;profile().fusionLevels={};persist();await calculateFusion();break;}}catch(err){toast(err.message)}});
-document.addEventListener('change',async ev=>{const n=ev.target;if(n.id==='lunch-guest'){ui.lunchGuest=n.value;render(true);return;}
+document.addEventListener('change',async ev=>{const n=ev.target;if(n.matches('input[name="trip-quest"]')){refreshTrip(n);return;}if(n.id==='lunch-guest'){ui.lunchGuest=n.value;render(true);return;}
 if(n.dataset.lunch){
   const key='lunch:'+n.dataset.lunch;
   profile().checks[key]=n.checked;
@@ -230,7 +253,7 @@ if(n.id==='collection-dungeon'){ui.collectionDungeon=n.value;render(true);return
 document.addEventListener('input',ev=>{const n=ev.target;if(n.id==='collection-search'||n.id==='mastery-search'){const id=n.id,pos=n.selectionStart;ui[id==='collection-search'?'collectionSearch':'masterySearch']=n.value;render(true);$('#'+id).focus();$('#'+id).setSelectionRange(pos,pos);return;}if(n.id==='font'&&$('#font-value'))$('#font-value').textContent=n.value+'%';if(n.id==='opacity'){document.documentElement.style.setProperty('--overlay-opacity',+n.value/100);$('#opacity-value').textContent=n.value+'%';}if(n.id==='new-profile-name'){n.setAttribute('aria-invalid','false');$('#branch-name-error').textContent='';}if(n.dataset.note){profile().notes[n.dataset.note]=n.value;persist()}if(n.id==='level-search')renderLevels(n.value);if(n.id==='fusion-search'){ui.fusionSearch=n.value;ui.fusionPage=0;filterFusion()}if(n.id==='quest-search'){ui.questPage=0;ui.questSearch=n.value;const pos=n.selectionStart;render(true);$('#quest-search').focus();$('#quest-search').setSelectionRange(pos,pos)}});
 document.addEventListener('submit',ev=>{if(ev.target.id==='game-context-form'){ev.preventDefault();savePlayContext();return;}if(ev.target.id==='branch-form'){ev.preventDefault();createProfile();}});
 document.addEventListener('keydown',ev=>{if(!$('#modal').classList.contains('hidden')&&ev.key==='Tab'){const nodes=[...$('#modal').querySelectorAll('button:not(:disabled),input,textarea,summary,select,[tabindex="0"]')].filter(n=>n.getClientRects().length);const first=nodes[0],last=nodes.at(-1);if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last?.focus();}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first?.focus();}return;}if(ev.key==='Enter'&&ev.target.id==='plan-text'){ev.preventDefault();document.querySelector('[data-action="plan-add"]')?.click();return;}if(ev.key==='Escape')closeModal();if(ev.key==='Enter'&&ev.target.id==='global-search'){ev.preventDefault();search(ev.target.value);}if((ev.ctrlKey||ev.metaKey)&&ev.key==='f'&&$('#global-search')){ev.preventDefault();$('#global-search').focus()}});
-window.p4g.onWindow(s=>{const entering=s.compact&&!windowMode.compact;if(entering){ui.mainScroll=$('#content')?.scrollTop||0;ui.answerGroups=Array.from(document.querySelectorAll('.answer-group'),x=>x.open);}const changed=windowMode.compact!==s.compact||windowMode.mousePassthrough!==s.mousePassthrough||windowMode.pinned!==s.pinned;windowMode=s;state.settings.overlayOpacity=s.opacity;document.documentElement.style.setProperty('--overlay-opacity',s.opacity);document.body.classList.toggle('compact',s.compact);if(s.compact)closeModal();if(changed){render(true);if(!s.compact&&$('#content')){
+window.p4g.onWindow(s=>{const entering=s.compact&&!windowMode.compact;if(entering){clearTimeout(toast.timer);$('#toast').classList.remove('show');ui.mainScroll=$('#content')?.scrollTop||0;ui.answerGroups=Array.from(document.querySelectorAll('.answer-group'),x=>x.open);}const changed=windowMode.compact!==s.compact||windowMode.mousePassthrough!==s.mousePassthrough||windowMode.pinned!==s.pinned;windowMode=s;state.settings.overlayOpacity=s.opacity;document.documentElement.style.setProperty('--overlay-opacity',s.opacity);document.body.classList.toggle('compact',s.compact);if(s.compact)closeModal();if(changed){render(true);if(!s.compact&&$('#content')){
   ui.choiceStrip=null;
   document.querySelectorAll('.answer-group').forEach((group,i)=>{if(ui.answerGroups?.[i]!==undefined)group.open=ui.answerGroups[i];});
   $('#content').scrollTop=ui.mainScroll||0;
@@ -250,8 +273,76 @@ function showCalendarDetail(id) {
   const lang = i18n.getLanguage();
   const chapter = byId[row.sectionId];
   const next = row.category==='lunch'?btn(e('Apri il ricettario'),'lunch-open','data-id="'+rawEsc(row.id)+'"','small'):chapter ? btn(e('Apri il capitolo') + ' →', 'mastery-chapter', 'data-section="' + rawEsc(row.sectionId) + '"', 'small') : '';
-  modal(row['title_' + lang], '<div class="calendar-detail"><p>' + rawEsc(row['body_' + lang]) + '</p>' + next + '</div>');
+  const linked=profile().overlayPlan.items.some(item=>item.kind==='calendar' && item.ref===id);
+  const pin=linked?'':btn(lang==='en'?'+ Add to session':'+ Nella sessione','calendar-pin','data-id="'+rawEsc(id)+'"','small');
+  modal(row['title_' + lang], '<div class="calendar-detail"><p>' + rawEsc(row['body_' + lang]) + '</p><div class="desk-actions">' + next + pin + '</div></div>');
 }
-function savePlayContext(){ui.previewDate=null;const old=ensurePlayContext(profile()),month=$('#context-month').value,day=$('#context-day').value,error=$('#context-error');if(Boolean(month)!==Boolean(day)){error.textContent=i18n.t('Scegli sia il mese sia il giorno.');return;}const date=month&&day?month+'-'+day:null;if(date&&gameDay(date)===null){error.textContent=i18n.t('Questa data non esiste nel calendario del gioco.');return;}const tri=id=>{const value=$('#'+id).value;return value==='true'?true:value==='false'?false:null;};profile().playContext={...old,date,route:$('#context-route').value,adachiRank:$('#context-adachi').value,marieRank:$('#context-marie').value,ngPlus:tri('context-ng'),flags:{...old.flags,marieSearch:tri('context-marieSearch'),hollowForest:tri('context-hollowForest'),decemberDungeon:tri('context-decemberDungeon')}};ensurePlayContext(profile());render(true);toast(i18n.t('Situazione aggiornata nel diario.'));}
+let pendingDate=null;
+function reviewContext(draft,preview) {
+  const branch=profile();
+  const proposed=ensurePlayContext({playContext:draft});
+  const old=branch.playContext.date;
+  const lang=i18n.getLanguage();
+  const groups=reviewDates(D.quests.quests,EXTRA.calendar,branch.quests,old,proposed,lang);
+  const apply=()=>{
+    if(profile()!==branch) return;
+    branch.playContext=proposed;
+    ui.previewDate=null;
+    if(preview) browseDay(null);
+    else render(true);
+    toast(i18n.t('Situazione aggiornata nel diario.'));
+  };
+  if(!groups.length) return apply();
+  pendingDate=apply;
+  modal('Prima di cambiare data',dateReviewBody(groups,old,proposed.date,lang,rawEsc),'date-review');
+}
+function savePlayContext() {
+  const old=ensurePlayContext(profile());
+  const month=$('#context-month').value, day=$('#context-day').value, error=$('#context-error');
+  if(Boolean(month)!==Boolean(day)) {error.textContent=i18n.t('Scegli sia il mese sia il giorno.');return;}
+  const date=month&&day?month+'-'+day:null;
+  if(date && gameDay(date)===null) {error.textContent=i18n.t('Questa data non esiste nel calendario del gioco.');return;}
+  const tri=id=>{const value=$('#'+id).value;return value==='true'?true:value==='false'?false:null;};
+  error.textContent='';
+  reviewContext({...old,date,route:$('#context-route').value,adachiRank:$('#context-adachi').value,
+    marieRank:$('#context-marie').value,ngPlus:tri('context-ng'),flags:{...old.flags,
+      marieSearch:tri('context-marieSearch'),hollowForest:tri('context-hollowForest'),decemberDungeon:tri('context-decemberDungeon')}},false);
+}
+
+// Counters can be used repeatedly mid-fight. Keep typed notes, scroll position
+// and any unconfirmed route selections intact while the number changes.
+function updateHaul(n) {
+  const {id,delta}=n.dataset;
+  if(!changeHaul(profile(),id,delta)) return;
+  const compact=windowMode.compact;
+  const selector='[data-haul="'+id+'"]';
+  const keepFocus=document.activeElement===n;
+  for(const meter of document.querySelectorAll(selector)) meter.outerHTML=haulView(id,profile(),i18n.getLanguage(),compact);
+  const note=$('[data-haul-note="'+id+'"]');
+  if(note) note.textContent=note.textContent.replace(/(Raccolti |Collected )\d+\//,(_,label)=>label+(profile().haul[id]||0)+'/');
+  const next=$(selector+' [data-delta="'+delta+'"]:enabled') || $(selector+' button:enabled');
+  if(keepFocus) next?.focus({preventScroll:true});
+  persist();
+}
+
+function tripDraft(){
+  const p=$('.ex-trip');
+  return p && p.open ? selectedTrip(p) : null;
+}
+function restoreTrip(draft) {
+  const panel=$('.ex-trip');
+  if(!draft || !panel) return;
+  panel.open=true;
+  const inputs=[...panel.querySelectorAll('[name="trip-quest"]')];
+  for(const input of inputs) input.checked=!input.disabled && draft.includes(+input.value);
+  if(inputs[0]) refreshTrip(inputs[0]);
+}
+function addSelectedTrip(n) {
+  const ids=selectedTrip(n.closest('.ex-trip'));
+  const result=addTrip(profile(),D.quests.quests,ids,i18n.t);
+  if(!result.ok) return planFeedback(result);
+  render(true);
+  toast(i18n.getLanguage()==='en'?'Added to session · '+result.count:'Aggiunte alla sessione · '+result.count);
+}
 i18n.observe(document.body);
 render();

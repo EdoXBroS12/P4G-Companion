@@ -4,9 +4,17 @@
 
 An offline Windows companion for **Persona 4 Golden**: follow ending routes, track side quests and prepare Margaret’s fusion requests. Choose your goals before playing, then keep a small, always-on-top checklist beside the game. The interface and textual guides are available in Italian and English.
 
-**Full story spoilers.** This is an independent fan project, with no affiliation with or endorsement by ATLUS or SEGA. Version **1.8.0**.
+**Full story spoilers.** This is an independent fan project, with no affiliation with or endorsement by ATLUS or SEGA. Version **1.9.0**.
 
-![Your Inaba with the 24 May boxed lunch](docs/screenshots/day-en.png)
+![Quest deadlines and prerequisites](docs/screenshots/deadlines-en.png)
+
+## New in 1.9
+
+- **Review a date change.** Before you move the journal forward, the app lists hand-in targets, deadlines and key events you would pass. Expand a quest for details. Go back or confirm the new date. The journal is manual and leaves the game untouched.
+- **Deadlines → At-risk quests** covers seven requests. Select a quest code to open a prerequisite, then choose **Back to deadlines**. July 25 and November 16 are planning targets for handing quests in. Q53 also requires **Expression 5 (Enthralling)**. [Sources and differences between guides](content/sources/deadlines.md)
+- **Dungeon floors → [Plan a run](docs/screenshots/trip-en.png)** lets you choose several quests and add them to your session in floor order. You can pick either Q47 or Q51 in a single run to avoid a drop conflict.
+- **[Count materials in the overlay](docs/screenshots/materials-en.png)** using − and +. Q31, Q34, Q40, Q46, Q47, Q63, Q66 and Q67 share their counters across the quest page, dungeon and session within each branch. Mark the quest complete separately once you hand it in. [Quantities, sales and trades](content/sources/haul.md)
+- **On mobile**, open the [English guide with the new checklist](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v1.9.0/P4G-guide-EN-1.9.0.pdf). It follows the recipes at the end of the PDF.
 
 ## New in 1.8
 
@@ -52,7 +60,7 @@ The Windows overlay also uses a verified always-on-top level.
 
 ## Download and start
 
-1. Download [P4G Companion 1.8.0 for Windows](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v1.8.0/P4G_Companion_1.8.0_Windows.zip).
+1. Download [P4G Companion 1.9.0 for Windows](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v1.9.0/P4G_Companion_1.9.0_Windows.zip).
 2. In Windows, choose **Extract All**. Keep the complete **P4G_Companion_Windows** folder with all of its files and subfolders.
 3. Open the extracted folder and run **P4G Companion.exe**. Keep the executable inside that folder; running it directly from the ZIP or moving only the EXE will leave required files behind. This is the desktop app; no browser, Node.js or Python installation is needed.
 4. Use **IT / EN** in the header to choose a language. Open **Plan / Overlay** to prepare your session, or select an ending, the quest catalogue or Margaret’s guide.

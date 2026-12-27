@@ -4,9 +4,17 @@
 
 Un’app Windows offline per **Persona 4 Golden**: segui i percorsi dei finali, registra le quest e prepara le richieste di fusione di Margaret. Scegli gli obiettivi prima di giocare e tieni accanto al gioco una piccola lista sempre in primo piano. L’interfaccia e le guide testuali sono disponibili in italiano e inglese.
 
-**Spoiler integrali della storia.** È un progetto indipendente realizzato da fan, senza affiliazione o approvazione di ATLUS o SEGA. Versione **1.8.0**.
+**Spoiler integrali della storia.** È un progetto indipendente realizzato da fan, senza affiliazione o approvazione di ATLUS o SEGA. Versione **1.9.0**.
 
-![La tua Inaba con il bento del 24 maggio](docs/screenshots/day-it.png)
+![Scadenze e prerequisiti delle quest](docs/screenshots/deadlines-it.png)
+
+## Novità della 1.9
+
+- **Prima di cambiare giorno**, il diario mostra le consegne consigliate, le scadenze e gli eventi importanti che stai superando. [Apri il riepilogo](docs/screenshots/date-review-it.png) per leggere i dettagli di una quest. Puoi tornare indietro oppure confermare la nuova data. La data è manuale e il gioco resta invariato.
+- **Scadenze → Quest a rischio** riunisce sette richieste. Seleziona un codice per aprire un prerequisito e usa **Torna alle scadenze** per tornare alla catena. Il 25 luglio e il 16 novembre sono obiettivi prudenziali di consegna. Per Q53 controlla anche **Dialettica 5 (Coinvolgente)**. [Fonti e differenze fra le guide](content/sources/deadlines.md)
+- **Piani dei dungeon → [Prepara il giro](docs/screenshots/trip-it.png)** permette di selezionare le quest da seguire e inviarle insieme alla sessione in ordine di piano. Per Q47 e Q51 il selettore evita di pianificare insieme due raccolte in conflitto.
+- **[Conta i materiali nell’overlay](docs/screenshots/materials-it.png)** con i tasti − e +. I contatori di Q31, Q34, Q40, Q46, Q47, Q63, Q66 e Q67 sono condivisi fra scheda quest, dungeon e sessione nello stesso ramo. Raggiunta la quantità richiesta, conferma a parte la consegna nel diario. [Quantità, vendite e scambi](content/sources/haul.md)
+- **Su telefono** trovi la [guida IT con la nuova checklist](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v1.9.0/P4G-guide-IT-1.9.0.pdf) in fondo al PDF, dopo le ricette.
 
 ## Novità della 1.8
 
@@ -52,7 +60,7 @@ Corretto anche il livello di primo piano dell’overlay su Windows.
 
 ## Scaricare e avviare
 
-1. Scarica [P4G Companion 1.8.0 per Windows](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v1.8.0/P4G_Companion_1.8.0_Windows.zip).
+1. Scarica [P4G Companion 1.9.0 per Windows](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v1.9.0/P4G_Companion_1.9.0_Windows.zip).
 2. In Windows scegli **Estrai tutto**. Conserva la cartella completa **P4G_Companion_Windows**, con tutti i suoi file e sottocartelle.
 3. Apri la cartella estratta e avvia **P4G Companion.exe**. Lascia l’eseguibile nella cartella: avviarlo direttamente dallo ZIP o spostare soltanto l’EXE lascia indietro i file necessari. È l’app desktop; non servono browser, Node.js o Python.
 4. Scegli la lingua con **IT / EN** nell’intestazione. Apri **Piano / Overlay** per preparare la sessione oppure scegli un finale, il catalogo quest o la guida di Margaret.

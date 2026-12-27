@@ -164,6 +164,7 @@ export function createOverlayPlan(c) {
       <label class="plan-check"><input type="checkbox" data-plan-check="${id}" ${item.done ? 'checked' : ''}><span class="plan-check-glyph" aria-hidden="true"></span>${compact ? `<span class="plan-item-text" data-no-translate>${text}</span>` : `<span class="plan-sr-only" data-no-translate>${text}</span>`}</label>
       ${compact ? '' : `<div class="plan-item-body"><textarea class="plan-item-edit" data-plan-text="${id}" rows="2" maxlength="${MAX_PLAN_TEXT}" aria-label="${e('Modifica obiettivo')}" data-no-translate>${text}</textarea><span class="plan-kind">${e(typeLabel(item))}</span></div>`}
       <div class="plan-item-actions">${linked(item)}${compact ? '' : `${action('plan-up', 'Sposta prima', `data-plan-id="${id}"`, '↑', index === 0)}${action('plan-down', 'Sposta dopo', `data-plan-id="${id}"`, '↓', index === length - 1)}${action('plan-remove', 'Rimuovi obiettivo', `data-plan-id="${id}"`, '×')}`}</div>
+      ${item.kind==='quest' ? c.questExtra?.(item.ref,compact) || '' : ''}
     </li>`;
   }
 

@@ -1,0 +1,54 @@
+/* Material counters share a diary branch across the log, floor list and overlay. */
+.haul-counter {
+  --haul-accent: #ffdd3d;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px 14px;
+  min-width: 0;
+  margin-block: 14px;
+  padding: 12px 14px;
+  background: #10131b;
+  border: 1px solid #363d4e;
+  border-radius: 10px;
+  font: 600 15px/1.35 "Segoe UI", sans-serif;
+  color: #fafbff;
+  -webkit-app-region: no-drag;
+}
+.haul-counter.haul-full { --haul-accent: #77ecc6; }
+.haul-counter .haul-copy { display: grid; min-width: 0; gap: 2px; overflow-wrap: anywhere; }
+.haul-counter .haul-copy strong { font: inherit; font-weight: 750; color: #fafbff; }
+.haul-counter .haul-copy span { color: #c6d1e4; font-size: .88em; }
+.haul-counter .haul-controls { display: flex; align-items: center; gap: 7px; }
+.haul-counter .haul-controls button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  min-width: 0;
+  padding: 0;
+  font: 700 20px/1 "Segoe UI", sans-serif;
+  color: #f9fbff;
+  background: #252b39;
+  border: 1px solid #576075;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.haul-counter button[data-delta="1"]:enabled { color: #18181c; border-color: #ffdd3d; background: #ffdd3d; }
+.haul-counter .haul-controls button:hover:enabled { color: #0e1219; background: #fff; border-color: #fff; }
+.haul-counter .haul-controls button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.haul-counter .haul-controls button:disabled { opacity: 1; background: #181d28; color: #8790a3; border-color: #363d4e; cursor: default; }
+.haul-counter output { min-width: 5ch; color: var(--haul-accent); text-align: center; white-space: nowrap; font: inherit; font-variant-numeric: tabular-nums; }
+.haul-counter .haul-track { grid-column: 1 / -1; display: flex; gap: 4px; }
+.haul-track > i { flex: 1; height: 4px; background: #424a5e; border-radius: 2px; }
+.haul-track > .collected { background: var(--haul-accent); }
+.plan-item > .haul-counter { grid-column: 2 / -1; margin: 0; }
+.plan-item > .haul-counter.haul-mini { grid-column: 1 / -1; }
+.haul-counter.haul-mini { padding: 5px 0 0; border: 0; border-radius: 0; background: transparent; gap: 7px 10px; font-size: 14px; }
+.haul-mini .haul-controls { gap: 5px; }
+.haul-mini .haul-controls button { width: 32px; height: 32px; }
+.haul-mini .haul-copy span { color: #f1f3fc; }
+.haul-mini .haul-copy, .haul-mini output { text-shadow: 0 1px 3px #000; }
+@media (max-width: 650px) {
+  .plan-item > .haul-counter { grid-column: 1 / -1; }
+}

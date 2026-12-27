@@ -1,5 +1,6 @@
 import {filterByStatus, normalizeCollection} from './collection-model.js';
 import {gameQuestTitle} from './game-terms.js';
+import {haulProgress,haulView} from './haul.js';
 import {MAX_PLAN_ITEMS} from './overlay-plan.js';
 import {availableFrom, formatGameDate, questDate} from './play-context.js';
 
@@ -66,6 +67,50 @@ export function expeditionModel(rows, ui) {
   return {groups, selected, status, floors, floor, matching, visible};
 }
 
+// Keep the plan local to the open preview. Only the explicit Add action writes
+// to the session. A suggested floor is never a guarantee of a drop.
+export function tripRows({visible,floor},branch) {
+  const items = branch.overlayPlan?.items || [];
+  const pinned = new Set(items.filter(item => item.kind === 'quest').map(item => Number(item.ref)));
+  const full = items.length >= MAX_PLAN_ITEMS;
+  const coalActive = branch.quests[51] === 'active';
+  return visible.filter(q => q.status !== 'done').map(q => {
+    const stop = floor ?? q.preferred[0] ?? q.floors.find(n => !q.uncertain.includes(n)) ?? null;
+    const blocked = q.id === 47 && coalActive;
+    const duplicate = pinned.has(q.id);
+    const later = availableFrom(q,branch.playContext?.date) === false;
+    const uncertain = q.uncertain.includes(stop);
+    const disabled = full || duplicate || blocked;
+    const progress = haulProgress(branch,q.id);
+    const collected = progress && progress.count >= progress.total;
+    const checked = !disabled && !later && !uncertain && !collected && q.status === 'active';
+    return {q,stop,blocked,duplicate,later,uncertain,disabled,checked,progress};
+  }).sort((a,b) => (a.stop ?? Infinity)-(b.stop ?? Infinity) || a.q.id-b.q.id);
+}
+
+export function selectedTrip(panel) {
+  if (!panel) return [];
+  const ids = [...panel.querySelectorAll('input[name="trip-quest"]:checked:not(:disabled)')].map(n => Number(n.value));
+  if (ids.includes(47) && ids.includes(51)) return [];
+  return [...new Set(ids.filter(id => areaByQuest.has(id)))];
+}
+
+export function refreshTrip(input) {
+  const panel = input.closest('.ex-trip');
+  if (!panel) return;
+  if (input.checked && ['47','51'].includes(input.value)) {
+    const other = panel.querySelector('input[value="' + (input.value === '47' ? '51' : '47') + '"]');
+    if (other) other.checked = false;
+  }
+  const count = selectedTrip(panel).length;
+  panel.querySelector('[data-trip-count]').textContent = String(count);
+  const over = count > Number(panel.dataset.free);
+  panel.querySelector('[data-trip-limit]').hidden = !over;
+  panel.querySelector('[data-action="trip-add"]').disabled = !count || over;
+}
+
+const material = q => (q.item || '').replaceAll('’',"'").replace('Fashionable Dishes ×3','Fashionable Dish ×3');
+
 export function expeditionView({D,ui,profile,i18n,rawEsc,btn}) {
   const branch = profile();
   const lang = i18n.getLanguage();
@@ -122,6 +167,48 @@ export function expeditionView({D,ui,profile,i18n,rawEsc,btn}) {
       <p>${advice}</p></aside>`;
   }
 
+  function tripPreview() {
+    const trip = tripRows(model,branch);
+    if (!trip.length) return '';
+    const free = Math.max(0,MAX_PLAN_ITEMS - items.length);
+    const count = trip.filter(t => t.checked).length;
+    const pairs = trip.some(t => t.q.id === 47 && !t.disabled) && trip.some(t => t.q.id === 51 && !t.disabled);
+    const option = ({q,stop,duplicate,blocked,later,uncertain,disabled,checked,progress}) => {
+      const state = q.status === 'active' ? statusText.active
+        : q.allowsAdvanceCollection || q.id === 40 ? l('Raccolta anticipata possibile','Can collect in advance')
+        : q.acceptanceAdvice ? l('Prima accetta la quest','Accept the quest first') : statusText.todo;
+      const notes = [duplicate ? l('Già nella sessione','Already in session') : state];
+      if (progress) notes.push(l('Raccolti ','Collected ') + progress.count + '/' + progress.total);
+      if (later) notes.push(l('Quest dal ','Quest from ') + formatGameDate(questDate(q.available_from),lang));
+      if (uncertain) notes.push(l('Piano incerto','Unconfirmed floor'));
+      if (blocked) notes.push(l('Prima consegna Q51','Turn in Q51 first'));
+      if (q.id === 37) notes.push(l('Porta una chiave','Bring a key'));
+      const destination = stop === null ? l('Zona','Area') : level(stop);
+      return `<label class="ex-stop">
+        <input type="checkbox" name="trip-quest" value="${q.id}"${checked?' checked':''}${disabled?' disabled':''}>
+        <b>${destination}</b><span><strong>Q${String(q.id).padStart(2,'0')} · ${esc(i18n.t(material(q)))}</strong>
+        <small data-haul-note="${q.id}">${esc(notes.join(' · '))}</small></span></label>`;
+    };
+    const info = free ? l('Una tappa suggerita per quest. Controlla cosa accettare prima di entrare nella TV. Lo stato delle quest resta invariato.',
+      'One suggested stop per quest. Check which requests to accept before entering the TV. Quest status stays unchanged.')
+      : l('Sessione piena. Libera spazio prima di aggiungere altre quest.','Session full. Free up space before adding more quests.');
+    return `<details class="ex-trip" data-free="${free}">
+      <summary><span>${l('Prepara il giro','Plan a run')}</span>
+        <small>${floor === null ? l('In ordine di piano','By floor') : level(floor)}</small></summary>
+      <div class="ex-trip-body">
+        <p>${info}</p>
+        ${pairs ? `<p class="ex-exclusive">${l('Scegli una sola tra Q47 e Q51. Se ne selezioni una, l’altra si deseleziona.',
+          'Pick either Q47 or Q51. Selecting one clears the other.')}</p>` : ''}
+        ${trip.map(option).join('')}
+        <div class="ex-trip-foot">
+          <span aria-live="polite">${l('Selezionate','Selected')} <b data-trip-count>${count}</b> · ${l('Posti liberi','Free slots')} ${free}</span>
+          ${btn(l('Aggiungi alla sessione','Add to session'),'trip-add',`type="button"${!count || count > free ? ' disabled' : ''}`,'small primary')}
+        </div>
+        <p role="status" data-trip-limit${count > free ? '' : ' hidden'}>${l('Seleziona meno quest o libera spazio nella sessione.','Select fewer quests or free up space in the session.')}</p>
+      </div>
+    </details>`;
+  }
+
   function target(q) {
     const chosen = pinned.has(String(q.id));
     const full = items.length >= MAX_PLAN_ITEMS;
@@ -130,7 +217,7 @@ export function expeditionView({D,ui,profile,i18n,rawEsc,btn}) {
     const pin = q.status === 'done' ? '' : btn(addLabel, 'collection-pin',
       `data-id="${q.id}" ${chosen || full ? 'disabled' : ''}`, 'small ex-pin');
     const open = btn(l('Apri quest','Open quest'),'expedition-quest',`data-id="${q.id}"`,'small');
-    const item = (q.item || '').replaceAll('’',"'").replace('Fashionable Dishes ×3','Fashionable Dish ×3');
+    const item = material(q);
     const location = q.id === 3 ? l('Esamina il centro del negozio','Examine the middle of the store')
       : q.id === 37 ? l('Forziere dorato · porta una chiave','Golden chest · bring a key')
       : q.id === 67 ? l('Mani dorate','Golden Hands') : q.display.enemy;
@@ -159,6 +246,7 @@ export function expeditionView({D,ui,profile,i18n,rawEsc,btn}) {
         <div><dt>${l('Dove cercare','Where to look')}</dt><dd>${esc(location)}</dd></div>
         ${q.display.floors ? `<div><dt>${l('Piani','Floors')}</dt><dd>${esc(q.display.floors)}</dd></div>` : ''}
       </dl>
+      ${q.status !== 'done' ? haulView(q.id,branch,lang) : ''}
       <footer><span>${esc(hints.join(' · '))}</span><div>${open}${pin}</div></footer>
     </article>`;
   }
@@ -183,7 +271,7 @@ export function expeditionView({D,ui,profile,i18n,rawEsc,btn}) {
       <nav class="ex-zones" aria-label="${l('Aree','Areas')}">${nav}</nav>
       <section class="ex-detail" style="--zone:${selected.color}">
         <div class="ex-heading"><h2>${esc(areaName(selected))}</h2><span aria-live="polite">${visible.length} ${l('quest',visible.length === 1 ? 'quest' : 'quests')}</span></div>
-        ${floorNav}${conflictNotice()}
+        ${floorNav}${conflictNotice()}${tripPreview()}
         ${visible.map(target).join('') || empty}
       </section>
     </div>

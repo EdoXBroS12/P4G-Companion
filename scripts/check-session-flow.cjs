@@ -65,6 +65,9 @@ async function updateDate(month, day, setup = false) {
     await page.locator('#context-ng').selectOption('true');
   }
   await page.locator('#game-context-form button[type=submit]').click();
+  if (await page.locator('.date-review [data-action="date-confirm"]').isVisible()) {
+    await page.locator('.date-review [data-action="date-confirm"]').click();
+  }
   await navigate('home');
 }
 

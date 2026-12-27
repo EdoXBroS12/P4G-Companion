@@ -38,7 +38,16 @@ async function setBackdrop() {
 async function sample(color, location, titleBox) {
   return application.evaluate(async ({screen, desktopCapturer}, {color, location, titleBox}) => {
     const {front, back} = globalThis.overlayFixture;
-    back.setBounds(front.getBounds());
+    // Keep a small strip of the backdrop visible beside the compact window.
+    // Other Windows apps can otherwise sit between the two fixtures.
+    const compact=front.isAlwaysOnTop();
+    const area=front.getBounds();
+    if(compact) {
+      back.setBounds({...area,x:area.x-20,width:area.width+20});
+      if(!back.isAlwaysOnTop()) back.setAlwaysOnTop(true,'floating');
+      back.moveTop();
+      front.moveTop();
+    } else back.setBounds(area);
     await back.webContents.executeJavaScript('document.body.style.backgroundColor=' + JSON.stringify(color));
     await new Promise(resolve => setTimeout(resolve, 220));
     const bounds = front.getContentBounds();
@@ -52,6 +61,11 @@ async function sample(color, location, titleBox) {
         x:Math.round((bounds.x - display.bounds.x + rect.x) * sx), y:Math.round((bounds.y - display.bounds.y + rect.y) * sy),
         width:Math.max(1, Math.round(rect.width*sx)), height:Math.max(1, Math.round(rect.height*sy)),
       }).toBitmap();
+    }
+    if(compact) {
+      const strip = [...patch({x:-10, y:location.y, width:1, height:1})].slice(0,3).reverse();
+      const channel=color==='#ff0000'?0:1;
+      if(strip[channel]<220 || strip[1-channel]>35) throw Error('Fixture not visible: '+color+' '+JSON.stringify(strip));
     }
     const pixel = [...patch({...location, width:1, height:1})].slice(0,3).reverse();
     let whiteGlyphPixels = 0;

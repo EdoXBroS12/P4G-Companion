@@ -1,0 +1,95 @@
+/* Date review, hand-in targets and story calendar */
+.cutoffs {max-width:1180px;margin:0 auto;container-type:inline-size}
+.cutoffs :is(h1,h2,p), .review-dates p {margin:0}
+.cutoffs button,.cutoff-banner {cursor:pointer;font:inherit;color:inherit}
+.cutoff-head {display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;
+  color:#121319;border-radius:15px;isolation:isolate;padding:23px 4%;background:#ffdf00}
+.cutoff-head::before,.cutoff-head::after{content:"";position:absolute;inset:0;z-index:-1}
+.cutoff-head::before{background:radial-gradient(#12131950 1.15px,transparent 1.35px) 0 0/6px 6px;mask-image:linear-gradient(100deg,transparent 23%,black)}
+.cutoff-head::after{background:repeating-linear-gradient(120deg,#1b1e27 0 13px,#242732 13px 17px);clip-path:polygon(78% 0,100% 0,100% 100%,65% 100%)}
+.cutoff-head img{position:absolute;height:95%;width:35%;right:2%;bottom:1%;object-fit:contain;filter:drop-shadow(3px 4px 0 #111)}
+.cutoff-head small {color:#21232a}
+.cutoff-head small,.cutoff-section-title small {font-size:.77em;font-weight:800;letter-spacing:.085em;text-transform:uppercase}
+.cutoff-head h1{color:inherit;font-size:2.24em;line-height:1.15;letter-spacing:-.05em;margin:4px 0 15px}
+.cutoff-head .btn.small {background:#171923;color:white;border:0}
+.cutoff-head .btn.small:hover{background:#363e4e}
+.cutoffs .btn.small {font-size:max(14px,.81em);font-weight:600;min-height:36px;padding:7px 12px}
+.cutoff-tabs {display:flex;gap:14px;align-items:stretch;margin-top:12px;border-bottom:1px solid #373d49}
+.cutoff-tabs button {font-size:.95em;font-weight:650;border:0;padding:13px 8px 11px;background:none;border-bottom:3px solid transparent;color:#bcc6d4}
+.cutoff-tabs button[aria-pressed=true]{border-bottom-color:#ffdf00;color:#ffdf00}
+.cutoff-tabs button:hover {color:white}
+.cutoff-tabs b {display:inline-block;background:#282c36;margin-left:6px;border-radius:7px;padding:3px 8px;color:white;font-size:.86em}
+.cutoffs .cutoff-note {font-size:.92em;line-height:1.48;color:#c5cfdd;max-width:92ch;margin:16px 0 20px}
+.cutoff-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.cutoff-section,.cutoff-timeline {overflow:hidden;background:#1a1e26;border:1px solid #383e4a;border-radius:14px;min-width:0}
+.cutoff-section-title,.cutoff-top,.cutoff-bottom,.review-actions,.cutoff-req,.cutoff-bottom>div {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cutoff-section-title {background:linear-gradient(107deg,#2c323f,#1e222b);padding:17px 20px}
+.cutoff-section-title small {color:#bfc9d8}
+.cutoff-section-title h2 {font-size:1.48em;font-weight:800;letter-spacing:-.025em;line-height:1.25;color:white}
+.cutoff-when {font-size:.84em;color:#9be5d2;font-weight:700}
+.cutoff-when.close {color:#ffcb78}
+.twin-tree {display:grid;gap:8px;padding:15px 20px;border-top:1px solid #383e4a;background:#171a21}
+.twin-tree>div {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.twin-tree span {color:#a7afc2;font-size:.9em}
+.cutoffs .cutoff-node {background:#252b37;border:1px solid #4d5568;border-radius:7px;padding:6px 10px;font-size:max(14px,.8em);font-weight:700}
+.cutoffs .cutoff-node.ticked {background:#1b3c35;border-color:#427369;color:#a6f1dc}
+.cutoffs .cutoff-node:hover {color:#ffdf00;border-color:#ffdf00}
+.cutoff-entry,.cutoff-moment,.cutoffs .cutoff-late {padding:18px 20px;border-top:1px solid #343946}
+.cutoffs .cutoff-late {background:#332a21;color:#ffda99;font-size:.89em;line-height:1.45}
+.cutoffs .cutoff-open,.cutoff-moment button:not(.btn) {border:0;background:none;text-align:left;padding:0;line-height:1.32;font-weight:750;overflow-wrap:anywhere}
+.cutoff-top .cutoff-open{flex:1 1 200px}
+.cutoff-open b,.cutoff-moment button b {color:#ffdf00}
+.cutoff-open b {padding-right:5px;font-weight:800}
+.cutoff-moment button:not(.btn):hover,.cutoffs .cutoff-open:hover {color:#ffdf00}
+.cutoff-state {color:#ffcd84;font-weight:650;font-size:.79em}
+.cutoff-entry:is(.active,.finished) .cutoff-state {color:#8fedd0}
+.cutoffs .cutoff-entry p {margin-top:10px;font-size:.91em;line-height:1.52;color:#d4deeb}
+.cutoff-req,.cutoff-bottom {margin-top:14px}
+.cutoff-req {justify-content:flex-start;gap:6px;font-size:.86em}
+.cutoff-req,.cutoff-bottom span,.cutoff-entry.later .cutoff-state {color:#bcc8da}
+.cutoff-bottom span {font-size:.8em}
+.cutoff-done summary {cursor:pointer;padding:15px 20px;color:#a5ecda;background:#16252a;border-top:1px solid #344641}
+.cutoff-moment {display:grid;align-items:center;grid-template-columns:8em 1fr auto;gap:14px}
+.cutoff-moment:first-child {border-top:0}
+.cutoff-moment time,.cutoff-moment small {display:block}
+.cutoff-moment time {font-size:.92em;color:white;font-weight:700}
+.cutoff-moment small {font-size:.78em;color:#91cbff}
+.cutoff-moment.hard_deadline small {color:#ff998b}
+.cutoff-moment.recommended small {color:#ffcd84}
+.cutoff-timeline>p {padding:20px}
+.daybook .cutoff-banner {display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;text-align:left;gap:8px 16px;
+  padding:12px 18px;font-size:.88em;color:#fae3c2;background:#2c241d;border:1px solid #675036;border-left:4px solid #ffbc57;border-radius:10px}
+.cutoff-banner span {flex:auto}
+.cutoff-banner b {color:#ffcc7b}
+.daybook .cutoff-banner:hover{border-color:#ffcf77}
+#modal .modal-card.date-review {width:min(630px,calc(100vw - 42px));max-height:90vh}
+.review-dates {display:grid;gap:15px;min-width:0;font-size:.95em}
+.review-span {font-size:1.15em;color:#ffdf00;font-weight:750}
+.review-span span {padding:0 6px}
+.review-dates ol {list-style:none;padding:0;margin:0;max-height:min(32vh,360px);overflow-y:auto;border-block:1px solid #444a57;overscroll-behavior:contain}
+.review-dates li {padding:12px 7px;font-size:.95em;line-height:1.48}
+.review-dates li+li {border-top:1px solid #363b47}
+.review-dates li strong {display:block;color:#ffcb78}
+.review-dates .review-help {font-size:.88em;color:#bcc9d9}
+.review-actions {justify-content:flex-end}
+@container(max-width:830px) {
+  .cutoff-grid {grid-template-columns:1fr}
+  .cutoff-moment {grid-template-columns:1fr auto}
+  .cutoff-moment>div {grid-column:1/-1;display:flex;gap:10px;align-items:baseline}
+}
+.plan-item>.deadline-hint {grid-column:2/-1;min-width:0;font-size:.86em}
+.plan-widget .plan-item>.deadline-hint {grid-column:1/-1;font-size:14px}
+.deadline-hint summary {color:#ffd668;cursor:pointer;font-weight:650;line-height:1.55}
+.deadline-hint p {margin:6px 0 0;color:#e3e8f4;line-height:1.53}
+.plan-widget .deadline-hint {text-shadow:0 1px 3px #000}
+@container(max-width:540px) {
+  .cutoff-tabs {gap:4px}
+  .cutoff-moment {grid-template-columns:1fr}
+  .cutoff-moment .btn {justify-self:start}
+}
+.review-dates details {margin:6px 0}
+.review-dates details summary {cursor:pointer;font-weight:650;color:#fff}
+.review-dates details p {color:#d7e1f1;font-size:.95em;margin-top:8px}
+@container(min-width:831px) {
+  .cutoff-grid .cutoff-section:has(.cutoff-entry:only-of-type):not(:has(.twin-tree)) {position:sticky;top:10px}
+}

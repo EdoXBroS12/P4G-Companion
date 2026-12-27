@@ -1,3 +1,4 @@
+import {deadlineAppendix} from './deadline-view.js';
 import { createI18n } from './i18n.js';
 import { createPublication } from './publication.js';
 import { localizeGuideText } from './game-terms.js';
@@ -33,7 +34,7 @@ window.editionReady = (async () => {
     node.textContent = value;
     return node.innerHTML;
   };
-  const appendix = book === 'guide' ? lunchAppendix(extras.calendar,language,escape) : '';
+  const appendix = book === 'guide' ? lunchAppendix(extras.calendar,language,escape) + deadlineAppendix(data.quests.quests,language,escape) : '';
   document.querySelector('main').innerHTML = edition.volume(book) + appendix;
   await Promise.all(Array.from(document.images, image => image.decode()));
   await document.fonts.ready;

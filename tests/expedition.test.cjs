@@ -89,3 +89,72 @@ test('uncertainty stays visible and a later quest date is separate from early co
   assert.match(en,/Golden Chains ×3/);
   assert.match(en,/World 6/);
 });
+
+async function preview(ui,branch) {
+  const {normalizeCollection} = await collection;
+  const {expeditionModel,tripRows} = await explorer;
+  const rows = normalizeCollection(catalogue,{states:branch.quests});
+  return tripRows(expeditionModel(rows,ui),branch);
+}
+
+test('a run follows suggested stops, excludes completed requests and only preselects unpinned active targets', async () => {
+  const branch = {quests:{4:'active',5:'done',6:'active',31:'active',37:'active'},
+    overlayPlan:{items:[{kind:'quest',ref:'6'}]},haul:{31:6},playContext:{date:'06-14'}};
+  const snapshot = structuredClone(branch);
+  const ui = {expeditionDungeon:'castle',expeditionStatus:'all'};
+  const rows = await preview(ui,branch);
+  assert.deepEqual(rows.map(t=>[t.stop,t.q.id]),[[3,37],[4,17],[5,16],[5,31],[6,6],[7,4]]);
+  assert.deepEqual(rows.filter(t=>t.checked).map(t=>t.q.id),[4]);
+  assert.equal(rows.find(t=>t.q.id===6).disabled,true);
+  assert.equal(rows.find(t=>t.q.id===37).later,true);
+  const it = await view('it',ui,branch);
+  assert.match(it,/Raccolti 6\/6/);
+  assert.match(it,/Prima accetta la quest/);
+  assert.match(it,/Prepara il giro/);
+  assert.doesNotMatch(it,/name="trip-quest" value="5"/);
+  assert.deepEqual(snapshot,branch);
+});
+
+test('trip preview honours floor and status filters, coal conflict and disputed spawns', async () => {
+  const ui = {expeditionDungeon:'lab',expeditionFloor:4};
+  const branch = {quests:{47:'active',51:'active'}};
+  const rows = await preview(ui,branch);
+  assert.deepEqual(rows.map(t=>t.q.id),[46,47,51]);
+  assert.deepEqual(rows.filter(t=>t.checked).map(t=>t.q.id),[51]);
+  assert.equal(rows.find(t=>t.q.id===47).disabled,true);
+  const en = await view('en',ui,branch);
+  assert.match(en,/name="trip-quest" value="47" disabled/);
+  assert.match(en,/name="trip-quest" value="51" checked/);
+  assert.match(en,/Plan a run/);
+  assert.doesNotMatch(await view('en',{...ui,expeditionStatus:'done'},branch),/class="ex-trip"/);
+  const [disputed] = await preview({expeditionDungeon:'heaven',expeditionFloor:7,expeditionStatus:'active'},{quests:{57:'active'}});
+  assert.equal(disputed.checked,false);
+  assert.equal(disputed.uncertain,true);
+});
+
+test('live trip selection clears the incompatible goal, enforces capacity and preserves floor order', async () => {
+  const {selectedTrip,refreshTrip} = await explorer;
+  const count = {}, limit = {}, action = {};
+  const fields = [48,46,47,51].map(id=>({value:String(id),checked:false,closest:()=>panel}));
+  const panel = {
+    dataset:{free:'2'},
+    querySelectorAll:() => fields.filter(n=>n.checked && !n.disabled),
+    querySelector:selector => ({
+      '[data-trip-count]':count, '[data-trip-limit]':limit, '[data-action="trip-add"]':action,
+      'input[value="47"]':fields[2], 'input[value="51"]':fields[3],
+    })[selector],
+  };
+  const toggle = i => {fields[i].checked=!fields[i].checked;refreshTrip(fields[i]);};
+  toggle(2); toggle(0); toggle(3);
+  assert.deepEqual(selectedTrip(panel),[48,51]);
+  assert.equal(action.disabled,false);
+  assert.equal(count.textContent,'2');
+  toggle(1);
+  assert.equal(action.disabled,true);
+  assert.equal(limit.hidden,false);
+  toggle(2); toggle(0);
+  assert.equal(limit.hidden,true);
+  assert.deepEqual(selectedTrip(panel),[46,47]);
+  toggle(1); toggle(2);
+  assert.equal(action.disabled,true);
+});
