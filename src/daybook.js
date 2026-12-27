@@ -127,7 +127,7 @@ export function daybook(c) {
     ['expedition', L('Piani dei dungeon','Dungeon floors'),L('Trova nemici e materiali','Find Shadows and materials')],
     ['lunches',L('Ricettario dei bento','Boxed lunch recipes'),L('Scegli la risposta in cucina','Find the cooking option')],
     ['margaret',L('Fusioni di Margaret','Margaret’s fusions'),L('Cerca la ricetta per rango','Find a recipe by rank')]];
-  return `<div class="daybook home-run-card">${hero}${deadlineBanner(c,date)}
+  return `<div class="daybook home-run-card">${hero}${c.steamBadge?.()||''}${deadlineBanner(c,date)}
     <div class="day-columns">${date?week():track}<div class="day-stack">${date?track:''}${plan}</div></div>
     <div class="day-links">${shortcuts.map(([id,title,sub])=>`<button data-nav="${id}"><strong>${title}</strong><span>${sub}</span><b aria-hidden="true">↗</b></button>`).join('')}</div></div>`;
 }

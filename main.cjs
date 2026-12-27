@@ -64,6 +64,11 @@ function createWindow(){
  win.webContents.on('did-finish-load',()=>win.webContents.send('shortcut-status',shortcuts));
 }
 app.whenReady().then(()=>{
+ const readSteam=require('./src/steam-reader.cjs').createReader(qaIndex>=0?[path.join(app.getPath('userData'),'fixture-steam')]:undefined);
+ ipcMain.handle('steam-read',ev=>{
+   if(ev.sender!==win?.webContents || ev.senderFrame!==win.webContents.mainFrame) throw Error('Invalid request');
+   return readSteam();
+ });
  state=readState();Menu.setApplicationMenu(null);
  ipcMain.handle('data',()=>({guide:JSON.parse(fs.readFileSync(path.join(CONTENT,'data/guide_content.json'))),quests:JSON.parse(fs.readFileSync(path.join(CONTENT,'data/quests.json'))),saves:JSON.parse(fs.readFileSync(path.join(CONTENT,'data/save_plan.json'))),manifest:JSON.parse(fs.readFileSync(path.join(CONTENT,'data/manifest.json'))),margaret:JSON.parse(fs.readFileSync(path.join(CONTENT,'Margaret_Fusioni/data/guide_content.json'))),margaretManifest:JSON.parse(fs.readFileSync(path.join(CONTENT,'Margaret_Fusioni/data/manifest.json'))),fusion:JSON.parse(fs.readFileSync(path.join(CONTENT,'Margaret_Fusioni/data/fusion_data.json'))),state}));
  ipcMain.handle('extras-data',()=>Object.fromEntries([['calendar','calendar_advice.json'],['mastery','mastery_topics.json']].map(([key,name])=>{const p=path.join(CONTENT,'data',name);return [key,fs.existsSync(p)?JSON.parse(fs.readFileSync(p,'utf8')):[]]})));

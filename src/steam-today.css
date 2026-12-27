@@ -1,0 +1,40 @@
+/* A short list based on the selected slot. Keep styles local to the preview. */
+.steam-today {container-type:inline-size;display:grid;min-width:0;gap:14px;margin:22px 0}
+.steam-today :is(h2,h3,p) {margin:0}
+.steam-today .st-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.steam-today .st-heading h2 {font-size:1.35em;letter-spacing:-.03em}
+.steam-today .st-heading strong {color:#ffe14e;font-size:.95em}
+.steam-today .st-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.steam-today article {border:1px solid #383f4e;background:#1a1e26;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0}
+.steam-today h3 {font-size:1em;line-height:1.35;letter-spacing:-.015em}
+.steam-today p {font-size:.89em;line-height:1.5;color:#c5cfdd}
+.steam-today button {font:inherit;line-height:1.36;cursor:pointer;background:none;color:inherit;text-align:left;border:0;padding:0;overflow-wrap:anywhere;min-width:0}
+.steam-today .st-by {font-size:.91em;color:#e5dab4}
+.steam-today .st-by strong {color:#ffe14e}
+.steam-today .st-row {display:flex;align-items:center;gap:9px;width:100%;font-size:.9em;padding:10px 0}
+.steam-today .st-row span {flex:auto}
+.steam-today .st-row b {color:#ffdc00;font-weight:800;font-variant-numeric:tabular-nums}
+.steam-today .st-row small {color:#ffd898;font-size:.93em;min-width:22%}
+.steam-today i {color:#a7b3c5;font-style:normal}
+.steam-today .st-lead {font-weight:750;font-size:1.03em;padding:10px 12px;border-radius:7px;background:#302d22;border-left:3px solid #ffdc00}
+.steam-today .st-active {color:#7fe8bd;font-size:.8em;font-weight:700}
+.steam-today .st-next {font-size:.84em;border-top:1px solid #394150;color:#d4deed;margin-top:3px;padding-bottom:0}
+.steam-today button:hover,.steam-today button:hover i {color:#ffdf00}
+.steam-today .st-event {padding-left:12px;border-left:3px solid #7ac5ff;font-size:.87em;display:grid;gap:2px;text-align:left}
+.steam-today .st-hard {border-color:#ff8c77}
+.steam-today .st-event small {font-size:.91em;font-weight:700;color:#9ad5ff}
+.steam-today .st-hard small {color:#ffb5a8}
+.steam-today .st-more {font-size:.85em;color:#ffe14e;font-weight:700;align-self:start;margin-top:auto;padding-top:7px}
+.steam-today .st-more:hover {text-decoration:underline}
+.steam-today .st-list {border:1px solid #373f4c;border-radius:12px;background:#191d25;padding:0 19px}
+.steam-today .st-list p {padding:14px 0}
+.steam-today details {border-top:1px solid #363d4a}
+.steam-today summary {font-weight:650;font-size:.9em;cursor:pointer;padding:13px 0}
+.steam-today summary b {display:inline-block;background:#303846;color:#e4e9f2;border-radius:6px;min-width:2em;text-align:center;padding:1px 5px;margin-left:5px;font-size:.9em}
+.steam-today summary:hover,.steam-today details[open] summary {color:#ffdf00}
+.steam-today .st-list button {border-top:1px solid #303642}
+@container(max-width:750px) {
+  .steam-today .st-grid {grid-template-columns:1fr}
+  .steam-today .st-row:not(.st-lead) {flex-wrap:wrap}
+  .steam-today .st-row small {order:4;flex-basis:100%}
+}

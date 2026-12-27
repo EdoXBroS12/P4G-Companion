@@ -2,19 +2,30 @@
 
 [English](README.md) · [Download](https://github.com/EdoXBroS12/P4G-Companion/releases) · [Segnala un problema](https://github.com/EdoXBroS12/P4G-Companion/issues)
 
-Un’app Windows offline per **Persona 4 Golden**: segui i percorsi dei finali, registra le quest e prepara le richieste di fusione di Margaret. Scegli gli obiettivi prima di giocare e tieni accanto al gioco una piccola lista sempre in primo piano. L’interfaccia e le guide testuali sono disponibili in italiano e inglese.
+Un’app Windows offline per **Persona 4 Golden** in italiano e inglese. Collega un salvataggio locale di Steam per vedere quali quest seguire prima della prossima scadenza, oppure usa il diario manuale. Pianifica i finali, prepara le fusioni di Margaret e tieni gli obiettivi in vista con un piccolo overlay.
 
-**Spoiler integrali della storia.** È un progetto indipendente realizzato da fan, senza affiliazione o approvazione di ATLUS o SEGA. Versione **1.9.0**.
+**Spoiler integrali della storia.** È un progetto indipendente realizzato da fan, senza affiliazione o approvazione di ATLUS o SEGA. Versione **2.0.0**.
 
-![Scadenze e prerequisiti delle quest](docs/screenshots/deadlines-it.png)
+[Scarica per Windows](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v2.0.0/P4G_Companion_2.0.0_Windows.zip) · [Guida in italiano (PDF)](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v2.0.0/P4G-guide-IT-2.0.0.pdf)
+
+## Novità della 2.0 · Salvataggi Steam
+
+![Slot Steam con la data del salvataggio, le quest in corso e le prossime priorità](docs/screenshots/steam-it.png)
+
+1. **Salva nel gioco.** Apri **Steam** nell’app e controlla il numero dello slot, la data e il tempo di gioco. Se il salvataggio più recente appartiene a un altro percorso, usa **Cambia slot**.
+2. Scegli **Segui slot** accanto al numero giusto. Ogni slot ha un ramo del diario dedicato. L’app legge giorno e fase della giornata, NG+, livello, tempo di gioco, ranghi di Adachi, Marie, Margaret e Volpe, stato delle 69 quest e alcuni eventi della storia.
+3. Consulta **Cosa fare adesso** per vedere quest in corso, prerequisiti, prossime richieste e date di consegna consigliate. Superare una data consigliata non significa che la quest sia persa. Per i materiali supportati trovi anche la quantità nello zaino al momento del salvataggio.
+4. Scegli **Aggiungi alla sessione** per inserire le quest in corso nel piano, poi **Apri overlay**. Quando fai progressi, salva di nuovo nello stesso slot. Il ramo attivo controlla le novità ogni otto secondi. Con **Aggiorna** puoi controllare subito.
+
+**Sincronizzazione locale in sola lettura.** L’app supporta i salvataggi Steam a 64 bit su Windows con metadati in italiano o inglese. Non modifica il gioco, non legge la sua memoria e non invia i salvataggi in rete. Se carichi un altro slot o giochi senza salvare, vedrai ancora i dati precedenti. Quando cambi percorso, seleziona il nuovo slot nell’app. [Campi supportati e limiti](content/sources/steam.md)
 
 ## Novità della 1.9
 
-- **Prima di cambiare giorno**, il diario mostra le consegne consigliate, le scadenze e gli eventi importanti che stai superando. [Apri il riepilogo](docs/screenshots/date-review-it.png) per leggere i dettagli di una quest. Puoi tornare indietro oppure confermare la nuova data. La data è manuale e il gioco resta invariato.
-- **Scadenze → Quest a rischio** riunisce sette richieste. Seleziona un codice per aprire un prerequisito e usa **Torna alle scadenze** per tornare alla catena. Il 25 luglio e il 16 novembre sono obiettivi prudenziali di consegna. Per Q53 controlla anche **Dialettica 5 (Coinvolgente)**. [Fonti e differenze fra le guide](content/sources/deadlines.md)
+- **Prima di cambiare giorno a mano**, il diario mostra le consegne consigliate, le scadenze e gli eventi importanti che stai superando. [Apri il riepilogo](docs/screenshots/date-review-it.png) per leggere i dettagli di una quest. Puoi tornare indietro oppure confermare la nuova data.
+- **[Scadenze → Quest a rischio](docs/screenshots/deadlines-it.png)** riunisce sette richieste. Seleziona un codice per aprire un prerequisito e usa **Torna alle scadenze** per tornare alla catena. Il 25 luglio e il 16 novembre sono obiettivi prudenziali di consegna. Per Q53 controlla anche **Dialettica 5 (Coinvolgente)**. [Fonti e differenze fra le guide](content/sources/deadlines.md)
 - **Piani dei dungeon → [Prepara il giro](docs/screenshots/trip-it.png)** permette di selezionare le quest da seguire e inviarle insieme alla sessione in ordine di piano. Per Q47 e Q51 il selettore evita di pianificare insieme due raccolte in conflitto.
-- **[Conta i materiali nell’overlay](docs/screenshots/materials-it.png)** con i tasti − e +. I contatori di Q31, Q34, Q40, Q46, Q47, Q63, Q66 e Q67 sono condivisi fra scheda quest, dungeon e sessione nello stesso ramo. Raggiunta la quantità richiesta, conferma a parte la consegna nel diario. [Quantità, vendite e scambi](content/sources/haul.md)
-- **Su telefono** trovi la [guida IT con la nuova checklist](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v1.9.0/P4G-guide-IT-1.9.0.pdf) in fondo al PDF, dopo le ricette.
+- **[Conta i materiali nell’overlay](docs/screenshots/materials-it.png)** con i tasti − e +. I contatori di Q31, Q34, Q40, Q46, Q47, Q63, Q66 e Q67 sono condivisi fra scheda quest, dungeon e sessione nello stesso ramo. Se usi il diario manuale, segna la quest come completata dopo la consegna. [Quantità, vendite e scambi](content/sources/haul.md)
+- **Su telefono** trovi la checklist dopo le ricette, in fondo alla [guida italiana](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v2.0.0/P4G-guide-IT-2.0.0.pdf).
 
 ## Novità della 1.8
 
@@ -60,10 +71,10 @@ Corretto anche il livello di primo piano dell’overlay su Windows.
 
 ## Scaricare e avviare
 
-1. Scarica [P4G Companion 1.9.0 per Windows](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v1.9.0/P4G_Companion_1.9.0_Windows.zip).
+1. Scarica [P4G Companion 2.0.0 per Windows](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v2.0.0/P4G_Companion_2.0.0_Windows.zip).
 2. In Windows scegli **Estrai tutto**. Conserva la cartella completa **P4G_Companion_Windows**, con tutti i suoi file e sottocartelle.
 3. Apri la cartella estratta e avvia **P4G Companion.exe**. Lascia l’eseguibile nella cartella: avviarlo direttamente dallo ZIP o spostare soltanto l’EXE lascia indietro i file necessari. È l’app desktop; non servono browser, Node.js o Python.
-4. Scegli la lingua con **IT / EN** nell’intestazione. Apri **Piano / Overlay** per preparare la sessione oppure scegli un finale, il catalogo quest o la guida di Margaret.
+4. Scegli **IT / EN** nell’intestazione. Apri **Steam** per seguire uno slot oppure passa direttamente a **Piano / Overlay**, a un finale, al catalogo quest o alla guida di Margaret.
 
 Se non è ancora disponibile una release, usa le istruzioni di compilazione qui sotto. Gli archivi **Source code** di GitHub contengono il progetto, non un’app già pronta da avviare.
 
@@ -92,7 +103,7 @@ La barra laterale distingue **La tua sessione** dai **Canali di Inaba**: finali,
 4. Quando sei pronto, scegli **Apri lista in overlay**. Spunta gli obiettivi svolti e usa il pulsante guida di una voce collegata per riaprire la quest o il passo del percorso.
 5. Torna in **Piano / Overlay** per modificare la lista o rimuovere gli obiettivi completati.
 
-La lista viene salvata nel ramo del diario selezionato. Le sue caselle registrano soltanto gli obiettivi della sessione: non completano automaticamente quest o finali. Confermali separatamente nel gioco e nel diario. Promemoria personali e nomi dei rami mantengono il testo originale quando cambi lingua.
+La lista della sessione appartiene al ramo selezionato. Le spunte riguardano solo gli obiettivi della sessione. Conferma i finali nel diario. Per le quest, salva nel gioco per aggiornare il ramo collegato oppure registra tu il risultato nel diario manuale. Promemoria personali e nomi dei rami mantengono il testo originale quando cambi lingua.
 
 ![Preparazione della sessione con interfaccia inglese](docs/screenshots/session-en.png)
 
@@ -117,11 +128,13 @@ Nelle impostazioni puoi regolare testo e opacità. I menu con ricerca funzionano
 
 ## Diario e rami di salvataggio
 
-La guida illustrata usa una partita di esempio in New Game+ dal **22 maggio**, con ranghi Social Link e slot numerati di riferimento. Frasi come «dal tuo 22 maggio» descrivono quello scenario: **non sono una lettura in tempo reale della tua partita**. La home permette di inserire data e ranghi per filtrare i promemoria, ma non importa salvataggi. Verifica la data e lo slot effettivi prima di seguire un percorso.
+La guida illustrata usa una partita di esempio in New Game+ dal **22 maggio**, con ranghi Social Link e slot numerati di riferimento. Prima di seguire un percorso, controlla la tua data e lo slot in **Steam** oppure inserisci data e ranghi nella home per ricevere i promemoria in modalità manuale.
 
-Il diario è un registro manuale: non legge, modifica o sincronizza i salvataggi del gioco. Segna una quest completata soltanto dopo aver controllato il registro del gioco.
+**Rami collegati.** Se l’app rileva progressi precedenti o una partita diversa nello stesso slot, conserva il vecchio ramo. Scegli **Apri in un nuovo ramo** per seguire il nuovo salvataggio. Usa **Metti in pausa** per fare modifiche a mano. Anche cambiare data, ranghi o stato delle quest manualmente sospende la sincronizzazione. Appunti, contatori dei materiali, libri, ricerca di Marie e Hollow Forest restano manuali.
 
-Crea un ramo del diario quando separi i salvataggi nella partita. Il nuovo ramo copia il diario attualmente selezionato, inclusa la lista della sessione; le modifiche successive restano nel rispettivo ramo. Non ricostruisce un checkpoint precedente. Ricaricare un vecchio salvataggio non unisce quest, inventario o progressi delle Persona con quelli di un altro salvataggio. Seleziona il ramo corrispondente e verifica i livelli attuali prima di calcolare fusioni triangolari.
+**Rami manuali.** Prima di segnare una quest come completata, controlla il registro nel gioco.
+
+Se tieni traccia di più salvataggi a mano, crea un ramo per ogni percorso. Un ramo creato a mano copia il diario attualmente selezionato, inclusa la lista della sessione; le modifiche successive restano nel rispettivo ramo. Non ricostruisce un checkpoint precedente. Ricaricare un vecchio salvataggio non unisce quest, inventario o progressi delle Persona con quelli di un altro salvataggio. Seleziona il ramo corrispondente e verifica i livelli attuali prima di calcolare fusioni triangolari.
 
 I progressi vengono conservati nella cartella dati dell’utente Windows. Puoi aprirla dalle impostazioni oppure esportare e importare il diario in JSON. La cartella dell’app estratta e il diario sono separati: una copia esportata è utile per passare a un altro PC.
 

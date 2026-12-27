@@ -2,19 +2,30 @@
 
 [Italiano](README.it.md) · [Downloads](https://github.com/EdoXBroS12/P4G-Companion/releases) · [Report an issue](https://github.com/EdoXBroS12/P4G-Companion/issues)
 
-An offline Windows companion for **Persona 4 Golden**: follow ending routes, track side quests and prepare Margaret’s fusion requests. Choose your goals before playing, then keep a small, always-on-top checklist beside the game. The interface and textual guides are available in Italian and English.
+An offline Windows companion for **Persona 4 Golden** in English and Italian. Connect a local Steam save to see which quests to work on before the next deadline, or keep a manual journal. Plan your endings, prepare Margaret’s fusions and keep your goals visible in a small overlay.
 
-**Full story spoilers.** This is an independent fan project, with no affiliation with or endorsement by ATLUS or SEGA. Version **1.9.0**.
+**Full story spoilers.** This is an independent fan project, with no affiliation with or endorsement by ATLUS or SEGA. Version **2.0.0**.
 
-![Quest deadlines and prerequisites](docs/screenshots/deadlines-en.png)
+[Download for Windows](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v2.0.0/P4G_Companion_2.0.0_Windows.zip) · [English guide (PDF)](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v2.0.0/P4G-guide-EN-2.0.0.pdf)
+
+## New in 2.0 · Steam saves
+
+![Steam slot showing the saved date, active quests and upcoming priorities](docs/screenshots/steam-en.png)
+
+1. **Save in the game.** Open **Steam** in the companion and check the slot number, date and play time. Use **Switch slots** if the most recent save belongs to another route.
+2. Choose **Follow slot** next to the correct number. Each slot gets its own journal branch. The app reads the saved date and time of day, NG+ status, level, play time, ranks for Adachi, Marie, Margaret and the Fox, quest progress across all 69 quests and selected story events.
+3. Under **What to do now**, check active quests, prerequisites, upcoming requests and suggested hand-in dates. Missing a suggested date alone does not mean you failed the quest. For supported materials you can see how many were in your bag when you saved.
+4. Choose **Add to session** to include active quests in your plan, then **Open overlay**. After you play, save again in the same slot. The active branch checks for updates every eight seconds. **Refresh** checks immediately.
+
+**Read-only, local sync.** The app supports 64-bit Steam saves on Windows with English or Italian metadata. It never writes to the game, reads game memory or uploads saves. Loading a different slot or playing without saving leaves the previous snapshot on screen. Select the new slot yourself if you change routes. [Supported fields and limitations](content/sources/steam.md)
 
 ## New in 1.9
 
-- **Review a date change.** Before you move the journal forward, the app lists hand-in targets, deadlines and key events you would pass. Expand a quest for details. Go back or confirm the new date. The journal is manual and leaves the game untouched.
-- **Deadlines → At-risk quests** covers seven requests. Select a quest code to open a prerequisite, then choose **Back to deadlines**. July 25 and November 16 are planning targets for handing quests in. Q53 also requires **Expression 5 (Enthralling)**. [Sources and differences between guides](content/sources/deadlines.md)
+- **Review a date change.** Before you manually advance the journal date, the app lists hand-in targets, deadlines and key events you would pass. Expand a quest for details. Go back or confirm the new date.
+- **[Deadlines → At-risk quests](docs/screenshots/deadlines-en.png)** covers seven requests. Select a quest code to open a prerequisite, then choose **Back to deadlines**. July 25 and November 16 are planning targets for handing quests in. Q53 also requires **Expression 5 (Enthralling)**. [Sources and differences between guides](content/sources/deadlines.md)
 - **Dungeon floors → [Plan a run](docs/screenshots/trip-en.png)** lets you choose several quests and add them to your session in floor order. You can pick either Q47 or Q51 in a single run to avoid a drop conflict.
-- **[Count materials in the overlay](docs/screenshots/materials-en.png)** using − and +. Q31, Q34, Q40, Q46, Q47, Q63, Q66 and Q67 share their counters across the quest page, dungeon and session within each branch. Mark the quest complete separately once you hand it in. [Quantities, sales and trades](content/sources/haul.md)
-- **On mobile**, open the [English guide with the new checklist](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v1.9.0/P4G-guide-EN-1.9.0.pdf). It follows the recipes at the end of the PDF.
+- **[Count materials in the overlay](docs/screenshots/materials-en.png)** using − and +. Q31, Q34, Q40, Q46, Q47, Q63, Q66 and Q67 share their counters across the quest page, dungeon and session within each branch. In a manual journal, mark the quest complete after handing it in. [Quantities, sales and trades](content/sources/haul.md)
+- **On mobile**, find the checklist after the recipes at the end of the [English guide](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v2.0.0/P4G-guide-EN-2.0.0.pdf).
 
 ## New in 1.8
 
@@ -60,10 +71,10 @@ The Windows overlay also uses a verified always-on-top level.
 
 ## Download and start
 
-1. Download [P4G Companion 1.9.0 for Windows](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v1.9.0/P4G_Companion_1.9.0_Windows.zip).
+1. Download [P4G Companion 2.0.0 for Windows](https://github.com/EdoXBroS12/P4G-Companion/releases/download/v2.0.0/P4G_Companion_2.0.0_Windows.zip).
 2. In Windows, choose **Extract All**. Keep the complete **P4G_Companion_Windows** folder with all of its files and subfolders.
 3. Open the extracted folder and run **P4G Companion.exe**. Keep the executable inside that folder; running it directly from the ZIP or moving only the EXE will leave required files behind. This is the desktop app; no browser, Node.js or Python installation is needed.
-4. Use **IT / EN** in the header to choose a language. Open **Plan / Overlay** to prepare your session, or select an ending, the quest catalogue or Margaret’s guide.
+4. Select **IT / EN** in the header. Open **Steam** to follow a save, or go straight to **Plan / Overlay**, an ending, the quest catalogue or Margaret’s guide.
 
 If a release has not been published yet, use the source-build instructions below. GitHub’s **Source code** archives contain the project, not a ready-to-run app.
 
@@ -92,7 +103,7 @@ The sidebar groups **Your session** separately from **Inaba channels**: endings,
 4. Choose **Open the list in overlay** when you are ready to play. Check goals as you finish them, and use a linked item’s guide button to reopen its quest or route step.
 5. Return to **Plan / Overlay** to adjust the list or remove completed goals.
 
-The list is saved in the selected journal branch. Its checkboxes only track your session goals: they do not automatically complete a quest or mark an ending as seen. Confirm those separately in the game and the journal. Your written goals and branch names keep their original wording when you switch languages.
+Your session list belongs to the selected journal branch. Ticking a goal tracks the session only. Confirm endings in your journal. For quests, save in the game to update the linked branch or record the result manually in an unlinked journal. Your written goals and branch names keep their original wording when you switch languages.
 
 ![Preparing a session in English](docs/screenshots/session-en.png)
 
@@ -117,11 +128,13 @@ Text size and opacity are adjustable in settings. Searchable dropdowns support t
 
 ## Progress and save branches
 
-The illustrated guide uses an example New Game+ run starting on **22 May**, with sample Social Link ranks and numbered save slots. References such as “your 22 May position” describe that guide scenario; they are **not a live reading of your game**. The home card lets you enter your own date and ranks for relevant reminders, but still does not import a game save. Check the actual date and save slot before following a route.
+The illustrated guide uses an example New Game+ run starting on **22 May**, with sample Social Link ranks and numbered save slots. Check your own date and slot in **Steam** before following a route, or enter your date and ranks on the home screen for manual reminders.
 
-The journal is a manual record. It does not read, edit or synchronise the game’s save files. Mark a quest completed only after checking the in-game quest log.
+**Linked branches.** If the app detects earlier progress or a different playthrough in the same slot, it preserves your previous branch. Choose **Open in a new branch** to follow the new save. Use **Pause sync** to make changes yourself. Manually editing the date, ranks or quest status also pauses sync. Notes, material counters, books, the search for Marie and Hollow Forest remain manual.
 
-Create a journal branch when you separate your in-game saves. A new branch copies the currently selected journal, including its session list; subsequent edits stay with that branch. It does not reconstruct an earlier checkpoint. Loading an old game save does not combine its quests, inventory or Persona progress with another save. Select the matching journal branch and check your current Persona levels before calculating triangular fusions.
+**Manual branches.** Check the in-game quest log before marking a quest complete.
+
+When tracking multiple saves by hand, create a branch for each route. A manually created branch copies the currently selected journal, including its session list; subsequent edits stay with that branch. It does not reconstruct an earlier checkpoint. Loading an old game save does not combine its quests, inventory or Persona progress with another save. Select the matching journal branch and check your current Persona levels before calculating triangular fusions.
 
 Progress is stored in the Windows user’s application-data folder. Open that folder from the app’s settings, or export/import the journal as JSON. The extracted application folder and the journal are separate: keeping an exported copy is useful when moving to another PC.
 

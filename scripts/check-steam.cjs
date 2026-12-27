@@ -1,0 +1,112 @@
+// Native acceptance check. Use Playwright with NODE_PATH and a disposable journal.
+const { _electron } = require('playwright');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const fs = require('node:fs');
+const os = require('node:os');
+const root = path.dirname(__dirname);
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'companion-steam-'));
+const out = process.env.P4G_QA_SCREENSHOTS || dir;
+fs.mkdirSync(out,{recursive:true});
+const run = async () => {
+  const exe = process.env.P4G_TEST_EXE;
+  const app = await _electron.launch({ executablePath:exe || path.join(root,'node_modules/electron/dist/electron.exe'),
+    args:[...(exe?[]:[root]),'--qa-data', dir] });
+  try {
+    const page = await app.firstWindow();
+    const errors = [];
+    page.on('pageerror', err => errors.push(err.message));
+    page.setDefaultTimeout(7500);
+    page.on('console', message => {if(message.type()==='error')console.log(message.text());});
+    await page.emulateMedia({reducedMotion:'reduce'});
+    const loc = selector => page.locator(selector);
+    const click = selector => loc(selector).first().click();
+    const nav = view => click('.sidebar [data-nav="'+view+'"]');
+    const shot = async name => {
+      await page.waitForFunction(()=>Number(getComputedStyle(document.getElementById('toast')).opacity)===0);
+      await page.screenshot({path:path.join(out,name+'.png'),animations:'disabled'});
+    };
+    const size = async (width,height) => {
+      await app.evaluate(({BrowserWindow},bounds)=>BrowserWindow.getAllWindows()[0].setSize(...bounds), [width,height]);
+      await page.waitForFunction(w=>Math.abs(window.outerWidth-w)<4,width);
+    };
+    const layout = async () => {
+      const bad = await page.evaluate(()=>[...document.querySelectorAll('.steam-hero,.steam-board,.steam-actions,.steam-stats,.steam-today,.st-grid,.st-row,.steam-option,.workspace,.content,.cutoffs,.cutoff-entry,.cutoff-timeline,.cutoff-top,.cutoff-bottom,.ex-trip,.ex-stop,.haul-counter,.plan-item,.plan-widget,.review-dates,.daybook,.day-panel,.week-strip,.day-links,.cook-header,.ex-heading,.ex-layout,.ex-detail,.guide-search-dialog,.search-results,.recipe-foot,.day-columns,.header-actions,.toolbar')]
+        .filter(el=>el.clientWidth>0 && el.scrollWidth>el.clientWidth+3).map(el=>[el.className,el.scrollWidth-el.clientWidth]));
+      assert.deepEqual(bad,[]);
+    };
+    const diary = () => page.evaluate(async () => {const {state}=await window.p4g.getData();return state.profiles[state.activeProfile];});
+    await loc('.broadcast-hero').waitFor();
+    await size(1440,930);
+    const {writeSlot}=require('./steam-fixture.cjs');
+    const folder=path.join(dir,'fixture-steam');
+    const opts={active:[5,6],done:[1,2,3,4,7],date:'07-20',seconds:36000,adachiRank:4,marieRank:5};
+    const lang=code=>click('.language-switch [data-value="'+code+'"]');
+    const btn=a=>'[data-action="'+a+'"]';
+    const original=await diary();
+    await nav('steam');
+    await loc('.steam-actions').waitFor();
+    assert.match(await loc('.steam-actions').innerText(),/Nessuno/);
+    writeSlot(folder,1,opts);
+    await click(btn('steam-refresh'));
+    await click(btn('steam-attach'));
+    assert.equal((await diary()).playContext.date,'07-20');
+    await layout();
+    await shot('steam-it');
+    await lang('en');
+    await layout();
+    await shot('steam-en');
+    await click('.st-lead');
+    assert.match(await loc('.steam-inventory').innerText(),/Saved inventory/);
+    await click(btn('quest-origin'));
+    await click(btn('steam-plan'));
+    assert.equal((await diary()).overlayPlan.items.length,2);
+    await click('.steam-board '+btn('compact'));
+    await loc('.steam-mini').waitFor();
+    assert.match(await loc('.steam-goal').first().innerText(),/In bag when saved/);
+    await layout();
+    await shot('steam-overlay');
+    writeSlot(folder,1,{...opts,date:'07-21',seconds:37320,active:[6],done:[...opts.done,5]});
+    await page.waitForFunction(()=>document.querySelector('.steam-mini')?.innerText.includes('21'),null,{timeout:15500});
+    assert.equal((await diary()).quests[5],'done');
+    assert.match(await loc('.steam-goal').first().innerText(),/completed on Steam/);
+    await click(btn('steam-jump'));
+    await loc('.steam-live').waitFor();
+    await size(990,740);
+    await layout();
+    await shot('steam-narrow');
+    writeSlot(folder,2,{...opts,date:'08-07',seconds:48000});
+    await click(btn('steam-refresh'));
+    await loc('.steam-warn').waitFor();
+    assert.equal((await diary()).steam.slot,1);
+    await click('.steam-option '+btn('steam-attach'));
+    assert.equal((await diary()).steam.slot,2);
+    await click('.steam-options summary');
+    await click('.steam-option '+btn('steam-attach'));
+    assert.equal((await diary()).steam.slot,1);
+    writeSlot(folder,1,{...opts,date:'06-10',seconds:31000});
+    await click(btn('steam-refresh'));
+    await loc('[data-copy=true]').waitFor();
+    assert.equal((await diary()).playContext.date,'07-21');
+    await click('[data-copy=true]');
+    assert.equal((await diary()).playContext.date,'06-10');
+    await click(btn('steam-pause'));
+    assert.equal((await diary()).steam.following,false);
+    await click(btn('steam-resume'));
+    assert.equal((await diary()).steam.following,true);
+    await click('.st-lead');
+    await loc('[data-quest-state="5"]').first().selectOption('done');
+    assert.equal((await diary()).steam.following,false);
+    assert.equal((await diary()).steam.edited,true);
+    const journals=await page.evaluate(async ()=>(await window.p4g.getData()).state.profiles);
+    assert.deepEqual(journals.comune,original);
+    assert.equal(Object.keys(journals).length,4);
+    assert.deepEqual(errors,[]);
+    console.log('PASS Windows IT/EN sync, absent slots, quest and plan, overlay auto-refresh, sizes, slot switch, rollback fork and paused link.');
+  } catch(error) {
+    const page=await app.firstWindow();
+    await page.screenshot({path:path.join(out,'failure-steam.png')});
+    throw error;
+  } finally { await app.close(); }
+};
+run().catch(error=>{console.error(error);process.exitCode=1;});
